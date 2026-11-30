@@ -14,6 +14,7 @@ ROOT_ATTRS = {
     "viewBox": "0 0 24 24", "fill": "none", "stroke": "currentColor",
     "stroke-width": "2", "stroke-linecap": "round", "stroke-linejoin": "round",
 }
+FILLED_ATTRS = {"viewBox": "0 0 24 24", "fill": "currentColor", "fill-rule": "evenodd"}
 SHAPES = {
     "path": ("d",), "circle": ("cx", "cy", "r"),
     "ellipse": ("cx", "cy", "rx", "ry"), "rect": ("x", "y", "width", "height"),
@@ -57,11 +58,11 @@ def validate_path(path):
     require(has_drawing, "empty path")
 
 
-def read_svg(file):
+def read_svg(file, root_attrs):
     source = file.read_text(encoding="utf-8")
     require("<!" not in source and "<?" not in source, "markup outside SVG")
     svg = ET.fromstring(source)
-    require(svg.tag == NS + "svg" and svg.attrib == ROOT_ATTRS, "invalid root SVG attributes")
+    require(svg.tag == NS + "svg" and svg.attrib == root_attrs, "invalid root SVG attributes")
     require(len(svg) and not (svg.text or "").strip(), "SVG must contain only geometry")
     shapes = []
     for element in svg:
@@ -88,15 +89,33 @@ def read_svg(file):
     return shapes
 
 
+def read_icon(file, root_attrs, geometries):
+    try:
+        shapes = read_svg(file, root_attrs)
+        signature = json.dumps(shapes)
+        require(signature not in geometries, "duplicate geometry")
+    except (OSError, ValueError, ET.ParseError) as error:
+        raise ValueError(f"{file.relative_to(ROOT)}: {error}") from error
+    geometries.add(signature)
+    return shapes
+
+
 def load_catalog():
     manifest = json.loads((ROOT / "icons.json").read_text(encoding="utf-8"))
     require(manifest["schemaVersion"] == 2, "unsupported manifest schema version")
     styles = manifest["styles"]
-    require(styles == ["refined"], "only the refined style is supported for now")
+    require(styles in (["refined"], ["refined", "filled"]), "unsupported manifest styles")
+    filled_names = manifest.get("filled", [])
+    require(isinstance(filled_names, list) and all(
+        isinstance(name, str) and ID.fullmatch(name) for name in filled_names
+    ) and len(filled_names) == len(set(filled_names)), "invalid or duplicate Filled icon IDs")
+    require(not filled_names or "filled" in styles, "Filled IDs require the filled style")
+    filled_names = set(filled_names)
     categories = manifest["categories"]
     require(isinstance(categories, list) and categories, "the manifest has no categories")
     names, category_ids, paths, geometries = set(), set(), set(), set()
     output = []
+    filled_icons, filled_geometries = {}, set()
     for category in categories:
         category_id = category["id"]
         members = category["icons"]
@@ -112,43 +131,58 @@ def load_catalog():
                 isinstance(word, str) and re.fullmatch(r"[a-z0-9]+", word) for word in keywords)
                 and len(set(keywords)) == len(keywords), f"invalid keywords for {name}")
             names.add(name)
-            file = ROOT / "icons" / styles[0] / category_id / f"{name}.svg"
+            file = ROOT / "icons" / "refined" / category_id / f"{name}.svg"
             paths.add(file)
-            try:
-                shapes = read_svg(file)
-                signature = json.dumps(shapes)
-                require(signature not in geometries, "duplicate geometry")
-            except (OSError, ValueError, ET.ParseError) as error:
-                raise ValueError(f"{file.relative_to(ROOT)}: {error}") from error
-            geometries.add(signature)
+            shapes = read_icon(file, ROOT_ATTRS, geometries)
             records.append({"name": name, "keywords": keywords, "shapes": shapes})
+            if name in filled_names:
+                pair = ROOT / "icons" / "filled" / category_id / f"{name}.svg"
+                paths.add(pair)
+                filled_icons[name] = read_icon(pair, FILLED_ATTRS, filled_geometries)
         output.append({"id": category_id, "label": category["label"], "icons": records})
+    unknown = filled_names - names
+    require(not unknown, f"Filled IDs without matching Refined IDs: {', '.join(sorted(unknown))}")
     require(set((ROOT / "icons").rglob("*.svg")) == paths, "SVG files outside the manifest")
-    return {"schemaVersion": 2, "styles": styles, "svgAttrs": ROOT_ATTRS, "categories": output}
+    # npm generation consumes the Refined catalog only. Filled geometry is a separate site artifact.
+    catalog = {"schemaVersion": 2, "styles": ["refined"], "svgAttrs": ROOT_ATTRS, "categories": output}
+    filled = {"svgAttrs": FILLED_ATTRS, "icons": filled_icons}
+    return catalog, filled
 
 
 def attributes(attrs):
     return " ".join(f'{key}="{html.escape(value, quote=True)}"' for key, value in attrs.items())
 
 
-def preview(catalog):
-    sections = []
+def preview_samples(shapes, root_attrs):
+    geometry = "".join(f'<{shape["tag"]} {attributes(shape["attrs"])}/>' for shape in shapes)
+    sample = "".join(
+        f'<span><svg {attributes(root_attrs)} width="{size}" height="{size}" '
+        f'aria-hidden="true" focusable="false">{geometry}</svg><small>{size}</small></span>'
+        for size in (16, 20, 24)
+    )
+    return f'<div class="samples light">{sample}</div><div class="samples dark">{sample}</div>'
+
+
+def preview(catalog, filled):
+    sections, pairs = [], []
     for category in catalog["categories"]:
         cards = []
         for icon in category["icons"]:
-            geometry = "".join(f'<{shape["tag"]} {attributes(shape["attrs"])}/>'
-                               for shape in icon["shapes"])
-            sample = "".join(
-                f'<span><svg {attributes(ROOT_ATTRS)} width="{size}" height="{size}" '
-                f'aria-hidden="true" focusable="false">{geometry}</svg><small>{size}</small></span>'
-                for size in (16, 20, 24)
-            )
             name = icon["name"]
+            refined = preview_samples(icon["shapes"], catalog["svgAttrs"])
             cards.append(f'<li data-name="{name}"><code>{name}</code>'
-                         f'<div class="samples light">{sample}</div>'
-                         f'<div class="samples dark">{sample}</div></li>')
+                         f'{refined}</li>')
+            if name in filled["icons"]:
+                solid = preview_samples(filled["icons"][name], filled["svgAttrs"])
+                pairs.append(
+                    f'<li data-name="{name}"><code>{name}</code><div class="pair">'
+                    f'<div data-variant="refined"><span>Refined</span>{refined}</div>'
+                    f'<div data-variant="filled"><span>Filled</span>{solid}</div></div></li>'
+                )
         label = html.escape(category["label"])
         sections.append(f'<section><h2>{label}</h2><ul>{"".join(cards)}</ul></section>')
+    if pairs:
+        sections.insert(0, f'<section id="filled-pilot"><h2>Filled pilot</h2><ul>{"".join(pairs)}</ul></section>')
     template = (ROOT / "scripts" / "preview.template.html").read_text(encoding="utf-8")
     return template.replace("<!-- CATALOG -->", "\n".join(sections))
 
@@ -158,11 +192,13 @@ def main():
     parser.add_argument("action", choices=("check", "build"))
     args = parser.parse_args()
     try:
-        catalog = load_catalog()
+        catalog, filled = load_catalog()
         outputs = {
             ROOT / "generated" / "icons.json":
                 json.dumps(catalog, ensure_ascii=False, indent=2) + "\n",
-            ROOT / "preview.html": preview(catalog),
+            ROOT / "generated" / "filled.json":
+                json.dumps(filled, ensure_ascii=False, indent=2) + "\n",
+            ROOT / "preview.html": preview(catalog, filled),
         }
         for file, content in outputs.items():
             if args.action == "build":
@@ -176,7 +212,7 @@ def main():
         return 1
     category_count = len(catalog["categories"])
     icon_count = sum(len(category["icons"]) for category in catalog["categories"])
-    print(f"{icon_count} SVG · {category_count} categories · JSON and HTML in sync")
+    print(f"{icon_count} Refined SVG · {len(filled['icons'])} Filled pairs · {category_count} categories · JSON and HTML in sync")
     return 0
 
 
