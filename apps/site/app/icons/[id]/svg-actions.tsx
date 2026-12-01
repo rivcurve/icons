@@ -1,17 +1,17 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { iconSvg, type IconRecord } from "@/lib/catalog";
+import { iconSvg, type IconRecord, type IconVariant } from "@/lib/catalog";
 import { Button } from "@/components/arc/button/button";
 import { Select } from "@/components/arc/select/select";
 
 const exportSizes = [16, 20, 24].map((value) => ({ value: String(value), label: `${value} px` }));
 
-export function SvgActions({ icon }: { icon: IconRecord }) {
+export function SvgActions({ icon, variant }: { icon: IconRecord; variant: IconVariant }) {
   const [size, setSize] = useState(24);
   const [status, setStatus] = useState("");
   const source = useRef<HTMLTextAreaElement>(null);
-  const svg = iconSvg(icon, size);
+  const svg = iconSvg(icon, size, variant);
 
   async function copy() {
     try {

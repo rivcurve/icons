@@ -1,6 +1,7 @@
 {
   "schemaVersion": 2,
-  "styles": ["refined"],
+  "styles": ["refined", "filled"],
+  "filled": ["settings", "user-check", "contact-card", "shield-check", "key"],
   "categories": [
     {"id": "navigation", "label": "Navigation", "icons": [
       {"name": "home", "keywords": ["house", "start"]},

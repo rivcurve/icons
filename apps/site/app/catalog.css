@@ -7,6 +7,7 @@
 .catalog-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill,minmax(101px,1fr)); border-top: 1px solid var(--line); }
 .catalog-grid a { display: grid; place-items: center; align-content: center; gap: .55rem; min-height: 91px; height: 100%; padding: .55rem; text-align: center; text-decoration: none; border-bottom: 1px solid var(--line); }
 .catalog-grid a span { font-size: .75rem; overflow-wrap: anywhere; }
+.catalog-grid a small { color: var(--muted); font-size: .68rem; }
 .catalog-grid a:hover { background: var(--control-hover); color: var(--accent); }
 .catalog-empty { padding-block: 1rem; }
 .catalog-empty button { margin-top: .8rem; }

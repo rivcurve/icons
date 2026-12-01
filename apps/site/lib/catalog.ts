@@ -1,7 +1,14 @@
+import filledData from "../../../generated/filled.json";
 import data from "../../../generated/icons.json";
 
 const shapeTags = ["path", "circle", "ellipse", "rect", "line", "polyline", "polygon"] as const;
 type ShapeTag = typeof shapeTags[number];
+
+export type IconVariant = "refined" | "filled";
+
+export function parseIconVariant(value: string | null): IconVariant {
+  return value === "filled" ? "filled" : "refined";
+}
 
 export type IconRecord = {
   name: string;
@@ -29,7 +36,16 @@ export const icons: IconRecord[] = data.categories.flatMap(({ id, icons }) =>
 );
 
 const byName = new Map(icons.map((icon) => [icon.name, icon]));
-export const svgAttributes = data.svgAttrs;
+const filledByName = new Map(Object.entries(filledData.icons).map(([name, shapes]) => [
+  name, shapes.map(normalizeShape),
+]));
+
+export function iconArtwork(icon: IconRecord, variant: IconVariant) {
+  const filled = variant === "filled" ? filledByName.get(icon.name) : undefined;
+  return filled
+    ? { variant: "filled" as const, svgAttrs: filledData.svgAttrs, shapes: filled }
+    : { variant: "refined" as const, svgAttrs: data.svgAttrs, shapes: icon.shapes };
+}
 
 export function findIcon(name: string) {
   return byName.get(name);
@@ -58,8 +74,9 @@ function formatAttrs(attrs: Record<string, string | number>) {
     .join(" ");
 }
 
-export function iconSvg(icon: IconRecord, size = 24) {
-  const root = formatAttrs({ xmlns: "http://www.w3.org/2000/svg", width: size, height: size, ...svgAttributes });
-  const shapes = icon.shapes.map(({ tag, attrs }) => `  <${tag} ${formatAttrs(attrs)}/>`).join("\n");
+export function iconSvg(icon: IconRecord, size = 24, variant: IconVariant = "refined") {
+  const artwork = iconArtwork(icon, variant);
+  const root = formatAttrs({ xmlns: "http://www.w3.org/2000/svg", width: size, height: size, ...artwork.svgAttrs });
+  const shapes = artwork.shapes.map(({ tag, attrs }) => `  <${tag} ${formatAttrs(attrs)}/>`).join("\n");
   return `<svg ${root}>\n${shapes}\n</svg>\n`;
 }
