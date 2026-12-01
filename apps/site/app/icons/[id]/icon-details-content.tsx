@@ -29,7 +29,7 @@ export function IconDetailsContent({ icon, categoryLabel }: { icon: IconRecord; 
       <Link href={backHref} className="text-link">← All icons</Link>
       <header>
         <h1>{icon.name}</h1>
-        <p>{styleLabel} · {categoryLabel}{artwork.variant !== variant && " · Filled нет"}</p>
+        <p>{styleLabel} · {categoryLabel}{artwork.variant !== variant && " · Refined only"}</p>
       </header>
       <div className="detail-grid">
         <div className="detail-specimen">

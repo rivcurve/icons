@@ -108,7 +108,7 @@ export function Catalog() {
                 <Link href={`/icons/${name}/${variant === "filled" ? "?style=filled" : ""}`}>
                   <Icon name={name} size={size} variant={artwork.variant} />
                   <span>{name}</span>
-                  {artwork.variant !== variant && <small>Filled нет</small>}
+                  {artwork.variant !== variant && <small>Refined only</small>}
                 </Link>
               </li>
             );
