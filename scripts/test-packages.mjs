@@ -7,6 +7,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
+import { reactExample } from "./react-export.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const metadata = JSON.parse(readFileSync(join(root, "packages/icons/metadata.json"), "utf8"));
@@ -32,8 +33,14 @@ assert.deepEqual(
 assert.equal(Object.keys(react).length, metadata.icons.length, "every icon is exported once");
 
 for (const { name, category } of metadata.icons) {
-  const Icon = react[`${pascal(name)}Icon`];
+  const component = `${pascal(name)}Icon`;
+  const Icon = react[component];
   assert.ok(Icon, `${name}: missing React export`);
+  for (const size of [16, 20, 24]) {
+    const example = reactExample(name, size);
+    assert.ok(example.startsWith(`import { ${component} } from '@rivcurve/react';`), `${name}: catalog import`);
+    assert.ok(example.includes(`<${component} size={${size}} />`), `${name}: catalog JSX at ${size}px`);
+  }
   const svgFile = readFileSync(join(root, "packages/icons/svg/refined", `${name}.svg`), "utf8");
   const refinedSource = readFileSync(join(root, "icons/refined", category, `${name}.svg`), "utf8");
   assert.deepEqual(shapesOf(svgFile), shapesOf(refinedSource), `${name}: SVG package must use Refined source`);

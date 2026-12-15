@@ -4,6 +4,14 @@ import data from "../../../generated/icons.json";
 const shapeTags = ["path", "circle", "ellipse", "rect", "line", "polyline", "polygon"] as const;
 type ShapeTag = typeof shapeTags[number];
 
+export const iconSizes = [16, 20, 24] as const;
+export type IconSize = typeof iconSizes[number];
+
+export function parseIconSize(value: string | null): IconSize {
+  return iconSizes.find((size) => String(size) === value) ?? 24;
+}
+
+export const variantOptions = [{ value: "refined", label: "Refined" }, { value: "filled", label: "Filled" }];
 export type IconVariant = "refined" | "filled";
 
 export function parseIconVariant(value: string | null): IconVariant {
@@ -39,6 +47,10 @@ const byName = new Map(icons.map((icon) => [icon.name, icon]));
 const filledByName = new Map(Object.entries(filledData.icons).map(([name, shapes]) => [
   name, shapes.map(normalizeShape),
 ]));
+
+export function hasFilledArtwork(icon: IconRecord) {
+  return filledByName.has(icon.name);
+}
 
 export function iconArtwork(icon: IconRecord, variant: IconVariant) {
   const filled = variant === "filled" ? filledByName.get(icon.name) : undefined;

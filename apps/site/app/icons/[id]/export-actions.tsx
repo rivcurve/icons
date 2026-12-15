@@ -1,0 +1,59 @@
+"use client";
+
+import Link from "next/link";
+import { useState } from "react";
+import { CodeBlock } from "@/components/arc/code-block/code-block";
+import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
+import { Icon } from "@/components/icon";
+import { iconSvg, type IconRecord, type IconSize, type IconVariant } from "@/lib/catalog";
+import { reactExample } from "../../../../../scripts/react-export.mjs";
+
+const formats = [
+  { value: "svg", label: "SVG" },
+  { value: "react", label: "React" },
+];
+
+type ExportProps = { icon: IconRecord; variant: IconVariant; size: IconSize };
+
+export function ExportActions({ icon, variant, size }: ExportProps) {
+  const [format, setFormat] = useState("svg");
+  const filled = variant === "filled";
+  const react = !filled && format === "react";
+  const svg = iconSvg(icon, size, variant);
+  const file = `${icon.name}.svg`;
+
+  return (
+    <section className="export-actions" aria-label="Export icon">
+      <div className="export-toolbar">
+        {filled ? <strong>SVG only</strong> : (
+          <SegmentedControl
+            className="arc-segments"
+            label="Export format"
+            options={formats}
+            value={format}
+            onValueChange={setFormat}
+          />
+        )}
+        <a className="button button-secondary" href={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`} download={file}>
+          <Icon name="download" size={16} /> Download SVG
+        </a>
+      </div>
+      <CodeBlock
+        key={`${icon.name}-${size}-${format}`}
+        code={react ? reactExample(icon.name, size) : svg}
+        language={react ? "tsx" : "svg"}
+        filename={react ? "Example.tsx" : file}
+        copyLabel={react ? "Copy React" : "Copy SVG"}
+      />
+      <p className="export-note">
+        {filled ? (
+          "Choose Refined for a React component. Filled icons are available as SVGs only."
+        ) : react ? (
+          <><Link href="/docs/#react">Install @rivcurve/react</Link> first. Add a <code>title</code> if the icon conveys meaning on its own.</>
+        ) : (
+          <>Inline SVGs inherit your text color. <Link href="/docs/#current-color">See styling tips</Link></>
+        )}
+      </p>
+    </section>
+  );
+}

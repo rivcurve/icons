@@ -2,17 +2,24 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
 import { Icon } from "@/components/icon";
-import { iconArtwork, parseIconVariant, type IconRecord, type IconVariant } from "@/lib/catalog";
-import { catalogHref } from "@/lib/catalog-links";
-import { SvgActions } from "./svg-actions";
+import {
+  hasFilledArtwork, iconArtwork, iconSizes, parseIconSize, parseIconVariant, variantOptions,
+  type IconRecord, type IconSize, type IconVariant,
+} from "@/lib/catalog";
+import { catalogHref, iconParams } from "@/lib/catalog-links";
+import { ExportActions } from "./export-actions";
 
 export function IconDetailsContent({ icon, categoryLabel }: { icon: IconRecord; categoryLabel: string }) {
   const [variant, setVariant] = useState<IconVariant>("refined");
+  const [size, setSize] = useState<IconSize>(24);
 
   useEffect(() => {
     function readLocation() {
-      setVariant(parseIconVariant(new URLSearchParams(window.location.search).get("style")));
+      const params = new URLSearchParams(window.location.search);
+      setVariant(parseIconVariant(params.get("style")));
+      setSize(parseIconSize(params.get("size")));
     }
 
     readLocation();
@@ -20,27 +27,57 @@ export function IconDetailsContent({ icon, categoryLabel }: { icon: IconRecord; 
     return () => window.removeEventListener("popstate", readLocation);
   }, []);
 
+  function change(nextSize: IconSize, nextVariant: IconVariant) {
+    setSize(nextSize);
+    setVariant(nextVariant);
+    const url = new URL(window.location.href);
+    url.search = iconParams(nextSize, nextVariant).toString();
+    window.history.replaceState(null, "", url);
+  }
+
   const artwork = iconArtwork(icon, variant);
   const styleLabel = artwork.variant === "filled" ? "Filled" : "Refined";
-  const backHref = catalogHref(new URLSearchParams(variant === "filled" ? "style=filled" : ""));
+  const params = iconParams(size, variant);
 
   return (
     <article className="wrap subpage details">
-      <Link href={backHref} className="text-link">← All icons</Link>
-      <header>
-        <h1>{icon.name}</h1>
-        <p>{styleLabel} · {categoryLabel}{artwork.variant !== variant && " · Refined only"}</p>
+      <Link href={catalogHref(params)} className="text-link"><Icon name="arrow-left" size={15} /> All icons</Link>
+      <header className="detail-heading">
+        <div>
+          <h1>{icon.name}</h1>
+          <p>{artwork.variant === variant ? styleLabel : "Refined only"} · {categoryLabel}</p>
+        </div>
+        {hasFilledArtwork(icon) && (
+          <SegmentedControl
+            className="arc-segments"
+            label="Icon style"
+            options={variantOptions}
+            value={variant}
+            onValueChange={(value) => change(size, parseIconVariant(value))}
+          />
+        )}
       </header>
       <div className="detail-grid">
         <div className="detail-specimen">
-          <Icon name={icon.name} size={112} variant={artwork.variant} />
-          <ul>
-            {[16, 20, 24].map((size) => (
-              <li key={size}><Icon name={icon.name} size={size} variant={artwork.variant} /><span>{size} px</span></li>
+          <div className="detail-drawing"><Icon name={icon.name} size={112} variant={artwork.variant} /></div>
+          <fieldset className="detail-sizes">
+            <legend>Export size</legend>
+            {iconSizes.map((value) => (
+              <label key={value}>
+                <input
+                  type="radio"
+                  name="size"
+                  value={value}
+                  checked={value === size}
+                  onChange={() => change(value, variant)}
+                />
+                <Icon name={icon.name} size={value} variant={artwork.variant} />
+                <span>{value} px</span>
+              </label>
             ))}
-          </ul>
+          </fieldset>
         </div>
-        <SvgActions icon={icon} variant={artwork.variant} />
+        <ExportActions key={artwork.variant} icon={icon} variant={artwork.variant} size={size} />
       </div>
     </article>
   );

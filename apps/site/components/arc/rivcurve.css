@@ -54,11 +54,6 @@
   --ease-spring: var(--ease-standard);
 }
 
-.svg-actions > .arc-export-select {
-  justify-self: start;
-  min-inline-size: 7rem;
-}
-
 /* Documentation code blocks reuse the page's warm surfaces and text colors. */
 :root {
   --border-subtle: var(--line);

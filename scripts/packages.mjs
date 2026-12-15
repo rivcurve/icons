@@ -4,6 +4,7 @@
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { componentName } from "./react-export.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const catalog = JSON.parse(readFileSync(join(root, "generated", "icons.json"), "utf8"));
@@ -13,9 +14,6 @@ const style = "refined";
 const icons = catalog.categories.flatMap((category) =>
   category.icons.map((icon) => ({ ...icon, category: category.id })),
 );
-
-const pascal = (name) => name.split("-").map((part) => part[0].toUpperCase() + part.slice(1)).join("");
-const componentName = (name) => `${pascal(name)}Icon`;
 
 const seen = new Map();
 for (const { name } of icons) {

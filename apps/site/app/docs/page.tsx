@@ -115,7 +115,9 @@ export default function DocsPage() {
             </div>
             {published ? (
               <>
-                <p>Install <code>{packageName}</code>. Each icon is its own module, so your bundle keeps only the icons you import. Components accept <code>size</code>, <code>color</code>, <code>strokeWidth</code> and <code>title</code>, and pass other SVG props and <code>ref</code> to the <code>&lt;svg&gt;</code>. Icon names may still change before 1.0.</p>
+                <p>Install <code>{packageName}</code>. Open a Refined icon in the <Link href={catalogAnchor}>catalog</Link>, pick a size, then choose <b>React</b> and <b>Copy React</b>. Each named export is a separate module for tree shaking.</p>
+                <p>Filled icons are available as SVGs in the catalog only.</p>
+                <p>Components accept <code>size</code>, <code>color</code>, <code>strokeWidth</code> and <code>title</code>, and pass other SVG props and <code>ref</code> to the <code>&lt;svg&gt;</code>. Icon names may still change before 1.0.</p>
                 <CodeExample label="Terminal" source={`npm install ${packageName}`} />
                 <p>Icons are decorative by default and render with <code>aria-hidden="true"</code>. Give an icon a <code>title</code> when it carries meaning on its own.</p>
               </>
