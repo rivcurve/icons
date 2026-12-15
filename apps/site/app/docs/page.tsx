@@ -2,169 +2,141 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { catalogAnchor } from "@/lib/catalog-links";
 import { Icon } from "@/components/icon";
-import { findIcon, icons, iconSvg } from "@/lib/catalog";
+import { icons } from "@/lib/catalog";
 import { issues, releases, repository } from "@/lib/project-links";
 import { CodeExample } from "./code-example";
-import { DocsNavigation } from "./navigation";
+import { DocsJump, DocsNavigation } from "./navigation";
 import styles from "./docs.module.css";
 
 export const metadata: Metadata = {
   title: "Documentation",
-  description: "Get started with Rivcurve: install the SVG and React packages, use Refined icons accessibly, and learn how to contribute.",
+  description: "Install Rivcurve for React or use it as SVG. Copy a working example, then check size, color and accessibility.",
 };
 
-
-const frameworkExamples = [
-  {
-    id: "react",
-    name: "React",
-    packageName: "@rivcurve/react",
-    status: "Alpha",
-    published: true,
-    filename: "FolderAction.tsx",
-    snippet: `import { FolderOpenIcon } from '@rivcurve/react';
-
-export function FolderAction() {
-  return (
-    <button type="button">
-      <FolderOpenIcon size={20} />
-      Open folder
-    </button>
-  );
-}`,
-  },
-  {
-    id: "vue",
-    name: "Vue",
-    packageName: "@rivcurve/vue",
-    status: "Planned API",
-    published: false,
-    filename: "FolderAction.vue",
-    snippet: `<script setup>
-import { FolderOpenIcon } from '@rivcurve/vue';
-</script>
-
-<template>
-  <button type="button">
-    <FolderOpenIcon :size="20" aria-hidden="true" />
-    Open folder
-  </button>
-</template>`,
-  },
+const publishedIconCount = 108;
+const reactInstall = "npm install @rivcurve/react@0.1.0";
+const reactExample = "import { FolderOpenIcon } from '@rivcurve/react';\n\nexport default function Example() {\n  return (\n    <button type=\"button\">\n      <FolderOpenIcon size={20} />\n      Open folder\n    </button>\n  );\n}";
+const svgInstall = "npm install @rivcurve/icons@0.1.0";
+const svgCopy = "cp node_modules/@rivcurve/icons/svg/refined/folder-open.svg ./folder-open.svg";
+const svgExample = "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<title>Rivcurve SVG example</title>\n<button type=\"button\">\n  <img\n    src=\"./folder-open.svg\"\n    width=\"20\"\n    height=\"20\"\n    alt=\"\"\n  />\n  Open folder\n</button>\n</html>";
+const accessibleExample = "import { FolderOpenIcon, ShieldCheckIcon }\n  from '@rivcurve/react';\n\nexport default function Example() {\n  return (\n    <>\n      <button type=\"button\" aria-label=\"Open folder\">\n        <FolderOpenIcon size={20} />\n      </button>\n      <ShieldCheckIcon size={20} aria-label=\"Verified\" />\n    </>\n  );\n}";
+const filled = [
+  ["contact-card", "Contact card"], ["key", "Key"], ["settings", "Settings"],
+  ["shield-check", "Shield check"], ["user-check", "User check"],
 ] as const;
 
-const localSvgExample = `<button type="button">
-  <img src="./folder-open.svg" width="20" height="20" alt="" />
-  Open folder
-</button>`;
+function SectionTitle({ id, index, title, note }: { id: string; index: string; title: string; note?: string }) {
+  return (
+    <div className={styles.sectionHeading}>
+      <span className={styles.index} aria-hidden="true">{index}</span>
+      <h2 id={id} tabIndex={-1}>{title}</h2>
+      {note && <span className={styles.tag}>{note}</span>}
+    </div>
+  );
+}
+
+function FolderPreview() {
+  return (
+    <figure className={styles.preview}>
+      <span className={styles.sampleButton}><Icon name="folder-open" size={20} /> Open folder</span>
+      <figcaption>Preview · 20 px · Refined</figcaption>
+    </figure>
+  );
+}
 
 export default function DocsPage() {
-  const folderIcon = findIcon("folder-open");
-  const svgSource = folderIcon ? iconSvg(folderIcon, 20).trimEnd() : "";
-
   return (
     <div className={`wrap ${styles.layout}`}>
       <DocsNavigation />
       <article className={styles.content}>
-        <header id="overview" className={styles.intro}>
-          <h1>Get started</h1>
-          <p>Use Rivcurve’s Refined icons in product interfaces. The first collection includes {icons.length} outline icons built on a 24 × 24 grid.</p>
-          <div className={styles.actions}>
-            <a className={`button button-primary ${styles.action}`} href="#svg">
-              <Icon name="download" size={17} /> Start with SVG
-            </a>
-            <Link className={`button button-secondary ${styles.action}`} href={catalogAnchor}>
-              Browse the catalog <Icon name="arrow-right" size={17} />
-            </Link>
+        <header className={styles.intro}>
+          <p className={styles.eyebrow}>Documentation <span>Alpha · 0.1.0</span></p>
+          <h1 id="overview" tabIndex={-1}>Get started</h1>
+          <p className={styles.lede}>Put a Rivcurve icon in your interface. Use a React component or take the SVG anywhere.</p>
+          <div className={styles.routes}>
+            <DocsJump to="react" className={styles.route}>
+              <span className={styles.routeGlyph}><Icon name="code" size={20} /></span>
+              <span><strong>Use React</strong><small>Import one named component.</small></span>
+              <Icon name="arrow-right" size={16} />
+            </DocsJump>
+            <DocsJump to="svg" className={styles.route}>
+              <span className={styles.routeGlyph}><Icon name="file" size={20} /></span>
+              <span><strong>Use SVG</strong><small>Download a file or install the pack.</small></span>
+              <Icon name="arrow-right" size={16} />
+            </DocsJump>
           </div>
+          <p className={styles.catalogLine}>{icons.length} Refined icons <span aria-hidden="true">·</span> MIT <span aria-hidden="true">·</span> <Link href={catalogAnchor}>Browse the catalog</Link></p>
         </header>
 
-        <section aria-labelledby="svg">
-          <h2 id="svg">Use SVGs</h2>
-          <p>SVGs are available directly from the catalog. Open an icon, choose an export size, then download the file or copy its markup. To keep every icon in your project, install <code>@rivcurve/icons</code>: files live at <code>svg/refined/&lt;name&gt;.svg</code>.</p>
-          <ol id="download-steps" className={styles.steps}>
-            <li>Open <Link href="/icons/folder-open/">Folder open</Link> and select <b>20 px</b>.</li>
-            <li>Choose <b>Download SVG</b> and save <code>folder-open.svg</code> next to your HTML file.</li>
-            <li>Add the markup below. Open the HTML file in your browser to see the result.</li>
-          </ol>
-          <div className={styles.preview} aria-label="Example button preview">
-            <span><Icon name="folder-open" size={20} /> Open folder</span>
-            <p>20 px icon · 24 × 24 viewBox</p>
-          </div>
-          <CodeExample label="index.html" source={localSvgExample} />
+        <section className={styles.section} aria-labelledby="react">
+          <SectionTitle id="react" index="01" title="Use React" note="Refined" />
+          <p>In an existing React project, install <code>@rivcurve/react</code>. Replace <code>src/App.tsx</code> in Vite or <code>app/page.tsx</code> in Next.js with the example below.</p>
+          <CodeExample label="Terminal" language="sh" copyLabel="Copy install" source={reactInstall} />
+          <CodeExample label="App.tsx" copyLabel="Copy React" source={reactExample} />
+          <FolderPreview />
+          <p>For another icon, choose a size in its catalog detail, switch to <b>React</b>, then select <b>Copy React</b>. If an icon only offers SVG, that artwork is not in this React release.</p>
+
+          <h3>Component props</h3>
+          <dl className={styles.definitions}>
+            <div><dt><code>size</code></dt><dd>Sets width and height together. Default: <code>24</code>. Start with <code>16</code>, <code>20</code> or <code>24</code>.</dd></div>
+            <div><dt><code>color</code></dt><dd>Sets stroke color. By default <code>currentColor</code> inherits the text color.</dd></div>
+            <div><dt><code>strokeWidth</code></dt><dd>Sets stroke thickness on the drawing grid. Default: <code>2</code>.</dd></div>
+            <div><dt>SVG props and <code>ref</code></dt><dd>Pass attributes such as <code>className</code>, <code>aria-label</code> and <code>title</code>. The ref points to the root <code>&lt;svg&gt;</code>.</dd></div>
+          </dl>
+          <p><strong>Bundle only what you use.</strong> Prefer a named import such as <code>FolderOpenIcon</code>. The package exports separate ESM modules to support tree shaking. Production results depend on your bundler; avoid looking up icons by indexing a namespace import with a dynamic key.</p>
         </section>
 
-        <section aria-labelledby="styling">
-          <h2 id="styling">Size and color</h2>
-          <p>The 24 × 24 viewBox is the drawing grid. Change width and height together to display an icon at 16, 20, or 24 px without distorting it.</p>
+        <section className={styles.section} aria-labelledby="svg">
+          <SectionTitle id="svg" index="02" title="Use SVG" note="Any stack" />
+          <p id="download-steps"><strong>One file:</strong> open <Link href="/icons/folder-open/">Folder open</Link>, pick a size and download <code>folder-open.svg</code>. Save it next to <code>index.html</code>. No build step required.</p>
+          <p><strong>The whole Refined set:</strong> install <code>@rivcurve/icons</code> in an existing npm project. Copy the SVG from the package to the directory that will serve your HTML.</p>
+          <CodeExample label="Terminal" language="sh" copyLabel="Copy install" source={svgInstall} />
+          <CodeExample label="Terminal" language="sh" copyLabel="Copy command" source={svgCopy} />
+          <CodeExample label="index.html" copyLabel="Copy HTML" source={svgExample} />
+          <p>Open <code>index.html</code> in a browser. The empty <code>alt</code> leaves the visible button text as its accessible name.</p>
+
+          <h3 id="styling" tabIndex={-1}>Size and color</h3>
           <div className={styles.sizeSample} aria-label="Folder icon at 16, 20 and 24 pixels">
-            {[16, 20, 24].map((size) => <div key={size}><Icon name="folder-open" size={size} /><code>{size} px</code></div>)}
+            {[16, 20, 24].map((size) => <div key={size}><Icon name="folder-open" size={size} /><span>{size} px</span></div>)}
           </div>
-          <h3 id="current-color">Match the surrounding text color</h3>
-          <p>Paste the SVG in your markup and set <code>color</code> on its container. Refined strokes use <code>currentColor</code>. An SVG loaded through <code>&lt;img&gt;</code> cannot inherit the page’s text color.</p>
-          {svgSource && <CodeExample label="folder-open.svg" source={svgSource} />}
-          <h3 id="stroke">Adjust stroke weight carefully</h3>
-          <p>The original stroke width is 2 units. Keep it consistent across related icons, and check a change at 16 px before using it throughout a toolbar.</p>
+          <p id="current-color">Keep the <code>24 × 24</code> viewBox and change the width and height together. Inline SVG inherits text color through <code>currentColor</code>. An SVG loaded as <code>&lt;img&gt;</code> does not inherit the surrounding page color.</p>
+          <p id="stroke">The default Refined stroke is 2 units. Keep it consistent across related icons, and test weight changes at 16 px.</p>
         </section>
 
-        {frameworkExamples.map(({ id, name, packageName, status, published, filename, snippet }) => (
-          <section key={id} aria-labelledby={id}>
-            <div className={styles.sectionHeading}>
-              <h2 id={id}>{name}</h2>
-              <span>{status}</span>
-            </div>
-            {published ? (
-              <>
-                <p>Install <code>{packageName}</code>. Open a Refined icon in the <Link href={catalogAnchor}>catalog</Link>, pick a size, then choose <b>React</b> and <b>Copy React</b>. Each named export is a separate module for tree shaking.</p>
-                <p>Filled icons are available as SVGs in the catalog only.</p>
-                <p>Components accept <code>size</code>, <code>color</code>, <code>strokeWidth</code> and <code>title</code>, and pass other SVG props and <code>ref</code> to the <code>&lt;svg&gt;</code>. Icon names may still change before 1.0.</p>
-                <CodeExample label="Terminal" source={`npm install ${packageName}`} />
-                <p>Icons are decorative by default and render with <code>aria-hidden="true"</code>. Give an icon a <code>title</code> when it carries meaning on its own.</p>
-              </>
-            ) : (
-              <p>The <code>{packageName}</code> package is in development and has not been published. The example shows the intended component API. Use the <a href="#svg">SVG workflow</a> or the <a href="#react">React package</a> today.</p>
-            )}
-            <CodeExample label={filename} source={snippet} />
-          </section>
-        ))}
+        <section className={styles.section} aria-labelledby="vue">
+          <SectionTitle id="vue" index="03" title="Vue and other stacks" />
+          <p>Only the React and SVG packages are published. In Vue or another stack, follow the <DocsJump to="svg">SVG guide</DocsJump> and save the file in the app’s public assets, or inline the SVG when it should inherit text color.</p>
+        </section>
 
-        <section aria-labelledby="accessibility">
-          <h2 id="accessibility">Accessibility</h2>
+        <section className={styles.section} aria-labelledby="accessibility">
+          <SectionTitle id="accessibility" index="04" title="Accessibility" />
           <dl className={styles.definitions}>
-            <div><dt>Decorative icons</dt><dd>When text already describes the action, use <code>alt=""</code> on an image or <code>aria-hidden="true"</code> on inline SVG.</dd></div>
-            <div id="icon-buttons"><dt>Icon-only buttons</dt><dd>Put the accessible name on the button itself, for example <code>aria-label="Open folder"</code>. Keep the icon inside decorative.</dd></div>
-            <div><dt>Meaningful standalone icons</dt><dd>Use descriptive <code>alt</code> text for an image. For inline SVG, add <code>role="img"</code> and an accessible name.</dd></div>
+            <div><dt>Text already names it</dt><dd>React icons are decorative by default. Use <code>alt=""</code> for an SVG image or <code>aria-hidden="true"</code> for a decorative inline SVG.</dd></div>
+            <div id="icon-buttons"><dt>Icon-only control</dt><dd>Name the control itself, not the decoration inside it.</dd></div>
+            <div><dt>Standalone meaning</dt><dd>Give a React icon an <code>aria-label</code>, <code>aria-labelledby</code> or <code>title</code>. The component uses <code>role="img"</code> when labelled. For a standalone SVG image, use descriptive <code>alt</code> text.</dd></div>
           </dl>
+          <CodeExample label="Accessibility.tsx" copyLabel="Copy React" source={accessibleExample} />
         </section>
 
-        <section aria-labelledby="contributing">
-          <h2 id="contributing">Contributing</h2>
-          <p>For an icon request, describe the interface action or state it represents, link a similar Refined icon if one exists, and include a screenshot or sketch. When editing a shape, compare it alongside its neighbors at 16, 20, and 24 px.</p>
-          <p>Read the <a href={`${repository}/blob/main/DESIGN_GUIDELINES.md`}>icon design guidelines</a> or <a href={issues}>view issues on GitHub</a>.</p>
-        </section>
-
-        <section aria-labelledby="releases">
-          <h2 id="releases">Release status</h2>
+        <section className={styles.section} aria-labelledby="releases">
+          <SectionTitle id="releases" index="05" title="What ships today" />
           <dl className={styles.definitions}>
-            <div><dt>Available now</dt><dd>The Refined catalog with search and exports, plus the <code>@rivcurve/icons</code> SVG and <code>@rivcurve/react</code> packages in alpha.</dd></div>
-            <div><dt>In development</dt><dd>The Filled style for every icon, new icon series, and the Vue package.</dd></div>
-            <div><dt>Planned for later</dt><dd>Flutter support following the web release.</dd></div>
+            <div><dt>Published · 0.1.0</dt><dd>{publishedIconCount} Refined icons as <a href="https://www.npmjs.com/package/@rivcurve/react/v/0.1.0">React components</a> and <a href="https://www.npmjs.com/package/@rivcurve/icons/v/0.1.0">SVG files</a>. Icon names can change before 1.0.</dd></div>
+            <div><dt>Catalog · Filled pilot</dt><dd>Five Filled SVGs are available to copy or download on the site. They are not in either npm package.</dd></div>
+            <div><dt>Planned</dt><dd>Broader Filled coverage and more framework packages. Use SVG today for Vue and other stacks.</dd></div>
           </dl>
-          <p>Follow progress in the <a href={repository}>Rivcurve repository</a> and check <a href={releases}>GitHub Releases</a> for changes in each version.</p>
+          <ul className={styles.filledList} aria-label="Filled SVG pilot">
+            {filled.map(([name, label]) => (
+              <li key={name}><Link href={`/icons/${name}/?style=filled`}><Icon name={name} variant="filled" size={20} />{label}</Link></li>
+            ))}
+          </ul>
+        </section>
+
+        <section className={styles.section} aria-labelledby="contributing">
+          <SectionTitle id="contributing" index="06" title="Contributing" />
+          <p>For an icon request, describe the UI action or state and show where it appears. Read the <a href={`${repository}/blob/main/DESIGN_GUIDELINES.md`}>design guidelines</a>, <a href={issues}>open issues</a> or <a href={releases}>follow releases</a>.</p>
         </section>
       </article>
-      <aside className={styles.outline}>
-        <nav aria-label="Quick links within this guide">
-          <p>On this page</p>
-          <a href="#download-steps">Download an SVG</a>
-          <a href="#current-color">Inherit text color</a>
-          <a href="#stroke">Scale stroke weight</a>
-          <a href="#icon-buttons">Name icon buttons</a>
-        </nav>
-        <a className={styles.sourceLink} href={`${repository}/tree/main/icons`}>
-          <Icon name="external-link" size={15} /> SVG source
-        </a>
-      </aside>
     </div>
   );
 }
