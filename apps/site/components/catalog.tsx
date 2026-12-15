@@ -7,13 +7,13 @@ import { Button } from "@/components/arc/button/button";
 import { SearchField } from "@/components/arc/search-field/search-field";
 import { Select } from "@/components/arc/select/select";
 import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
-import { categories, iconArtwork, parseIconVariant, searchIcons, type IconVariant } from "@/lib/catalog";
-import { catalogHref } from "@/lib/catalog-links";
+import {
+  categories, iconArtwork, iconSizes, parseIconSize, parseIconVariant, searchIcons, variantOptions,
+  type IconSize, type IconVariant,
+} from "@/lib/catalog";
+import { catalogHref, iconParams } from "@/lib/catalog-links";
 
-const sizes = [16, 20, 24] as const;
-type Size = typeof sizes[number];
-const sizeOptions = sizes.map((size) => ({ value: String(size), label: `${size} px` }));
-const variantOptions = [{ value: "refined", label: "Refined" }, { value: "filled", label: "Filled" }];
+const sizeOptions = iconSizes.map((size) => ({ value: String(size), label: `${size} px` }));
 const categoryOptions = [{ value: "all", label: "All categories" }, ...categories.map(({ id, label }) => ({ value: id, label }))];
 
 export function Catalog() {
@@ -21,7 +21,7 @@ export function Catalog() {
   const [searchReady, setSearchReady] = useState(false);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
-  const [size, setSize] = useState<Size>(24);
+  const [size, setSize] = useState<IconSize>(24);
   const [variant, setVariant] = useState<IconVariant>("refined");
 
   useEffect(() => {
@@ -31,7 +31,7 @@ export function Catalog() {
       setQuery(params.get("q") ?? "");
       setCategory(categories.find(({ id }) => id === selectedCategory)?.id ?? "all");
       setVariant(parseIconVariant(params.get("style")));
-      setSize(sizes.find((value) => String(value) === params.get("size")) ?? 24);
+      setSize(parseIconSize(params.get("size")));
     }
 
     readLocation();
@@ -40,16 +40,14 @@ export function Catalog() {
     return () => window.removeEventListener("popstate", readLocation);
   }, []);
 
-  function change(nextQuery: string, nextCategory: string, nextSize: Size, nextVariant = variant) {
+  function change(nextQuery: string, nextCategory: string, nextSize: IconSize, nextVariant = variant) {
     setQuery(nextQuery);
     setCategory(nextCategory);
     setSize(nextSize);
     setVariant(nextVariant);
-    const params = new URLSearchParams();
+    const params = iconParams(nextSize, nextVariant);
     if (nextQuery) params.set("q", nextQuery);
     if (nextCategory !== "all") params.set("category", nextCategory);
-    if (nextSize !== 24) params.set("size", String(nextSize));
-    if (nextVariant === "filled") params.set("style", nextVariant);
     window.history.replaceState(null, "", catalogHref(params));
   }
 
@@ -59,6 +57,7 @@ export function Catalog() {
   }
 
   const results = searchIcons(query, category);
+  const detailParams = iconParams(size, variant);
 
   return (
     <section aria-label="Icon catalog">
@@ -91,10 +90,7 @@ export function Catalog() {
           label="Icon size"
           options={sizeOptions}
           value={String(size)}
-          onValueChange={(value) => {
-            const selected = sizes.find((option) => String(option) === value);
-            if (selected !== undefined) change(query, category, selected);
-          }}
+          onValueChange={(value) => change(query, category, parseIconSize(value))}
         />
       </div>
       <p className="result-count" role="status">{results.length} {results.length === 1 ? "icon" : "icons"}</p>
@@ -105,7 +101,7 @@ export function Catalog() {
             const artwork = iconArtwork(icon, variant);
             return (
               <li key={name}>
-                <Link href={`/icons/${name}/${variant === "filled" ? "?style=filled" : ""}`}>
+                <Link href={`/icons/${name}/${detailParams.size ? `?${detailParams}` : ""}`}>
                   <Icon name={name} size={size} variant={artwork.variant} />
                   <span>{name}</span>
                   {artwork.variant !== variant && <small>Refined only</small>}

@@ -10,6 +10,8 @@ import styles from "./code-block.module.css";
 export interface CodeBlockProps {
   /** Source shown in the block and copied by the action. */
   code: string;
+  /** Describes what will be copied, including for icon-only controls. */
+  copyLabel?: string;
   /** File name displayed in the header. */
   filename?: string;
   /** Used for the header label and lightweight syntax highlighting. */
@@ -103,7 +105,7 @@ function FileName({ name, reduced }: { name: string; reduced: boolean }) {
   </motion.span>;
 }
 
-export function CodeBlock({ code, filename, language = "tsx", maxLines }: CodeBlockProps) {
+export function CodeBlock({ code, filename, language = "tsx", maxLines, copyLabel }: CodeBlockProps) {
   const displayLanguage = normaliseLanguage(language);
   const reduced = useReducedMotion() ?? false;
   const preId = useId();
@@ -158,13 +160,13 @@ export function CodeBlock({ code, filename, language = "tsx", maxLines }: CodeBl
 
   return (
     <section className={styles.block} aria-label={filename ? `${filename} source code` : `${displayLanguage} source code`} style={maxLines ? { "--code-lines": maxLines } as CSSProperties : undefined}>
-      <header className={styles.header}>
+      <header className={styles.header} data-copy-label={copyLabel}>
         <div className={styles.file}>
           <Icon name="file-text" size={16} />
           <FileName name={filename ?? "Source code"} reduced={reduced} />
-          <span className={styles.language}>{displayLanguage}</span>
+          {(!copyLabel || !filename?.endsWith(`.${displayLanguage}`)) && <span className={styles.language}>{displayLanguage}</span>}
         </div>
-        <CopyButton value={code} label="Copy code" onCopyError={selectSource} />
+        <CopyButton value={code} label={copyLabel ?? "Copy code"} onCopyError={selectSource} />
       </header>
       <motion.div className={styles.viewport} style={{ height }}>
         <pre ref={preRef} id={preId} className={styles.pre} tabIndex={0} aria-label="Selectable source code">

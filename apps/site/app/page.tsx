@@ -10,7 +10,7 @@ import "./homepage.css";
 
 const principles = [
   { icon: "layout-grid", title: "Clear at small sizes", text: "Compare each icon at 16, 20 and 24 px in the catalog." },
-  { icon: "git-branch", title: "One drawing per icon", text: "The same SVG source drives the catalog and future framework packages." },
+  { icon: "git-branch", title: "One drawing per icon", text: "The catalog, SVG files and React components share the same Refined artwork." },
   { icon: "file-text", title: "Built to be shared", text: "Inspect the source and see the rules behind Refined on GitHub." },
 ];
 
@@ -20,7 +20,7 @@ export default function Home() {
       <section className="wrap home-intro">
         <div>
           <h1>Icons for real interfaces.</h1>
-          <p>Refined is an open-source collection of rounded outline icons in development.</p>
+          <p>Open-source outline icons for React and SVG. Find an icon, pick a size and copy the code.</p>
         </div>
         <Link className="button button-primary" href="/docs/">Get started <Icon name="arrow-right" size={17} /></Link>
       </section>
@@ -60,7 +60,7 @@ export default function Home() {
         </ul>
       </section>
       <section className="wrap project-section" aria-labelledby="project-title">
-        <div><h2 id="project-title">Follow the project on GitHub</h2><p>Rivcurve is in development. GitHub will host the source, release notes and icon requests.</p></div>
+        <div><h2 id="project-title">Follow the project on GitHub</h2><p>Explore the source, read the release notes or request an icon.</p></div>
         <div className="project-actions">
           <a className="button button-primary" href={repository}>View repository <Icon name="external-link" size={16} /></a>
           <a className="text-link" href={issues}>Project issues <Icon name="arrow-right" size={16} /></a>
