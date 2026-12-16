@@ -1,0 +1,89 @@
+/* Adapted from the MIT UIArc Free Theme Switch: https://uiarc.dev/r/theme-switch.json. */
+.switcher {
+  --theme-cell: 34px;
+  --theme-height: 32px;
+  --theme-inset: 3px;
+  --theme-index: 2;
+  position: relative;
+  isolation: isolate;
+  display: inline-grid;
+  grid-template-columns: repeat(3, var(--theme-cell));
+  flex: none;
+  min-inline-size: 0;
+  padding: var(--theme-inset);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--soft);
+}
+
+/* Match the stored theme applied by the head script before hydration and before motion is enabled. */
+:global(html[data-theme="light"]) .switcher { --theme-index: 0; }
+:global(html[data-theme="dark"]) .switcher { --theme-index: 1; }
+
+.switcher::before {
+  position: absolute;
+  z-index: -1;
+  inset: var(--theme-inset) auto var(--theme-inset) var(--theme-inset);
+  inline-size: var(--theme-cell);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 12%, transparent);
+  transform: translateX(calc(var(--theme-index) * var(--theme-cell)));
+  pointer-events: none;
+  content: "";
+}
+
+.switcher[data-settled]::before { transition: transform var(--duration-spring) var(--ease-spring); }
+
+.switcher .option {
+  inline-size: var(--theme-cell);
+  min-inline-size: var(--theme-cell);
+  min-block-size: var(--theme-height);
+  padding: 0;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+}
+
+.switcher .option:focus-visible {
+  z-index: 1;
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .switcher .option:hover { color: var(--ink); }
+}
+
+:global(html[data-theme="light"]) .switcher .option[data-choice="light"],
+:global(html[data-theme="dark"]) .switcher .option[data-choice="dark"],
+:global(html:not([data-theme])) .switcher .option[data-choice="system"] {
+  color: var(--accent);
+}
+
+.iconWrap {
+  position: relative;
+  display: inline-grid;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 20px;
+  place-items: center;
+}
+
+.icon {
+  position: absolute;
+  display: grid;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+}
+
+@media (max-width: 450px) {
+  .switcher { --theme-cell: 30px; --theme-height: 30px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .switcher[data-settled]::before { transition: none; }
+}

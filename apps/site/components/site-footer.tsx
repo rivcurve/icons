@@ -8,12 +8,13 @@ export function SiteFooter() {
     <footer className="site-footer">
       <div className="wrap footer-grid">
         <div className="footer-intro">
-          <Link href="/" className="wordmark"><BrandMark /> Rivcurve</Link>
-          <p>Refined outline icons for product interfaces.</p>
+          <a href="/" className="wordmark"><BrandMark /> Rivcurve</a>
+          <p>Rounded icons for React and SVG.</p>
+          <p><a href={`${repository}/blob/main/LICENSE`}>MIT license</a> · vend1k12 and Rivcurve contributors</p>
         </div>
         <nav aria-label="Library">
           <h2>Library</h2>
-          <Link href={catalogAnchor}>Icon catalog</Link>
+          <a href={catalogAnchor}>Icon catalog</a>
           <Link href="/docs/">Get started</Link>
         </nav>
         <nav aria-label="Project">

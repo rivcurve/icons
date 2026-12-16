@@ -1,9 +1,8 @@
 "use client";
 
-import { useId, useSyncExternalStore } from "react";
-import { Icon } from "@/components/icon";
+import { useSyncExternalStore } from "react";
+import { ThemeSwitch } from "@/components/arc/theme-switch/theme-switch";
 import { normalizeTheme, themeStorageKey, type Theme } from "@/components/theme-settings";
-import styles from "./theme-switcher.module.css";
 
 const changeEvent = "rivcurve-theme-change";
 
@@ -52,35 +51,7 @@ function changeTheme(theme: Theme) {
   window.dispatchEvent(new Event(changeEvent));
 }
 
-const choices = [
-  { value: "light", label: "Light", icon: "sun" },
-  { value: "dark", label: "Dark", icon: "moon" },
-  { value: "system", label: "System", icon: "monitor" },
-] as const satisfies readonly { value: Theme; label: string; icon: string }[];
-
 export function ThemeSwitcher() {
   const theme = useSyncExternalStore(subscribe, getTheme, getServerTheme);
-  const groupName = useId();
-
-  return (
-    <fieldset className={styles.switcher} aria-label="Color theme">
-      {choices.map(({ value, label, icon }) => (
-        <label className={styles.option} key={value} data-value={value}>
-          <input
-            className={styles.radio}
-            type="radio"
-            name={groupName}
-            value={value}
-            checked={theme === value}
-            aria-label={label}
-            onChange={(event) => {
-              if (event.currentTarget.checked) changeTheme(value);
-            }}
-          />
-          <span className={styles.face}><Icon name={icon} size={17} className={styles.icon} /></span>
-          <span className={styles.tooltip} aria-hidden="true">{label}</span>
-        </label>
-      ))}
-    </fieldset>
-  );
+  return <ThemeSwitch theme={theme} onThemeChange={changeTheme} />;
 }

@@ -26,5 +26,25 @@
   "copy-button": {
     "url": "https://uiarc.dev/r/copy-button.json",
     "sha256": "c1f75088a9a37cfcbf6eb5faa4d7bc7406363ba7a964ee1606ad20b21ad9eba8"
+  },
+  "theme-switch": {
+    "url": "https://uiarc.dev/r/theme-switch.json",
+    "sha256": "3e9e818e5751753a65589641690d5402b43b8eaf515efdb8a44a64c02a986aa8"
+  },
+  "tooltip": {
+    "url": "https://uiarc.dev/r/tooltip.json",
+    "sha256": "7348cccf3b922ae40885e72e58a1b5bc42a2af27a69b4c033db483f217887bc0"
+  },
+  "kbd": {
+    "url": "https://uiarc.dev/r/kbd.json",
+    "sha256": "261c55c0d5c11c4f0a5677e40d8f828a6d2d4d994b2b42191ac33cf4d49daaac"
+  },
+  "dialog": {
+    "url": "https://uiarc.dev/r/dialog.json",
+    "sha256": "46fd0e14247ec0b9f3b21d6e04e0aefd3eed77cfd9dfef02414e3b69d38ba0e9"
+  },
+  "command-palette": {
+    "url": "https://uiarc.dev/r/command-palette.json",
+    "sha256": "e640fbdd9ef58340e05b2598f601957b29ace791cffcb9df7a8cea53b6f9fe4f"
   }
 }

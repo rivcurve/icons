@@ -61,3 +61,11 @@
   --radius-panel: 12px;
   --success: var(--ink);
 }
+
+/* Arc Dialog, Command Palette and Tooltip use the same scale as the site. */
+:root {
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --text-lg: 1.125rem;
+  --radius-surface: 15px;
+}
