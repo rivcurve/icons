@@ -17,13 +17,14 @@ Rivcurve expands by interface task. Each series ships through the same canonical
 | Status | Information, help, warning, success, failure, removal and loading. |
 | Commerce and delivery | Storefront, carts and cart states, coupons, invoices, refunds, checkout, parcels, tracking and inventory. All have Refined and Filled drawings. |
 | Content and editing | Text formatting, four text alignments, lists, indentation, quotation, crop, arranging layers and undo/redo. All have Refined and Filled drawings. |
+| Data and operations | Sort directions, dashboards and new chart types, queues and events, networks and workflows, cloud states, imports/exports and database controls. All have Refined and Filled drawings. |
 
 ## Next coverage groups
 
 1. **Forms and account flows.** First paired series is available on the website. Remaining gaps: richer validation, permissions and recovery actions. Newer Refined and Filled drawings remain website-only SVGs until a package release.
 2. **Commerce and delivery.** 25 paired concepts available on the website. Remaining gaps: partial deliveries, variants and complex refund states.
 3. **Content and editing.** 25 paired concepts available on the website. Remaining gaps: annotations, selection tools and richer media operations.
-4. **Data and operations.** Sort, dashboards, chart types, imports, sync, alerts, queues and job status.
+4. **Data and operations.** 25 paired concepts available on the website. Remaining gaps: specialized job states, approval flows and further dashboard series.
 5. **Devices and the physical world.** Screen sizes, connectivity, travel, maps, buildings and accessibility.
 
 Prefer filling gaps in real interface examples before adding visually close synonyms. Compare family variants together and keep status symbols distinguishable by shape alone.
