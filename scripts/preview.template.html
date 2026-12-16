@@ -32,6 +32,9 @@
 </style>
 </head>
 <body>
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute;pointer-events:none"><defs>
+  <!-- GEOMETRY -->
+</defs></svg>
 <main>
   <header>
     <div><h1>Icon catalog</h1><p>Light and dark backgrounds · sizes in px</p></div>
@@ -59,7 +62,8 @@
     const specimens = [...document.querySelectorAll('section:not(#filled-pilot) li, #filled-pilot [data-variant]')];
     const problems = [];
     for (const specimen of specimens) {
-      const name = specimen.closest('li').dataset.name + ' ' + (specimen.dataset.variant ?? 'refined');
+      const variant = specimen.dataset.variant ?? 'refined';
+      const name = specimen.closest('li').dataset.name + ' ' + variant;
       const samples = [...specimen.querySelectorAll('svg')];
       if (samples.length !== 6 || samples.some((svg, i) =>
         svg.getBoundingClientRect().width !== [16, 20, 24][i % 3] ||
@@ -68,9 +72,12 @@
         problems.push(name + ' (size or color)');
       }
       const {x, y, width, height} = samples[0].getBBox();
+      // Refined's 2-unit stroke extends 1 unit past the geometry. Filled has no stroke.
+      const min = variant === 'filled' ? .99 : 1.99;
+      const max = 24 - min;
       // A single horizontal or vertical centerline has one zero dimension. Its stroke is visible.
-      if (![x, y, width, height].every(Number.isFinite) || (width === 0 && height === 0) || Math.min(x, y) < 1.99 ||
-        Math.max(x + width, y + height) > 22.01) problems.push(name + ' (bounds)');
+      if (![x, y, width, height].every(Number.isFinite) || (width === 0 && height === 0) || Math.min(x, y) < min ||
+        Math.max(x + width, y + height) > max) problems.push(name + ' (bounds)');
     }
     result.hidden = false;
     result.dataset.status = problems.length ? 'failed' : 'passed';

@@ -3310,6 +3310,732 @@
           ]
         }
       ]
+    },
+    {
+      "id": "commerce",
+      "label": "Commerce & delivery",
+      "icons": [
+        {
+          "name": "storefront",
+          "keywords": [
+            "store",
+            "shop",
+            "retail",
+            "awning",
+            "vendor",
+            "marketplace"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M5.3 4.45H18.7L21 9.25V10.55Q21 12.58 18.94 12.58Q16.91 12.58 16.13 10.62Q15.34 12.58 13.31 12.58Q11.28 12.58 10.49 10.62Q9.7 12.58 7.67 12.58Q5.64 12.58 4.85 10.62Q4.36 11.9 3 11.9V9.25Z M3 9.25H21"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M5.25 12.06V18.2Q5.25 20.55 7.6 20.55H16.4Q18.75 20.55 18.75 18.2V12.58 M10 20.55V16.12Q10 15.3 10.82 15.3H13.18Q14 15.3 14 16.12V20.55"
+              }
+            }
+          ]
+        },
+        {
+          "name": "shopping-cart",
+          "keywords": [
+            "cart",
+            "trolley",
+            "checkout",
+            "basket",
+            "ecommerce"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M2.7 4.15H5.35L7.55 14.35Q7.83 15.65 9.16 15.65H17.02Q18.33 15.65 18.67 14.39L20.38 8.05Q20.59 7.3 19.81 7.3H6.05"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "9",
+                "cy": "20",
+                "r": "1.04"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "17.1",
+                "cy": "20",
+                "r": "1.04"
+              }
+            }
+          ]
+        },
+        {
+          "name": "shopping-cart-plus",
+          "keywords": [
+            "cart",
+            "add",
+            "purchase",
+            "trolley",
+            "basket"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M2.7 4.15H5.35L7.55 14.35Q7.83 15.65 9.16 15.65H17.02Q18.33 15.65 18.67 14.39L20.38 8.05Q20.59 7.3 19.81 7.3H6.05"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "9",
+                "cy": "20",
+                "r": "1.04"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "17.1",
+                "cy": "20",
+                "r": "1.04"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M10.2 11.48H16.3 M13.25 9.16V13.8"
+              }
+            }
+          ]
+        },
+        {
+          "name": "shopping-cart-check",
+          "keywords": [
+            "cart",
+            "added",
+            "confirmed",
+            "checkout",
+            "placed"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M2.7 4.15H5.35L7.55 14.35Q7.83 15.65 9.16 15.65H17.02Q18.33 15.65 18.67 14.39L20.38 8.05Q20.59 7.3 19.81 7.3H6.05"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "9",
+                "cy": "20",
+                "r": "1.04"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "17.1",
+                "cy": "20",
+                "r": "1.04"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M10.35 11.3L12.45 13.4L16.3 9.55"
+              }
+            }
+          ]
+        },
+        {
+          "name": "shopping-bag",
+          "keywords": [
+            "bag",
+            "tote",
+            "retail",
+            "order",
+            "purchase",
+            "shopping"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M5.38 7.85H18.62Q19.78 7.85 19.9 9.01L20.68 17.68Q20.98 21.1 17.54 21.1H6.46Q3.02 21.1 3.32 17.68L4.1 9.01Q4.22 7.85 5.38 7.85Z M8.45 10.44V6.54A3.55 3.55 0 0 1 15.55 6.54V10.44"
+              }
+            }
+          ]
+        },
+        {
+          "name": "barcode",
+          "keywords": [
+            "sku",
+            "scan",
+            "stripe",
+            "inventory",
+            "barcode",
+            "linear",
+            "product"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M3.5 5.45V18.55 M7.6 5.45V18.55 M11.3 5.45V18.55 M16 5.45V18.55 M20.35 5.45V18.55"
+              }
+            }
+          ]
+        },
+        {
+          "name": "tag",
+          "keywords": [
+            "price",
+            "label",
+            "marker",
+            "merchandise",
+            "pricing"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M3.35 6.12Q3.35 3.85 5.62 3.85H10.07Q11.22 3.85 12.04 4.67L19.88 12.51Q21.47 14.1 19.88 15.69L15.6 19.97Q14.01 21.56 12.42 19.97L4.17 11.72Q3.35 10.9 3.35 9.75Z"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "7.75",
+                "cy": "8.05",
+                "r": "1.15"
+              }
+            }
+          ]
+        },
+        {
+          "name": "badge-percent",
+          "keywords": [
+            "discount",
+            "sale",
+            "savings",
+            "promotion",
+            "percent",
+            "deal",
+            "badge"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M9 4.7A3.6 3.6 0 0 1 15 4.7A3.6 3.6 0 0 1 19.3 9A3.6 3.6 0 0 1 19.3 15A3.6 3.6 0 0 1 15 19.3A3.6 3.6 0 0 1 9 19.3A3.6 3.6 0 0 1 4.7 15A3.6 3.6 0 0 1 4.7 9A3.6 3.6 0 0 1 9 4.7Z"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M9.15 14.85L14.85 9.15"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "9.2",
+                "cy": "9.2",
+                "r": "0.43"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "14.8",
+                "cy": "14.8",
+                "r": "0.43"
+              }
+            }
+          ]
+        },
+        {
+          "name": "ticket",
+          "keywords": [
+            "coupon",
+            "voucher",
+            "pass",
+            "admission",
+            "event",
+            "redeem"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M5.1 6.2H18.9Q21 6.2 21 8.3V9.52A2.48 2.48 0 0 0 21 14.48V15.7Q21 17.8 18.9 17.8H5.1Q3 17.8 3 15.7V14.48A2.48 2.48 0 0 0 3 9.52V8.3Q3 6.2 5.1 6.2Z M14.5 8.52V9.2 M14.5 11.62V12.32 M14.5 14.75V15.45"
+              }
+            }
+          ]
+        },
+        {
+          "name": "gift",
+          "keywords": [
+            "present",
+            "wrapped",
+            "reward",
+            "bonus",
+            "surprise",
+            "parcel"
+          ],
+          "shapes": [
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "4.4",
+                "rx": "1.25",
+                "width": "17.5",
+                "x": "3.25",
+                "y": "8.2"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M5 12.6V18.7Q5 20.7 7 20.7H17Q19 20.7 19 18.7V12.6 M12 8.2V20.7 M12 8.15C9.7 8.15 6.5 7.77 6.5 5.72C6.5 3.94 8.05 3.35 9.3 4.05Q10.65 4.8 12 8.15Z M12 8.15C14.3 8.15 17.5 7.77 17.5 5.72C17.5 3.94 15.95 3.35 14.7 4.05Q13.35 4.8 12 8.15Z"
+              }
+            }
+          ]
+        },
+        {
+          "name": "gift-card",
+          "keywords": [
+            "credit",
+            "voucher",
+            "giftcard",
+            "prepaid",
+            "reward",
+            "balance"
+          ],
+          "shapes": [
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "11.75",
+                "rx": "2.8",
+                "width": "17.9",
+                "x": "3.05",
+                "y": "8"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M9.25 8V19.75 M12.3 14H17.85 M9.25 8C7.57 8 5.75 7.25 5.75 5.75Q5.75 4.25 7.08 4.25Q8.55 4.25 9.25 8Z M9.25 8C10.96 8 12.75 7.25 12.75 5.75Q12.75 4.25 11.41 4.25Q9.98 4.25 9.25 8Z"
+              }
+            }
+          ]
+        },
+        {
+          "name": "invoice",
+          "keywords": [
+            "bill",
+            "accounting",
+            "due",
+            "payable",
+            "statement",
+            "document"
+          ],
+          "shapes": [
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "17.5",
+                "rx": "2.7",
+                "width": "13.8",
+                "x": "5.1",
+                "y": "3.25"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M14.3 7.5Q12.64 6.43 10.9 7.02Q9.75 7.4 9.75 8.54Q9.75 9.68 12.07 9.9Q14.42 10.13 14.42 11.23Q14.42 12.46 12.75 12.74Q11.13 13 9.68 12.02 M12 6.1V13.68 M8.73 17.05H15.27"
+              }
+            }
+          ]
+        },
+        {
+          "name": "refund",
+          "keywords": [
+            "money",
+            "reimbursement",
+            "reverse",
+            "payment",
+            "return",
+            "repayment"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M8.35 4.3L4.2 8.45L8.35 12.6 M4.2 8.45H10.15C15.8 8.45 19.6 11.03 19.6 16.15"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "11.2",
+                "cy": "17.15",
+                "r": "3.1"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M11.2 16.14V18.14"
+              }
+            }
+          ]
+        },
+        {
+          "name": "credit-card-off",
+          "keywords": [
+            "payment",
+            "declined",
+            "disabled",
+            "debit",
+            "blocked",
+            "card"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M7.45 5H18Q21.5 5 21.5 8.5V15.5Q21.5 17.07 20.8 17.96 M16.85 19H6Q2.5 19 2.5 15.5V8.95 M11.9 10H21.5 M2.5 10H5.34 M6.45 14.65H8.82 M3.05 3.1L20.24 20.3"
+              }
+            }
+          ]
+        },
+        {
+          "name": "cash-register",
+          "keywords": [
+            "checkout",
+            "terminal",
+            "register",
+            "pointofsale",
+            "pos",
+            "till",
+            "cashier"
+          ],
+          "shapes": [
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "4.15",
+                "rx": "1.1",
+                "width": "7.45",
+                "x": "12.05",
+                "y": "3.65"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M15.77 7.8V11 M5.75 11H18.25L21 15.65V18.48Q21 20.45 19.03 20.45H4.97Q3 20.45 3 18.48V15.65Z M3 15.65H21 M9.7 18.11H14.3"
+              }
+            }
+          ]
+        },
+        {
+          "name": "hand-coins",
+          "keywords": [
+            "collect",
+            "cash",
+            "support",
+            "payment",
+            "tip",
+            "proceeds"
+          ],
+          "shapes": [
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "16.85",
+                "cy": "6.93",
+                "r": "3.35"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M16.85 5.98V7.88 M3.2 15.8H5.95L8.35 13.72Q9.13 13.05 10.17 13.05H12.76Q14.03 13.05 14.03 14.32Q14.03 15.59 12.76 15.59H10.92 M14.03 15.05L18.46 12.68Q19.69 12.02 20.38 13.22Q20.96 14.24 19.92 14.92L13.82 18.9Q12.48 19.76 10.9 19.76H3.2"
+              }
+            }
+          ]
+        },
+        {
+          "name": "truck",
+          "keywords": [
+            "truck",
+            "parcel",
+            "shipping",
+            "courier",
+            "delivery",
+            "vehicle"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M5.16 6H12.94Q14.6 6 14.6 7.66V16H9.63 M5.59 16H4.58Q3.05 16 3.05 14.47V7.96Q3.05 6 5.16 6Z M14.6 8.68H17.12Q18.09 8.68 18.71 9.42L21.14 12.34Q21.55 12.82 21.55 13.44V15.52Q21.55 16 21.08 16H20 M14.6 16H16.02"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "7.61",
+                "cy": "17.3",
+                "r": "2.04"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "18.03",
+                "cy": "17.3",
+                "r": "2.04"
+              }
+            }
+          ]
+        },
+        {
+          "name": "package-open",
+          "keywords": [
+            "parcel",
+            "package",
+            "open",
+            "unpack",
+            "box",
+            "shipping",
+            "unboxing"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M4.82 10.1V16.59Q4.82 17.34 5.47 17.73L11.21 21.03Q12 21.49 12.79 21.03L18.53 17.73Q19.18 17.34 19.18 16.59V10.1 M12 13.76V20.96 M4.82 10.1L2.76 6.51L8.95 3.22L12 6.01L15.05 3.22L21.24 6.51L19.18 10.1L12 13.76Z M12 6.01V9.67 M4.82 10.1L12 9.67L19.18 10.1"
+              }
+            }
+          ]
+        },
+        {
+          "name": "package-check",
+          "keywords": [
+            "parcel",
+            "received",
+            "delivered",
+            "dispatched",
+            "shipment",
+            "verified"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M3.82 7.14L9.45 4.02Q10.38 3.51 11.31 4.02L16.94 7.14Q17.72 7.57 17.72 8.45V11.26 M11.1 20.4L10.38 20.82L3.82 17.14Q3.04 16.71 3.04 15.83V8.45Q3.04 7.57 3.82 7.14Z M3.75 8.01L10.38 11.65L17.04 8.01 M10.38 11.65V20.82 M7.27 5.24L13.73 8.68"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M13.55 15.64L16.12 18.21L21.2 13.13"
+              }
+            }
+          ]
+        },
+        {
+          "name": "package-return",
+          "keywords": [
+            "return",
+            "parcel",
+            "shipment",
+            "exchange",
+            "logistics",
+            "reverse"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M3.82 7.14L9.45 4.02Q10.38 3.51 11.31 4.02L16.94 7.14Q17.72 7.57 17.72 8.45V11.26 M11.1 20.4L10.38 20.82L3.82 17.14Q3.04 16.71 3.04 15.83V8.45Q3.04 7.57 3.82 7.14Z M3.75 8.01L10.38 11.65L17.04 8.01 M10.38 11.65V20.82 M7.27 5.24L13.73 8.68"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M15.97 13.26L12.99 16.24L15.97 19.22 M13.05 16.24H18.21Q21.58 16.24 21.58 19.9"
+              }
+            }
+          ]
+        },
+        {
+          "name": "warehouse",
+          "keywords": [
+            "warehouse",
+            "fulfillment",
+            "depot",
+            "stock",
+            "storage",
+            "building",
+            "inventory"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M3.25 9.12L10.9 4.08Q12 3.36 13.1 4.08L20.75 9.12V18.6Q20.75 20.1 19.25 20.1H4.75Q3.25 20.1 3.25 18.6Z M7.2 20.1V11.42Q7.2 10.4 8.22 10.4H15.78Q16.8 10.4 16.8 11.42V20.1 M7.2 13.82H16.8 M7.2 17.02H16.8"
+              }
+            }
+          ]
+        },
+        {
+          "name": "route",
+          "keywords": [
+            "path",
+            "directions",
+            "itinerary",
+            "delivery",
+            "tracking",
+            "waypoint",
+            "navigation"
+          ],
+          "shapes": [
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "5.7",
+                "cy": "17.75",
+                "r": "2.38"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "18.55",
+                "cy": "6.15",
+                "r": "2.38"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M8.1 17.75H15.57Q18.75 17.75 18.75 14.77Q18.75 12.12 15.57 12.12H8.43Q5.25 12.12 5.25 9.25Q5.25 6.15 8.43 6.15H16.17"
+              }
+            }
+          ]
+        },
+        {
+          "name": "weight",
+          "keywords": [
+            "mass",
+            "weight",
+            "kilogram",
+            "weighing",
+            "scale",
+            "shipping",
+            "measure"
+          ],
+          "shapes": [
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "12",
+                "cy": "6.45",
+                "r": "2.7"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M9.1 9.15H14.9Q16.08 9.15 16.56 10.25L19.78 17.78Q21.02 20.55 18.08 20.55H5.92Q2.98 20.55 4.22 17.78L7.44 10.25Q7.92 9.15 9.1 9.15Z M10 15.45H14"
+              }
+            }
+          ]
+        },
+        {
+          "name": "ruler",
+          "keywords": [
+            "ruler",
+            "dimensions",
+            "measure",
+            "length",
+            "packing",
+            "size",
+            "geometry"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M3.35 14.95L14.95 3.35Q16.27 2.03 17.59 3.35L20.65 6.41Q21.97 7.73 20.65 9.05L9.05 20.65Q7.73 21.97 6.41 20.65L3.35 17.59Q2.03 16.27 3.35 14.95Z M6.05 12.25L8.43 14.63 M9.15 9.15L10.65 10.65 M12.25 6.05L14.63 8.43"
+              }
+            }
+          ]
+        },
+        {
+          "name": "boxes",
+          "keywords": [
+            "boxes",
+            "stock",
+            "warehouse",
+            "inventory",
+            "cartons",
+            "stack",
+            "logistics"
+          ],
+          "shapes": [
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "7.1",
+                "rx": "1.65",
+                "width": "8.9",
+                "x": "7.55",
+                "y": "3.55"
+              }
+            },
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "7.4",
+                "rx": "1.65",
+                "width": "8.3",
+                "x": "2.75",
+                "y": "13.05"
+              }
+            },
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "7.4",
+                "rx": "1.65",
+                "width": "8.3",
+                "x": "12.95",
+                "y": "13.05"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M12 3.75V6.35 M6.9 13.25V15.9 M17.1 13.25V15.9"
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

@@ -15,11 +15,12 @@ Rivcurve expands by interface task. Each series ships through the same canonical
 | Security | Locks, shields, key and visibility. Refined/Filled additions include passkey, verification code, face scan, verified email, shield alert/off and sign-in history. |
 | Media | Playback, volume, camera, video and microphone. |
 | Status | Information, help, warning, success, failure, removal and loading. |
+| Commerce and delivery | Storefront, carts and cart states, coupons, invoices, refunds, checkout, parcels, tracking and inventory. All have Refined and Filled drawings. |
 
 ## Next coverage groups
 
 1. **Forms and account flows.** First paired series is available on the website. Remaining gaps: richer validation, permissions and recovery actions. Newer Refined and Filled drawings remain website-only SVGs until a package release.
-2. **Commerce and delivery.** Products, cart, checkout, orders, refunds, discounts, shipments and tracking.
+2. **Commerce and delivery.** 25 paired concepts available on the website. Remaining gaps: partial deliveries, variants and complex refund states.
 3. **Content and editing.** Text formatting, clipboard, rich media, cropping, arranging and annotations.
 4. **Data and operations.** Sort, dashboards, chart types, imports, sync, alerts, queues and job status.
 5. **Devices and the physical world.** Screen sizes, connectivity, travel, maps, buildings and accessibility.

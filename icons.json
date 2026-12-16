@@ -2,14 +2,21 @@
   "schemaVersion": 2,
   "styles": ["refined", "filled"],
   "filled": [
-    "settings", "user-check", "contact-card", "shield-check", "key", "credit-card", "wallet", "git-branch",
+    "settings", "user-check", "contact-card", "shield-check",
+    "key", "credit-card", "wallet", "git-branch",
     "text-input", "select-field", "checkbox-unchecked", "checkbox-checked",
     "checkbox-indeterminate", "radio-unselected", "radio-selected", "toggle-switch",
     "checklist", "clipboard-check", "file-signature", "sliders-horizontal",
     "asterisk", "keyboard", "user-lock", "user-search",
     "user-switch", "passkey", "shield-alert", "shield-off",
     "mail-check", "scan-face", "verification-code", "history",
-    "devices"
+    "devices", "storefront", "shopping-cart", "shopping-cart-plus",
+    "shopping-cart-check", "shopping-bag", "barcode", "tag",
+    "badge-percent", "ticket", "gift", "gift-card",
+    "invoice", "refund", "credit-card-off", "cash-register",
+    "hand-coins", "truck", "package-open", "package-check",
+    "package-return", "warehouse", "route", "weight",
+    "ruler", "boxes"
   ],
   "categories": [
     {"id": "navigation", "label": "Navigation", "icons": [
@@ -171,6 +178,33 @@
       {"name": "checkbox-indeterminate", "keywords": ["checkbox", "mixed", "partial", "minus", "selection", "field"]},
       {"name": "radio-unselected", "keywords": ["radio", "choice", "blank", "unselected", "option", "field"]},
       {"name": "radio-selected", "keywords": ["radio", "choice", "dot", "selected", "option", "field"]}
+    ]},
+    {"id": "commerce", "label": "Commerce & delivery", "icons": [
+      {"name": "storefront", "keywords": ["store", "shop", "retail", "awning", "vendor", "marketplace"]},
+      {"name": "shopping-cart", "keywords": ["cart", "trolley", "checkout", "basket", "ecommerce"]},
+      {"name": "shopping-cart-plus", "keywords": ["cart", "add", "purchase", "trolley", "basket"]},
+      {"name": "shopping-cart-check", "keywords": ["cart", "added", "confirmed", "checkout", "placed"]},
+      {"name": "shopping-bag", "keywords": ["bag", "tote", "retail", "order", "purchase", "shopping"]},
+      {"name": "barcode", "keywords": ["sku", "scan", "stripe", "inventory", "barcode", "linear", "product"]},
+      {"name": "tag", "keywords": ["price", "label", "marker", "merchandise", "pricing"]},
+      {"name": "badge-percent", "keywords": ["discount", "sale", "savings", "promotion", "percent", "deal", "badge"]},
+      {"name": "ticket", "keywords": ["coupon", "voucher", "pass", "admission", "event", "redeem"]},
+      {"name": "gift", "keywords": ["present", "wrapped", "reward", "bonus", "surprise", "parcel"]},
+      {"name": "gift-card", "keywords": ["credit", "voucher", "giftcard", "prepaid", "reward", "balance"]},
+      {"name": "invoice", "keywords": ["bill", "accounting", "due", "payable", "statement", "document"]},
+      {"name": "refund", "keywords": ["money", "reimbursement", "reverse", "payment", "return", "repayment"]},
+      {"name": "credit-card-off", "keywords": ["payment", "declined", "disabled", "debit", "blocked", "card"]},
+      {"name": "cash-register", "keywords": ["checkout", "terminal", "register", "pointofsale", "pos", "till", "cashier"]},
+      {"name": "hand-coins", "keywords": ["collect", "cash", "support", "payment", "tip", "proceeds"]},
+      {"name": "truck", "keywords": ["truck", "parcel", "shipping", "courier", "delivery", "vehicle"]},
+      {"name": "package-open", "keywords": ["parcel", "package", "open", "unpack", "box", "shipping", "unboxing"]},
+      {"name": "package-check", "keywords": ["parcel", "received", "delivered", "dispatched", "shipment", "verified"]},
+      {"name": "package-return", "keywords": ["return", "parcel", "shipment", "exchange", "logistics", "reverse"]},
+      {"name": "warehouse", "keywords": ["warehouse", "fulfillment", "depot", "stock", "storage", "building", "inventory"]},
+      {"name": "route", "keywords": ["path", "directions", "itinerary", "delivery", "tracking", "waypoint", "navigation"]},
+      {"name": "weight", "keywords": ["mass", "weight", "kilogram", "weighing", "scale", "shipping", "measure"]},
+      {"name": "ruler", "keywords": ["ruler", "dimensions", "measure", "length", "packing", "size", "geometry"]},
+      {"name": "boxes", "keywords": ["boxes", "stock", "warehouse", "inventory", "cartons", "stack", "logistics"]}
     ]}
   ]
 }
