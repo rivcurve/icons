@@ -9,6 +9,7 @@ Rivcurve expands by interface task. Each series ships through the same canonical
 | Navigation | Up/down arrows and the missing chevron directions. |
 | Actions | Add, remove, overflow, settings, filtering, editing, copy, delete and reload. |
 | Communication | Mail, chat, phone, sending, inbox, mute, link, share and mentions. |
+| Account and devices | Sign in/out, QR pairing, laptop and smartphone (website SVG previews). |
 | Utility | Calendar, clock, globe, bookmark, heart and star. |
 | Security | Locks, shields, key and visibility. |
 | Media | Playback, volume, camera, video and microphone. |
