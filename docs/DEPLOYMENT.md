@@ -18,6 +18,8 @@ If the public domain changes, update `siteOrigin` in [site-metadata.ts](../apps/
 
 ## Releasing packages
 
+`npm test` packs and verifies both local candidates without publishing anything. To check two already downloaded release archives against the site's pinned npm snapshot, run `npm run check:archives -- --published-dir /path/to/tarballs`. A locally packed candidate is not the published release, even when its version matches.
+
 Bump `version` in both `packages/icons/package.json` and `packages/react/package.json`, merge to `main`, then push a matching tag (`git tag v0.2.0 && git push origin v0.2.0`). `.github/workflows/publish.yml` validates, tests and publishes both packages through npm trusted publishing.
 
 References: [Next.js static export on Pages](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/) · [Build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/) · [Custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/).
