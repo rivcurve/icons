@@ -18,8 +18,19 @@ If the public domain changes, update `siteOrigin` in [site-metadata.ts](../apps/
 
 ## Releasing packages
 
-`npm test` packs and verifies both local candidates without publishing anything. To check two already downloaded release archives against the site's pinned npm snapshot, run `npm run check:archives -- --published-dir /path/to/tarballs`. A locally packed candidate is not the published release, even when its version matches.
+`npm test` verifies both styles and packs both candidates without publishing. To keep the exact archives for clean consumer tests, run:
 
-Bump `version` in both `packages/icons/package.json` and `packages/react/package.json`, merge to `main`, then push a matching tag (`git tag v0.2.0 && git push origin v0.2.0`). `.github/workflows/publish.yml` validates, tests and publishes both packages through npm trusted publishing.
+```sh
+dir="$(mktemp -d)"
+npm run packages
+npm pack --ignore-scripts --json --pack-destination "$dir" ./packages/icons ./packages/react > "$dir/pack.json"
+npm run check:archives -- --candidate-dir "$dir"
+```
+
+Install both archives in a clean Vite and Next.js application before publishing. Check a single named import, a Filled deep import, the corresponding SVG and a labelled icon.
+
+Both package versions must match. After the release preparation is reviewed, merge to `main`, verify the exact commit's checks, and push a matching version tag for that commit (for example, `v0.2.0`). The tag triggers `.github/workflows/publish.yml` and npm trusted publishing. The two package uploads are sequential; if only one succeeds, do not re-publish it or move the tag just to retry.
+
+Verify both registry versions, their tarball integrity and `latest` tags before updating the site's pinned snapshot or enabling new React snippets. To recheck two already downloaded registry archives against the current snapshot, use `npm run check:archives -- --published-dir /path/to/tarballs`. A candidate archive is not a published release, even if their version labels match.
 
 References: [Next.js static export on Pages](https://developers.cloudflare.com/pages/framework-guides/nextjs/deploy-a-static-nextjs-site/) · [Build configuration](https://developers.cloudflare.com/pages/configuration/build-configuration/) · [Custom domains](https://developers.cloudflare.com/pages/configuration/custom-domains/).
