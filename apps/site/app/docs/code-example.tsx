@@ -1,15 +1,20 @@
 import { CodeBlock } from "@/components/arc/code-block/code-block";
+import styles from "./docs.module.css";
 
 export function CodeExample({
   label,
   source,
   language = label.split(".").at(-1),
-  maxLines,
+  copyLabel,
 }: {
   label: string;
   source: string;
   language?: string;
-  maxLines?: number;
+  copyLabel: string;
 }) {
-  return <CodeBlock code={source} filename={label} language={language} maxLines={maxLines} />;
+  return (
+    <div className={styles.codeFrame}>
+      <CodeBlock code={source} filename={label} language={language} copyLabel={copyLabel} />
+    </div>
+  );
 }
