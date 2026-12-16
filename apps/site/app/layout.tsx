@@ -21,7 +21,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
       <body>
         <a className="skip-link" href="#content">Skip to content</a>
         <SiteHeader />
-        <main id="content">{children}</main>
+        <main id="content" tabIndex={-1}>{children}</main>
         <SiteFooter />
       </body>
     </html>

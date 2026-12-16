@@ -47,7 +47,7 @@ export function IconDetailsContent({ icon, categoryLabel }: { icon: IconRecord; 
       <Link href={catalogHref(params)} className="text-link"><Icon name="arrow-left" size={15} /> {filtered ? "Back to results" : "All icons"}</Link>
       <header className="detail-heading">
         <div>
-          <h1>{icon.name}</h1>
+          <h1 tabIndex={-1}>{icon.name}</h1>
           <p>{artwork.variant === variant ? styleLabel : "Refined only"} · {categoryLabel}</p>
         </div>
         {hasFilledArtwork(icon) && (

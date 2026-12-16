@@ -5,3 +5,9 @@ Button, Search Field, Segmented Control, Select, Code Block, Copy Button and the
 `rivcurve.css` maps component variables to our active Rivcurve palette and layout tokens. It replaces the default Arc theme. Search Field, Select and the documentation controls use Refined glyphs so the website does not need a second icon library.
 
 When updating an item, compare its registry source and preserve our token mappings and Refined icon adaptations.
+
+## Navigation
+
+The quick finder composes Arc Dialog, Command Palette, Button and Kbd. The palette takes a controlled query and the catalog's ranked results so names, keywords, React exports and SVG files match identically in both searches. It keeps Arc's grouped results, keyboard selection, active indicator and list motion. Escape closes the entire dialog.
+
+The Arc Theme Switch uses Rivcurve icons and extends the original two appearances with an explicit System option. Its three choices share an accessible radio group and use Arc Tooltip. Only the site's package needs the Radix Dialog and Tooltip peers. The header and footer navigate URLs with ordinary links, not tabs.

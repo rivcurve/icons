@@ -40,7 +40,7 @@ svg { flex: none; vertical-align: middle; }
 ::selection { color: var(--ink); background: var(--selection); }
 :focus-visible { outline: 2px solid var(--focus); outline-offset: 4px; }
 .wrap { width: min(1200px, calc(100% - 5rem)); margin-inline: auto; }
-.skip-link { position: absolute; z-index: 3; inset: .5rem auto auto .5rem; padding: .7rem 1rem; background: var(--surface); transform: translateY(-150%); }
+.skip-link { position: absolute; z-index: 6; inset: .5rem auto auto .5rem; padding: .7rem 1rem; background: var(--surface); transform: translateY(-150%); }
 .skip-link:focus { transform: none; }
 
 .wordmark { display: inline-flex; align-items: center; gap: .5rem; font-weight: 850; font-size: 1.7rem; line-height: 1; letter-spacing: -.04em; text-decoration: none; }

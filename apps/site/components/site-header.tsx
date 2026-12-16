@@ -20,10 +20,13 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="wrap site-header-inner">
-        <Link href="/" className="wordmark"><BrandMark /> Rivcurve</Link>
+        <a href="/" className="wordmark"><BrandMark /> Rivcurve</a>
         <nav className="main-nav" aria-label="Main navigation">
           {pages.map(({ href, label }) => {
-            const active = href === catalogAnchor ? pathname === "/" || pathname.startsWith("/icons/") : pathname.startsWith("/docs");
+            if (href === catalogAnchor && pathname === "/") {
+              return <a key={href} href="#catalog" aria-current="page">{label}</a>;
+            }
+            const active = href === catalogAnchor ? pathname.startsWith("/icons/") : pathname.startsWith("/docs");
             return <Link key={href} href={href} aria-current={active ? "page" : undefined}>{label}</Link>;
           })}
         </nav>
