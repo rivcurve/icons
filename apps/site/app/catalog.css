@@ -28,13 +28,7 @@
   font-size: .86rem;
 }
 .catalog-summary { min-height: 2.85rem; font-variant-numeric: tabular-nums; }
-.catalog-summary button {
-  padding: .5rem 0;
-  border: 0;
-  background: none;
-  cursor: pointer;
-  text-decoration: underline;
-}
+.catalog-summary button { font-weight: 700; padding-inline: .6rem; }
 .catalog-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(105px, 1fr));
@@ -61,10 +55,11 @@
 .catalog-grid a:focus-visible { outline-offset: -2px; }
 .catalog-grid a:is(:hover, :focus-visible) span { color: inherit; }
 .refined-alternatives { margin-block: 1.55rem .8rem; }
-.refined-alternatives h3, .catalog-empty h3 { margin: 0; font-size: 1.15rem; color: var(--ink); }
-.catalog-empty { border-top: 1px solid var(--line); padding-block: 2.25rem; text-align: center; }
-.catalog-empty svg { color: var(--accent); margin-bottom: .7rem; }
-.catalog-empty p { margin-block: .35rem 1rem; font-size: .95rem; color: var(--muted); }
+.refined-alternatives h3 { margin: 0; font-size: 1.15rem; color: var(--ink); }
+.catalog-empty { border-top: 1px solid var(--line); }
+.catalog-empty.catalog-empty h3 { font-size: 1.15rem; font-weight: 800; }
+.catalog-empty svg { color: var(--accent); }
+
 @media (max-width: 895px) {
   .catalog-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; }
 }
@@ -99,7 +94,7 @@
 .detail-sizes label:has(:focus-visible) { outline: 2px solid var(--focus); }
 .export-actions { display: grid; gap: 1rem; align-content: start; min-width: 0; grid-template-columns: minmax(0, 1fr); }
 .export-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
-.export-toolbar .button { gap: .5rem; padding-inline: .8rem; font-size: .86rem; }
+.export-toolbar [download] { gap: .5rem; padding-inline: .8rem; font-size: .86rem; }
 .export-actions pre { min-height: 10rem; max-height: 13.5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
 .export-actions [data-copy-state] { color: var(--on-primary); background: var(--primary); border-color: var(--primary); min-height: var(--control-height); }
 .export-actions button[data-copy-state]:is(:hover, :active) { color: var(--on-primary); background: var(--primary-hover); }
@@ -127,6 +122,6 @@
   .subpage { padding-top: 1.45rem; }
 }
 @media (max-width: 365px) {
-  .export-toolbar .button { padding-inline: .6rem; }
-  .export-toolbar .button svg { display: none; }
+  .export-toolbar [download] { padding-inline: .6rem; }
+  .export-toolbar [download] svg { display: none; }
 }

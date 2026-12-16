@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icon";
+import { EmptyState } from "@/components/arc/empty-state/empty-state";
 import { Button } from "@/components/arc/button/button";
 import { SearchField } from "@/components/arc/search-field/search-field";
 import { Select } from "@/components/arc/select/select";
@@ -123,7 +124,7 @@ export function Catalog() {
         <p className="result-count" role="status">
           {filled ? `${primary.length} Filled · ${fallback.length} Refined only` : `${results.length} ${results.length === 1 ? "icon" : "icons"}`}
         </p>
-        {filtered && results.length > 0 && <button className="text-link" onClick={clearFilters}>Clear filters</button>}
+        {filtered && results.length > 0 && <Button type="button" size="sm" variant="ghost" onClick={clearFilters}>Clear filters</Button>}
       </div>
       {primary.length > 0 && <IconGrid icons={primary} size={size} variant={variant} params={params} />}
       {fallback.length > 0 && (
@@ -136,12 +137,13 @@ export function Catalog() {
         </>
       )}
       {!results.length && (
-        <div className="catalog-empty">
-          <Icon name="search" size={28} />
-          <h3>No matching icons</h3>
-          <p>Try a shorter name or a keyword like “mail” or “folder”.</p>
-          <Button type="button" variant="secondary" className="arc-action" onClick={clearFilters}>Clear filters</Button>
-        </div>
+        <EmptyState
+          icon={<Icon name="search" size={24} />}
+          className="catalog-empty"
+          title="No matching icons"
+          description="Try a shorter name or a keyword like “mail” or “folder”."
+          action={<Button type="button" variant="secondary" className="arc-action" onClick={clearFilters}>Clear filters</Button>}
+        />
       )}
     </section>
   );

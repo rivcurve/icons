@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ButtonLink } from "@/components/arc/button/button";
 import { Catalog } from "@/components/catalog";
 import { Icon } from "@/components/icon";
 import { PackageExample } from "@/components/package-example";
@@ -21,7 +22,7 @@ export default function Home() {
           <h1>Icons for real interfaces.</h1>
           <p>Rounded icons for React and SVG. Open source under MIT.</p>
           <div className="intro-links">
-            <Link className="button button-primary" href="/docs/">Get started <Icon name="arrow-right" size={17} /></Link>
+            <ButtonLink href="/docs/">Get started <Icon name="arrow-right" size={17} /></ButtonLink>
             <a href="#examples" className="text-link">See in use <Icon name="chevron-down" size={15} /></a>
           </div>
         </div>
@@ -75,7 +76,7 @@ export default function Home() {
       <section className="wrap project-section" aria-labelledby="project-title">
         <div><h2 id="project-title">Follow the project on GitHub</h2><p>Explore the source, read the release notes or request an icon.</p></div>
         <div className="project-actions">
-          <a className="button button-primary" href={repository}>View repository <Icon name="external-link" size={16} /></a>
+          <ButtonLink href={repository}>View repository <Icon name="external-link" size={16} /></ButtonLink>
           <a className="text-link" href={issues}>Project issues <Icon name="arrow-right" size={16} /></a>
         </div>
       </section>
