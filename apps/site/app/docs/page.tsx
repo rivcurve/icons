@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { catalogAnchor } from "@/lib/catalog-links";
 import { Icon } from "@/components/icon";
-import { icons } from "@/lib/catalog";
+import { Badge } from "@/components/arc/badge/badge";
+import { hasFilledArtwork, icons } from "@/lib/catalog";
 import { issues, releases, repository } from "@/lib/project-links";
 import { CodeExample } from "./code-example";
 import { DocsJump, DocsNavigation } from "./navigation";
@@ -20,17 +21,14 @@ const svgInstall = "npm install @rivcurve/icons@0.1.0";
 const svgCopy = "cp node_modules/@rivcurve/icons/svg/refined/folder-open.svg ./folder-open.svg";
 const svgExample = "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<title>Rivcurve SVG example</title>\n<button type=\"button\">\n  <img\n    src=\"./folder-open.svg\"\n    width=\"20\"\n    height=\"20\"\n    alt=\"\"\n  />\n  Open folder\n</button>\n</html>";
 const accessibleExample = "import { FolderOpenIcon, ShieldCheckIcon }\n  from '@rivcurve/react';\n\nexport default function Example() {\n  return (\n    <>\n      <button type=\"button\" aria-label=\"Open folder\">\n        <FolderOpenIcon size={20} />\n      </button>\n      <ShieldCheckIcon size={20} aria-label=\"Verified\" />\n    </>\n  );\n}";
-const filled = [
-  ["contact-card", "Contact card"], ["key", "Key"], ["settings", "Settings"],
-  ["shield-check", "Shield check"], ["user-check", "User check"],
-] as const;
+const filled = icons.filter(hasFilledArtwork);
 
 function SectionTitle({ id, index, title, note }: { id: string; index: string; title: string; note?: string }) {
   return (
     <div className={styles.sectionHeading}>
       <span className={styles.index} aria-hidden="true">{index}</span>
       <h2 id={id} tabIndex={-1}>{title}</h2>
-      {note && <span className={styles.tag}>{note}</span>}
+      {note && <Badge size="sm" outline pill>{note}</Badge>}
     </div>
   );
 }
@@ -50,7 +48,7 @@ export default function DocsPage() {
       <DocsNavigation />
       <article className={styles.content}>
         <header className={styles.intro}>
-          <p className={styles.eyebrow}>Documentation <span>Alpha · 0.1.0</span></p>
+          <div className={styles.introMeta}><p className={styles.eyebrow}>Documentation</p><Badge size="sm" outline pill>Alpha · 0.1.0</Badge></div>
           <h1 id="overview" tabIndex={-1}>Get started</h1>
           <p className={styles.lede}>Put a Rivcurve icon in your interface. Use a React component or take the SVG anywhere.</p>
           <div className={styles.routes}>
@@ -61,11 +59,11 @@ export default function DocsPage() {
             </DocsJump>
             <DocsJump to="svg" className={styles.route}>
               <span className={styles.routeGlyph}><Icon name="file" size={20} /></span>
-              <span><strong>Use SVG</strong><small>Download a file or install the pack.</small></span>
+              <span><strong>Use SVG</strong><small>Use a file or the full pack.</small></span>
               <Icon name="arrow-right" size={16} />
             </DocsJump>
           </div>
-          <p className={styles.catalogLine}>{icons.length} Refined icons <span aria-hidden="true">·</span> MIT <span aria-hidden="true">·</span> <Link href={catalogAnchor}>Browse the catalog</Link></p>
+          <p className={styles.catalogLine}>{icons.length} Refined icons <span aria-hidden="true">·</span> MIT <span aria-hidden="true">·</span> <Link href={catalogAnchor}>Browse icons</Link></p>
         </header>
 
         <section className={styles.section} aria-labelledby="react">
@@ -122,12 +120,12 @@ export default function DocsPage() {
           <SectionTitle id="releases" index="05" title="What ships today" />
           <dl className={styles.definitions}>
             <div><dt>Published · 0.1.0</dt><dd>{publishedIconCount} Refined icons as <a href="https://www.npmjs.com/package/@rivcurve/react/v/0.1.0">React components</a> and <a href="https://www.npmjs.com/package/@rivcurve/icons/v/0.1.0">SVG files</a>. Icon names can change before 1.0.</dd></div>
-            <div><dt>Catalog · Filled pilot</dt><dd>Five Filled SVGs are available to copy or download on the site. They are not in either npm package.</dd></div>
+            <div><dt>Catalog · Filled pilot</dt><dd>{filled.length} Filled SVGs are available to copy or download on the site. They are not in either npm package.</dd></div>
             <div><dt>Planned</dt><dd>Broader Filled coverage and more framework packages. Use SVG today for Vue and other stacks.</dd></div>
           </dl>
           <ul className={styles.filledList} aria-label="Filled SVG pilot">
-            {filled.map(([name, label]) => (
-              <li key={name}><Link href={`/icons/${name}/?style=filled`}><Icon name={name} variant="filled" size={20} />{label}</Link></li>
+            {filled.map(({ name }) => (
+              <li key={name}><Link href={`/icons/${name}/?style=filled`}><Icon name={name} variant="filled" size={20} />{name.replaceAll("-", " ")}</Link></li>
             ))}
           </ul>
         </section>
