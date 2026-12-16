@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ButtonLink } from "@/components/arc/button/button";
 import { Catalog } from "@/components/catalog";
 import { Icon } from "@/components/icon";
@@ -9,6 +8,7 @@ import { pageMetadata } from "@/lib/site-metadata";
 import { icons } from "@/lib/catalog";
 import "./catalog.css";
 import "./homepage.css";
+import "./specimen.css";
 
 export const metadata = pageMetadata(
   "/", "Rivcurve — Icons for real interfaces",
@@ -25,32 +25,7 @@ const principles = [
 export default function Home() {
   return (
     <>
-      <section className="wrap home-intro">
-        <div>
-          <h1>Icons for real interfaces.</h1>
-          <p>Rounded icons for React and SVG. Open source under MIT.</p>
-          <div className="intro-links">
-            <ButtonLink href="/docs/">Get started <Icon name="arrow-right" size={17} /></ButtonLink>
-            <a href="#examples" className="text-link">See in use <Icon name="chevron-down" size={15} /></a>
-          </div>
-        </div>
-        <figure className="style-proof" aria-label="Compare the two shield-check drawings">
-          <Link href="/icons/shield-check/" aria-label="Open shield-check in Refined">
-            <span><Icon name="shield-check" size={120} /></span>
-            Refined
-          </Link>
-          <Link href="/icons/shield-check/?style=filled" aria-label="Open shield-check in Filled">
-            <span><Icon name="shield-check" size={120} variant="filled" /></span>
-            Filled
-          </Link>
-        </figure>
-      </section>
-
-      <section id="catalog" className="wrap home-catalog" aria-labelledby="catalog-title">
-        <header className="section-heading">
-          <h2 id="catalog-title">Icon library</h2>
-          <p>24 × 24 grid <span aria-hidden="true">·</span> 2-unit outline</p>
-        </header>
+      <section className="wrap specimen-desk" aria-label="Icon library">
         <Catalog />
       </section>
 

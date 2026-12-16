@@ -88,7 +88,7 @@ export function QuickFind() {
           aria-label="Quick search" aria-keyshortcuts="/ Control+k Meta+k"
         >
           <Icon name="search" size={17} />
-          <span className="quick-label">Search</span>
+          <span className="quick-label">Quick find</span>
           <Kbd keys="/" size="sm" aria-hidden="true" />
         </Button>
       </DialogTrigger>

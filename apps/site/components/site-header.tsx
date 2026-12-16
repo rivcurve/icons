@@ -20,7 +20,7 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <div className="wrap site-header-inner">
-        <a href="/" className="wordmark"><BrandMark /> Rivcurve</a>
+        <a href="/" className="wordmark" aria-label="Rivcurve"><BrandMark /> <span>Rivcurve</span></a>
         <nav className="main-nav" aria-label="Main navigation">
           {pages.map(({ href, label }) => {
             if (href === catalogAnchor && pathname === "/") {
@@ -29,6 +29,7 @@ export function SiteHeader() {
             const active = href === catalogAnchor ? pathname.startsWith("/icons/") : pathname.startsWith("/docs");
             return <Link key={href} href={href} aria-current={active ? "page" : undefined}>{label}</Link>;
           })}
+          {pathname === "/" && <a href="#examples">In use</a>}
         </nav>
         <div className="site-tools">
           <QuickFind />
