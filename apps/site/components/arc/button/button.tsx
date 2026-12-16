@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { forwardRef, isValidElement, useCallback, useEffect, useLayoutEffect, useRef } from "react";
 import type { ButtonHTMLAttributes, ReactNode, Ref, RefObject } from "react";
 import { AnimatePresence, animate, motion, useIsPresent, useMotionValue, useReducedMotion } from "motion/react";
@@ -18,7 +19,7 @@ export interface ButtonProps extends Omit<ButtonHTMLAttributes<HTMLButtonElement
 
 /** Icon buttons press a little deeper, wide buttons a little less, so every size reads as the same push. */
 const pressVariants: Variants = {
-  pressed: (button: RefObject<HTMLButtonElement | null>) => {
+  pressed: (button: RefObject<HTMLButtonElement | HTMLAnchorElement | null>) => {
     const width = button.current?.offsetWidth ?? 0;
     return { scale: width > 220 ? .985 : width && width <= 48 ? .96 : .97, transition: { duration: motionTokens.duration.instant, ease: [...motionTokens.ease.standard] } };
   },
@@ -128,5 +129,34 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
 });
 
 Button.displayName = "Button";
+
+const MotionLink = motion.create(Link);
+
+type ButtonLinkProps = Pick<ButtonProps, "className" | "size" | "variant" | "children"> & {
+  href: string;
+  download?: string;
+};
+
+/** Arc's button appearance and press feedback with real link or download behavior. */
+export function ButtonLink({ href, download, className, size = "md", variant = "primary", children }: ButtonLinkProps) {
+  const reduceMotion = useReducedMotion();
+  const anchor = useRef<HTMLAnchorElement | null>(null);
+  const classes = [styles.button, styles[variant], styles[size], styles.link, className].filter(Boolean).join(" ");
+  const Component = !download && href.startsWith("/") ? MotionLink : motion.a;
+  return (
+    <Component
+      href={href}
+      download={download}
+      ref={anchor}
+      className={classes}
+      custom={anchor}
+      variants={pressVariants}
+      whileTap={reduceMotion ? undefined : "pressed"}
+      transition={motionTokens.spring.snappy}
+    >
+      {children}
+    </Component>
+  );
+}
 
 export default Button;

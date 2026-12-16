@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { ButtonLink } from "@/components/arc/button/button";
 import { CodeBlock } from "@/components/arc/code-block/code-block";
 import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
 import { Icon } from "@/components/icon";
@@ -34,9 +35,9 @@ export function ExportActions({ icon, variant, size }: ExportProps) {
             onValueChange={setFormat}
           />
         )}
-        <a className="button button-secondary" href={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`} download={file}>
+        <ButtonLink variant="secondary" href={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`} download={file}>
           <Icon name="download" size={16} /> Download SVG
-        </a>
+        </ButtonLink>
       </div>
       <CodeBlock
         key={`${icon.name}-${size}-${format}`}

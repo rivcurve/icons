@@ -58,10 +58,6 @@ svg { flex: none; vertical-align: middle; }
 .hero h1 { font-size: clamp(3rem, 5.8vw, 5.5rem); line-height: .99; letter-spacing: -.04em; font-weight: 850; }
 .hero-copy p { max-width: 35ch; margin-top: 1.3rem; font-size: clamp(1.02rem, 1.5vw, 1.3rem); line-height: 1.5; color: var(--muted); }
 .hero-actions { display: flex; gap: .7rem; flex-wrap: wrap; margin-top: 1.55rem; }
-.button { display: inline-flex; align-items: center; justify-content: center; min-height: var(--control-height); border: 1px solid var(--ink); border-radius: var(--control-radius); padding: .65rem 1.05rem; text-decoration: none; font-weight: 760; }
-.button-primary { color: var(--on-primary); background: var(--primary); }
-.button-primary:hover { background: var(--primary-hover); }
-.button-secondary:hover { background: var(--control-hover); }
 
 .demo-stage { min-height: clamp(338px, 33vw, 443px); position: relative; isolation: isolate; display: grid; align-items: center; padding: 2.1rem 0 2.1rem .2rem; }
 .demo-stage::before { content: ""; position: absolute; z-index: -2; inset: 0 -60vw 0 -1.25rem; background: var(--orange); border-radius: 62px 0 0 40px; transform-origin: left bottom; transform: skewX(-12deg); }

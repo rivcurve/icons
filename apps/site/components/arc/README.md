@@ -15,3 +15,7 @@ The Arc Theme Switch uses Rivcurve icons and extends the original two appearance
 ## Documentation
 
 On compact screens Arc Select moves to the selected heading, with the same fragment history as the desktop table of contents. The desktop list stays a list of native links so users can bookmark, copy or open a section in a new tab. Package status and section notes use Arc Badge.
+
+## Actions and empty states
+
+Arc Button supplies catalog reset actions. The companion ButtonLink shares its classes and press motion, retaining real links and downloads instead of nesting controls. Arc Empty State uses Rivcurve glyphs, a section heading for no matches and a top-level heading on the exported 404 page.
