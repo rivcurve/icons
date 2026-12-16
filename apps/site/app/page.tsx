@@ -3,14 +3,13 @@ import { Catalog } from "@/components/catalog";
 import { Icon } from "@/components/icon";
 import { PackageExample } from "@/components/package-example";
 import { ProductPreview } from "@/components/product-preview";
-import { catalogAnchor } from "@/lib/catalog-links";
 import { issues, repository } from "@/lib/project-links";
 import "./catalog.css";
 import "./homepage.css";
 
 const principles = [
   { icon: "layout-grid", title: "Clear at small sizes", text: "Compare each icon at 16, 20 and 24 px in the catalog." },
-  { icon: "git-branch", title: "One drawing per icon", text: "The catalog, SVG files and React components share the same Refined artwork." },
+  { icon: "git-branch", title: "One drawing per icon", text: "The SVG and React packages use the same Refined paths." },
   { icon: "file-text", title: "Built to be shared", text: "Inspect the source and see the rules behind Refined on GitHub." },
 ];
 
@@ -20,24 +19,38 @@ export default function Home() {
       <section className="wrap home-intro">
         <div>
           <h1>Icons for real interfaces.</h1>
-          <p>Open-source outline icons for React and SVG. Find an icon, pick a size and copy the code.</p>
+          <p>Rounded icons for React and SVG. Open source under MIT.</p>
+          <div className="intro-links">
+            <Link className="button button-primary" href="/docs/">Get started <Icon name="arrow-right" size={17} /></Link>
+            <a href="#examples" className="text-link">See in use <Icon name="chevron-down" size={15} /></a>
+          </div>
         </div>
-        <Link className="button button-primary" href="/docs/">Get started <Icon name="arrow-right" size={17} /></Link>
+        <figure className="style-proof" aria-label="Compare the two shield-check drawings">
+          <Link href="/icons/shield-check/" aria-label="Open shield-check in Refined">
+            <span><Icon name="shield-check" size={120} /></span>
+            Refined
+          </Link>
+          <Link href="/icons/shield-check/?style=filled" aria-label="Open shield-check in Filled">
+            <span><Icon name="shield-check" size={120} variant="filled" /></span>
+            Filled
+          </Link>
+        </figure>
       </section>
 
       <section id="catalog" className="wrap home-catalog" aria-labelledby="catalog-title">
         <header className="section-heading">
-          <div><h2 id="catalog-title">Refined icons</h2><p>24 × 24 grid · 2-unit stroke</p></div>
+          <h2 id="catalog-title">Icon library</h2>
+          <p>24 × 24 grid <span aria-hidden="true">·</span> 2-unit outline</p>
         </header>
         <Catalog />
       </section>
 
-      <section className="hero-shell" aria-labelledby="example-title">
+      <section id="examples" className="hero-shell" aria-labelledby="example-title">
         <div className="wrap hero demo-section">
           <div className="hero-copy">
             <h2 id="example-title">See Refined in use.</h2>
             <p>Compare the same icons in a file manager, a finance dashboard and developer tools.</p>
-            <Link className="text-link demo-jump" href={catalogAnchor}>Back to icons <Icon name="chevron-down" className="arrow-up" size={16} /></Link>
+            <a className="text-link demo-jump" href="#catalog">Back to icons <Icon name="chevron-down" className="arrow-up" size={16} /></a>
           </div>
           <ProductPreview />
         </div>
@@ -46,7 +59,7 @@ export default function Home() {
       <section className="wrap intro-section" aria-labelledby="use-rivcurve">
         <div>
           <h2 id="use-rivcurve">Use Rivcurve</h2>
-          <p>Use the React alpha or download an SVG. Vue components are planned.</p>
+          <p>Copy a working example for React, or paste inline SVG into your HTML.</p>
         </div>
         <PackageExample />
       </section>
