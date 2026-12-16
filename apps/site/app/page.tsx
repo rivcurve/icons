@@ -5,8 +5,16 @@ import { Icon } from "@/components/icon";
 import { PackageExample } from "@/components/package-example";
 import { ProductPreview } from "@/components/product-preview";
 import { issues, repository } from "@/lib/project-links";
+import { pageMetadata } from "@/lib/site-metadata";
+import { icons } from "@/lib/catalog";
 import "./catalog.css";
 import "./homepage.css";
+
+export const metadata = pageMetadata(
+  "/", "Rivcurve — Icons for real interfaces",
+  `Browse ${icons.length} rounded, open-source icons for product interfaces. Preview at real sizes, download SVGs and copy React examples.`,
+  "home", "Rivcurve icon library with the shield-check drawing",
+);
 
 const principles = [
   { icon: "layout-grid", title: "Clear at small sizes", text: "Compare each icon at 16, 20 and 24 px in the catalog." },
