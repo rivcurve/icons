@@ -46,5 +46,9 @@
   "command-palette": {
     "url": "https://uiarc.dev/r/command-palette.json",
     "sha256": "e640fbdd9ef58340e05b2598f601957b29ace791cffcb9df7a8cea53b6f9fe4f"
+  },
+  "badge": {
+    "url": "https://uiarc.dev/r/badge.json",
+    "sha256": "6233660810d6d4aa4b5869db8daf41a41460bbf3904abd2ebc35bac56c3c43b9"
   }
 }

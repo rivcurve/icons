@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState, type MouseEvent, type ReactNode } from "react";
-import { Icon } from "@/components/icon";
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from "react";
+import { Select } from "@/components/arc/select/select";
 import styles from "./docs.module.css";
 
 const links = [
@@ -13,6 +13,7 @@ const links = [
   { id: "releases", label: "What ships today" },
   { id: "contributing", label: "Contributing" },
 ] as const;
+const sectionOptions = links.map(({ id, label }) => ({ value: id, label }));
 
 export function DocsJump({
   to,
@@ -29,8 +30,6 @@ export function DocsJump({
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const target = document.getElementById(to);
     if (!target) return;
-    const details = event.currentTarget.closest("details");
-    if (details?.open) details.open = false;
     // Leave the native fragment action intact: it owns scrolling and Back/Forward.
     requestAnimationFrame(() => target.focus({ preventScroll: true }));
   }
@@ -40,6 +39,35 @@ export function DocsJump({
 
 export function DocsNavigation() {
   const [active, setActive] = useState("overview");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const nextSection = useRef<string | null>(null);
+
+  function jumpWhenMenuCloses() {
+    const id = nextSection.current;
+    if (!id) return;
+    nextSection.current = null;
+    const target = document.getElementById(id);
+    if (!target) return;
+    requestAnimationFrame(() => {
+      // Arc Select returns focus to the trigger after the menu's close animation.
+      // Only then move to the heading so the next Tab starts in that section.
+      if (window.location.hash !== `#${id}`) window.location.hash = id;
+      else target.scrollIntoView({ block: "start" });
+      target.focus({ preventScroll: true });
+    });
+  }
+
+  useEffect(() => {
+    const compact = window.matchMedia("(max-width: 760px)");
+    function closeWideMenu(event: MediaQueryListEvent) {
+      if (event.matches) return;
+      nextSection.current = null;
+      setMenuOpen(false);
+    }
+    compact.addEventListener("change", closeWideMenu);
+    return () => compact.removeEventListener("change", closeWideMenu);
+  }, []);
 
   useEffect(() => {
     const headings = links.map(({ id }) => document.getElementById(id)).filter((node) => node !== null);
@@ -85,10 +113,22 @@ export function DocsNavigation() {
   return (
     <aside className={styles.sidebar}>
       <div className={styles.desktopNav}><p className={styles.sidebarTitle}>In this guide</p>{nav}</div>
-      <details className={styles.mobileNav}>
-        <summary><Icon name="file-text" size={17} /><span>In this guide</span><Icon name="chevron-down" size={17} /></summary>
-        {nav}
-      </details>
+      <div className={styles.mobileNav} onFocusCapture={() => {
+        if (document.activeElement === trigger.current) jumpWhenMenuCloses();
+      }}>
+        <Select
+          ref={trigger}
+          label="Jump to section"
+          open={menuOpen}
+          onOpenChange={setMenuOpen}
+          value={active}
+          options={sectionOptions}
+          onValueChange={(id) => {
+            nextSection.current = id;
+            setActive(id);
+          }}
+        />
+      </div>
     </aside>
   );
 }

@@ -59,6 +59,7 @@
   --border-subtle: var(--line);
   --font-body: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
   --radius-panel: 12px;
+  --radius-pill: 999px;
   --success: var(--ink);
 }
 

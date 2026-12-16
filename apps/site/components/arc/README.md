@@ -11,3 +11,7 @@ When updating an item, compare its registry source and preserve our token mappin
 The quick finder composes Arc Dialog, Command Palette, Button and Kbd. The palette takes a controlled query and the catalog's ranked results so names, keywords, React exports and SVG files match identically in both searches. It keeps Arc's grouped results, keyboard selection, active indicator and list motion. Escape closes the entire dialog.
 
 The Arc Theme Switch uses Rivcurve icons and extends the original two appearances with an explicit System option. Its three choices share an accessible radio group and use Arc Tooltip. Only the site's package needs the Radix Dialog and Tooltip peers. The header and footer navigate URLs with ordinary links, not tabs.
+
+## Documentation
+
+On compact screens Arc Select moves to the selected heading, with the same fragment history as the desktop table of contents. The desktop list stays a list of native links so users can bookmark, copy or open a section in a new tab. Package status and section notes use Arc Badge.
