@@ -1,3 +1,4 @@
+import { matchIcons } from "./icon-search.mjs";
 import filledData from "../../../generated/filled.json";
 import data from "../../../generated/icons.json";
 
@@ -64,18 +65,7 @@ export function findIcon(name: string) {
 }
 
 export function searchIcons(query: string, category = "all") {
-  const normalized = query.trim().toLowerCase().replace(/\s+/g, " ");
-  const terms = normalized.split(" ").filter(Boolean);
-  const results = icons.filter(({ name, category: group, keywords }) => {
-    if (category !== "all" && category !== group) return false;
-    const searchable = `${name} ${keywords.join(" ")}`;
-    return terms.every((term) => searchable.includes(term));
-  });
-  if (!normalized) return results;
-
-  const target = normalized.replace(/ /g, "-");
-  const rank = (name: string) => name === target ? 0 : name.startsWith(target) ? 1 : 2;
-  return results.sort((first, second) => rank(first.name) - rank(second.name));
+  return matchIcons(icons, query, category);
 }
 
 function formatAttrs(attrs: Record<string, string | number>) {

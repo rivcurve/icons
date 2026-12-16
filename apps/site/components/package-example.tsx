@@ -2,28 +2,21 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { CodeBlock } from "@/components/arc/code-block/code-block";
 import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
+import { findIcon, iconSvg } from "@/lib/catalog";
+import { reactExample } from "../../../scripts/react-export.mjs";
 
-const examples = {
-  React: {
-    code: "import { FolderOpenIcon } from '@rivcurve/react';\n\n<FolderOpenIcon size={20} />",
-    href: "/docs/#react",
-  },
-  Vue: {
-    code: "<script setup>\nimport { FolderOpenIcon } from '@rivcurve/vue';\n</script>\n\n<template><FolderOpenIcon :size=\"20\" /></template>\n\n<!-- Planned: @rivcurve/vue is not published yet -->",
-    href: "/docs/#vue",
-  },
-  SVG: {
-    code: '<img src="./folder-open.svg" width="20" height="20" alt="" />',
-    href: "/icons/folder-open/",
-  },
-} as const;
-
-const formats = (["React", "Vue", "SVG"] as const).map((value) => ({ value, label: value }));
+const formats = [
+  { value: "react", label: "React" },
+  { value: "svg", label: "SVG" },
+];
 
 export function PackageExample() {
-  const [selected, choose] = useState<keyof typeof examples>("React");
-  const { code, href } = examples[selected];
+  const [selected, choose] = useState("react");
+  const icon = findIcon("folder-open");
+  if (!icon) return null;
+  const react = selected === "react";
 
   return (
     <div className="package-example">
@@ -32,14 +25,17 @@ export function PackageExample() {
         options={formats}
         value={selected}
         label="Example format"
-        onValueChange={(value) => {
-          const format = formats.find((option) => option.value === value);
-          if (format) choose(format.value);
-        }}
+        onValueChange={choose}
       />
-      <pre aria-label={`${selected} example`}><code>{code}</code></pre>
-      <Link href={href} className="text-link">
-        {selected === "SVG" ? "View the icon" : `Read the ${selected} guide`} <span aria-hidden="true">→</span>
+      <CodeBlock
+        key={selected}
+        code={react ? reactExample(icon.name, 20) : iconSvg(icon, 20)}
+        language={react ? "tsx" : "svg"}
+        filename={react ? "Example.tsx" : "folder-open.svg"}
+        copyLabel={react ? "Copy React" : "Copy SVG"}
+      />
+      <Link href={react ? "/docs/#react" : "/docs/#svg"} className="text-link">
+        {react ? "Install @rivcurve/react" : "Read the SVG guide"} <span aria-hidden="true">→</span>
       </Link>
     </div>
   );
