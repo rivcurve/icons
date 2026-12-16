@@ -25,27 +25,35 @@ export function ExportActions({ icon, variant, size }: ExportProps) {
   const file = `${icon.name}.svg`;
 
   return (
-    <section className="export-actions" aria-label="Export icon">
-      <div className="export-toolbar">
-        {example === undefined ? <strong>SVG only</strong> : (
-          <SegmentedControl
-            className="arc-segments"
-            label="Export format"
-            options={formats}
-            value={format}
-            onValueChange={setFormat}
-          />
-        )}
-        <ButtonLink variant="secondary" href={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`} download={file}>
-          <Icon name="download" size={16} /> Download SVG
-        </ButtonLink>
+    <section className="export-actions" aria-labelledby="export-label">
+      <div className="detail-chapter">
+        <h2 className="detail-label" id="export-label" aria-label="Export icon">02 <span>Export</span></h2>
+        <span className="detail-dimensions">{size} px</span>
       </div>
       <CodeBlock
-        key={`${icon.name}-${size}-${format}`}
         code={react ? example : svg}
         language={react ? "tsx" : "svg"}
         filename={react ? "Example.tsx" : file}
         copyLabel={react ? "Copy React" : "Copy SVG"}
+        renderToolbar={copy => (
+          <div className="export-toolbar">
+            {example === undefined ? <strong>SVG only</strong> : (
+              <SegmentedControl
+                className="arc-segments"
+                label="Export format"
+                options={formats}
+                value={format}
+                onValueChange={setFormat}
+              />
+            )}
+            <div className="export-commands">
+              {copy}
+              <ButtonLink variant="secondary" href={`data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`} download={file}>
+                <Icon name="download" size={16} /> <span>Download SVG</span>
+              </ButtonLink>
+            </div>
+          </div>
+        )}
       />
       <p className="export-note">
         {example === undefined ? (

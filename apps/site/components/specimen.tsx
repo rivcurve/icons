@@ -58,17 +58,17 @@ function markPaths(construction: Construction) {
   return markers;
 }
 
-export const Plate = memo(function Plate({ name, variant, construction }: {
-  name: string; variant: IconVariant; construction?: Construction | null;
+export const Plate = memo(function Plate({ name, variant, construction, grid = true }: {
+  name: string; variant: IconVariant; construction?: Construction | null; grid?: boolean;
 }) {
   const id = useId();
   const icon = findIcon(name);
   const drawing = icon && iconArtwork(icon, variant);
-  const detail = construction && markPaths(construction);
+  const detail = grid && construction && markPaths(construction);
   return (
     <div className="proof-plate" aria-hidden="true">
       <div className="proof-drawing">
-        <Registration />
+        {grid && <Registration />}
         {drawing && <svg className="proof-macro" viewBox="0 0 24 24" focusable="false">
           <defs><g id={id}>{drawing.shapes.map(({ tag, attrs }, i) => createElement(tag, { key: i, ...attrs }))}</g></defs>
           <use href={"#" + id} fill={drawing.svgAttrs.fill} fillRule={drawing.variant === "filled" ? "evenodd" : undefined}
@@ -100,6 +100,15 @@ const SizeControls = memo(function SizeControls({ size, onSize }: Pick<Proof, "s
   return <SegmentedControl className="arc-segments proof-samples" label="Icon size" options={samples} value={String(size)}
     fullWidth onValueChange={value => onSize(iconSizes.find(px => String(px) === value) ?? 24)} />;
 });
+
+export function ProofScale({ icon, variant, size, onSize }: Pick<Proof, "icon" | "variant" | "size" | "onSize">) {
+  return <div className="proof-scale">
+    <div className="proof-actual" role="img" aria-label={icon.name + " at " + size + " pixels"} data-actual-size={size}>
+      <Icon name={icon.name} variant={variant} size={size} /><span>Actual size</span>
+    </div>
+    <SizeControls size={size} onSize={onSize} />
+  </div>;
+}
 
 const ExportActions = memo(function ExportActions({ icon, variant, size, suspended }: Pick<Proof, "icon" | "variant" | "size"> & { suspended: boolean }) {
   const react = useMemo(() => publishedReactExample(icon.name, variant, size), [icon.name, variant, size]);
@@ -135,12 +144,7 @@ export function Specimen({ icon, variant, size, href, onSize, previous, next, in
         <Icon name={inspect ? "eye-off" : "eye"} size={15} /> {inspect ? "Hide nodes" : "Show nodes"}
       </Button>}
     </div>
-    <div className="proof-scale">
-      <div className="proof-actual" role="img" aria-label={visibleIcon.name + " at " + size + " pixels"} data-actual-size={size}>
-        <Icon name={visibleIcon.name} variant={visibleVariant} size={size} /><span>Actual size</span>
-      </div>
-      <SizeControls size={size} onSize={onSize} />
-    </div>
+    <ProofScale icon={visibleIcon} variant={visibleVariant} size={size} onSize={onSize} />
     <ExportActions icon={icon} variant={variant} size={size} suspended={!!preview} />
     {!mobile && <div className="proof-mode">
       {preview ? "Click an icon to pin and export." : pinned ? <>

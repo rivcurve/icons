@@ -6,7 +6,7 @@
 
 - **Alpha 0.1.0 опубликована.** [`@rivcurve/icons`](https://www.npmjs.com/package/@rivcurve/icons/v/0.1.0) и [`@rivcurve/react`](https://www.npmjs.com/package/@rivcurve/react/v/0.1.0) содержат только 108 Refined. В чистых проектах на Vite 8.0.1 и Next.js 16.4.6 проверен импорт `FolderOpenIcon`: иконка отображается, а проверенные контуры неиспользуемых иконок в клиентских сборках не найдены. Это проверка одного сценария, не гарантия для любой конфигурации.
 - **Пилот Filled в работе.** В [#2](https://github.com/rivcurve/icons/pull/2) добавлены первые пять пар: `contact-card`, `key`, `settings`, `shield-check` и `user-check`. На [сайте](https://rivcurve.pages.dev/?style=filled#catalog) эти варианты доступны как SVG. В опубликованных пакетах их нет.
-- **Каталог и документация.** В [#4](https://github.com/rivcurve/icons/pull/4) появилось копирование React для Refined, в [#5](https://github.com/rivcurve/icons/pull/5) — проверенные примеры установки, в [#6](https://github.com/rivcurve/icons/pull/6) — отдельная выдача Filled и возврат к сохранённому поиску.
+- **Каталог и документация.** В [#4](https://github.com/rivcurve/icons/pull/4) появилось копирование React для Refined, в [#5](https://github.com/rivcurve/icons/pull/5) — проверенные примеры установки, в [#6](https://github.com/rivcurve/icons/pull/6) — отдельная выдача Filled и возврат к сохранённому поиску. [#14](https://github.com/rivcurve/icons/pull/14) обновил руководство по установке, [#15](https://github.com/rivcurve/icons/pull/15) добавил рабочий каталог с узлами исходного SVG и одним размером для сетки и экспорта. На отдельной странице иконки те же чертёж и масштаб, а Copy работает из строки выбора формата.
 
 ## Что такое Rivcurve
 

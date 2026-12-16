@@ -18,6 +18,8 @@ export interface CodeBlockProps {
   language?: string;
   /** Collapse longer sources to this many lines, with a toggle that expands the rest in place. */
   maxLines?: number;
+  /** Compose the same Copy action (including source selection fallback) into a page toolbar. */
+  renderToolbar?: (copy: ReactNode) => ReactNode;
 }
 
 type TokenKind = "comment" | "string" | "number" | "keyword" | "type" | "function" | "property" | "tag" | "punctuation";
@@ -105,7 +107,7 @@ function FileName({ name, reduced }: { name: string; reduced: boolean }) {
   </motion.span>;
 }
 
-export function CodeBlock({ code, filename, language = "tsx", maxLines, copyLabel }: CodeBlockProps) {
+export function CodeBlock({ code, filename, language = "tsx", maxLines, copyLabel, renderToolbar }: CodeBlockProps) {
   const displayLanguage = normaliseLanguage(language);
   const reduced = useReducedMotion() ?? false;
   const preId = useId();
@@ -151,14 +153,19 @@ export function CodeBlock({ code, filename, language = "tsx", maxLines, copyLabe
     if (!open) setExpanded(true);
     target.focus({ preventScroll: true });
     const range = document.createRange();
-    range.selectNodeContents(target);
+    const shown = Array.from(target.querySelectorAll("code")).find(node => node.textContent === code);
+    range.selectNodeContents(shown ?? target);
     selection.removeAllRanges();
     selection.addRange(range);
   }
 
   const expandLabels = [`Show all ${lineCount} lines`, "Show fewer lines"] as const;
 
+  const copy = <CopyButton value={code} label={copyLabel ?? "Copy code"} onCopyError={selectSource} />;
+
   return (
+    <>
+    {renderToolbar?.(copy)}
     <section className={styles.block} aria-label={filename ? `${filename} source code` : `${displayLanguage} source code`} style={maxLines ? { "--code-lines": maxLines } as CSSProperties : undefined}>
       <header className={styles.header} data-copy-label={copyLabel}>
         <div className={styles.file}>
@@ -166,7 +173,7 @@ export function CodeBlock({ code, filename, language = "tsx", maxLines, copyLabe
           <FileName name={filename ?? "Source code"} reduced={reduced} />
           {(!copyLabel || !filename?.endsWith(`.${displayLanguage}`)) && <span className={styles.language}>{displayLanguage}</span>}
         </div>
-        <CopyButton value={code} label={copyLabel ?? "Copy code"} onCopyError={selectSource} />
+        {!renderToolbar && copy}
       </header>
       <motion.div className={styles.viewport} style={{ height }}>
         <pre ref={preRef} id={preId} className={styles.pre} tabIndex={0} aria-label="Selectable source code">
@@ -182,5 +189,6 @@ export function CodeBlock({ code, filename, language = "tsx", maxLines, copyLabe
         <motion.span className={styles.chevron} aria-hidden="true" initial={false} animate={{ rotate: expanded ? 180 : 0 }} transition={reduced ? { duration: 0 } : motionTokens.spring.snappy}><Icon name="chevron-down" size={16} /></motion.span>
       </button>}
     </section>
+    </>
   );
 }
