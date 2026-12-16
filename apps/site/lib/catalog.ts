@@ -1,4 +1,4 @@
-import { matchIcons } from "./icon-search.mjs";
+import { matchIcons, suggestIcons } from "./icon-search.mjs";
 import filledData from "../../../generated/filled.json";
 import data from "../../../generated/icons.json";
 
@@ -66,6 +66,10 @@ export function findIcon(name: string) {
 
 export function searchIcons(query: string, category = "all") {
   return matchIcons(icons, query, category);
+}
+
+export function searchSuggestions(query: string, category = "all") {
+  return suggestIcons(icons, query, category);
 }
 
 function formatAttrs(attrs: Record<string, string | number>) {
