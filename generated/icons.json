@@ -4036,6 +4036,641 @@
           ]
         }
       ]
+    },
+    {
+      "id": "editing",
+      "label": "Content & editing",
+      "icons": [
+        {
+          "name": "text-bold",
+          "keywords": [
+            "typography",
+            "weight",
+            "strong",
+            "bold",
+            "emphasis",
+            "font"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M7 20V4H12Q16.7 4 16.7 8Q16.7 12 12 12H7 M12 12Q17.8 12 17.8 16Q17.8 20 12.75 20H7"
+              }
+            }
+          ]
+        },
+        {
+          "name": "text-italic",
+          "keywords": [
+            "typography",
+            "italic",
+            "slant",
+            "emphasis",
+            "font"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M10.3 4.5H18.5 M13.8 4.5L10.2 19.5 M5.5 19.5H13.7"
+              }
+            }
+          ]
+        },
+        {
+          "name": "text-underline",
+          "keywords": [
+            "typography",
+            "underline",
+            "emphasis",
+            "font",
+            "line"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M7 4.2V11.45Q7 16.35 12 16.35Q17 16.35 17 11.45V4.2 M6 20.3H18"
+              }
+            }
+          ]
+        },
+        {
+          "name": "text-strikethrough",
+          "keywords": [
+            "typography",
+            "strike",
+            "crossout",
+            "revision",
+            "deleted",
+            "font"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M16.8 6.8Q15.82 4.5 12.2 4.5Q7.25 4.5 7.25 8.04Q7.25 10 9.62 10.7 M4 12H20 M14.43 13.15Q17.13 13.97 17.13 16.21Q17.13 19.5 12 19.5Q8.3 19.5 6.78 17.32"
+              }
+            }
+          ]
+        },
+        {
+          "name": "text-align-left",
+          "keywords": [
+            "paragraph",
+            "alignment",
+            "left",
+            "text",
+            "editor"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M4 5L20 5"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M4 9.65L15 9.65"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M4 14.35L20 14.35"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M4 19L13 19"
+              }
+            }
+          ]
+        },
+        {
+          "name": "text-align-center",
+          "keywords": [
+            "paragraph",
+            "alignment",
+            "center",
+            "text",
+            "editor"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M4 5L20 5"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M6.5 9.65L17.5 9.65"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M4 14.35L20 14.35"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M7.5 19L16.5 19"
+              }
+            }
+          ]
+        },
+        {
+          "name": "text-align-right",
+          "keywords": [
+            "paragraph",
+            "alignment",
+            "right",
+            "text",
+            "editor"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M4 5L20 5"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M9 9.65L20 9.65"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M4 14.35L20 14.35"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M11 19L20 19"
+              }
+            }
+          ]
+        },
+        {
+          "name": "text-align-justify",
+          "keywords": [
+            "paragraph",
+            "alignment",
+            "justify",
+            "text",
+            "editor"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M4 5L20 5"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M4 9.65L20 9.65"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M4 14.35L20 14.35"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M4 19L20 19"
+              }
+            }
+          ]
+        },
+        {
+          "name": "heading",
+          "keywords": [
+            "headline",
+            "heading",
+            "title",
+            "hierarchy",
+            "typography"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M6 4.5V19.5 M18 4.5V19.5 M6 11.8H18"
+              }
+            }
+          ]
+        },
+        {
+          "name": "text-size",
+          "keywords": [
+            "font",
+            "text",
+            "scale",
+            "size",
+            "typography",
+            "small",
+            "large"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M3.2 18.5L6.45 10.7L9.7 18.5 M4.27 15.95H8.63 M11.9 18.5L16.58 5.5L21.1 18.5 M13.29 14.65H19.77"
+              }
+            }
+          ]
+        },
+        {
+          "name": "list-bulleted",
+          "keywords": [
+            "bullets",
+            "unordered",
+            "paragraph",
+            "list",
+            "points"
+          ],
+          "shapes": [
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "5",
+                "cy": "6",
+                "r": "0.7"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "5",
+                "cy": "12",
+                "r": "0.7"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "5",
+                "cy": "18",
+                "r": "0.7"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M10 6H20 M10 12H20 M10 18H20"
+              }
+            }
+          ]
+        },
+        {
+          "name": "list-numbered",
+          "keywords": [
+            "numbered",
+            "ordered",
+            "numeric",
+            "paragraph",
+            "list"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M4 5.8L5.45 4.6V10 M4.1 10H6.8 M3.7 15.2Q4 13.7 5.45 13.7Q6.95 13.7 6.95 15.08Q6.95 16.05 5.5 17.02L3.8 18.25V19.35H7.05 M11.3 7.15H20 M11.3 16.7H20"
+              }
+            }
+          ]
+        },
+        {
+          "name": "indent",
+          "keywords": [
+            "paragraph",
+            "indentation",
+            "editor",
+            "nesting",
+            "increase"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M4 5H20 M12.5 9.65H20 M12.5 14.35H20 M4 19H20"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M3.65 12H8.8 M6.3 9.5L8.8 12L6.3 14.5"
+              }
+            }
+          ]
+        },
+        {
+          "name": "outdent",
+          "keywords": [
+            "paragraph",
+            "indentation",
+            "editor",
+            "nesting",
+            "decrease"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M4 5H20 M12.5 9.65H20 M12.5 14.35H20 M4 19H20"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M8.8 12H3.65 M6.15 9.5L3.65 12L6.15 14.5"
+              }
+            }
+          ]
+        },
+        {
+          "name": "quote",
+          "keywords": [
+            "quote",
+            "quotation",
+            "cite",
+            "blockquote",
+            "speech",
+            "excerpt"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M10.2 7.55C7.2 8.65 5.32 10.8 5.32 13.64 M19.45 7.55C16.45 8.65 14.57 10.8 14.57 13.64"
+              }
+            },
+            {
+              "tag": "ellipse",
+              "attrs": {
+                "cx": "6.88",
+                "cy": "14.35",
+                "rx": "1.9",
+                "ry": ".85"
+              }
+            },
+            {
+              "tag": "ellipse",
+              "attrs": {
+                "cx": "16.13",
+                "cy": "14.35",
+                "rx": "1.9",
+                "ry": ".85"
+              }
+            }
+          ]
+        },
+        {
+          "name": "crop",
+          "keywords": [
+            "crop",
+            "trim",
+            "framing",
+            "resize",
+            "canvas",
+            "image"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M6 3.5V15.2Q6 18 8.8 18H20.5 M3.5 6H15.2Q18 6 18 8.8V20.5"
+              }
+            }
+          ]
+        },
+        {
+          "name": "scissors",
+          "keywords": [
+            "cut",
+            "scissors",
+            "snip",
+            "split",
+            "trim",
+            "shears"
+          ],
+          "shapes": [
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "6.6",
+                "cy": "7",
+                "r": "2.6"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "6.6",
+                "cy": "17",
+                "r": "2.6"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M8.8 8.42L20.5 16.25 M8.8 15.58L20.5 7.75"
+              }
+            }
+          ]
+        },
+        {
+          "name": "layers",
+          "keywords": [
+            "layers",
+            "stack",
+            "overlapping",
+            "order",
+            "canvas",
+            "design"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M4 9L10.75 4.5Q12 3.67 13.25 4.5L20 9L13.25 13.5Q12 14.33 10.75 13.5Z M4 12.85L10.65 17.3Q12 18.2 13.35 17.3L20 12.85 M4 16.6L10.65 21.05Q12 21.95 13.35 21.05L20 16.6"
+              }
+            }
+          ]
+        },
+        {
+          "name": "move",
+          "keywords": [
+            "move",
+            "drag",
+            "reposition",
+            "translate",
+            "fourway",
+            "object"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M12 3.3V20.7 M3.3 12H20.7 M9.1 6.2L12 3.3L14.9 6.2 M9.1 17.8L12 20.7L14.9 17.8 M6.2 9.1L3.3 12L6.2 14.9 M17.8 9.1L20.7 12L17.8 14.9"
+              }
+            }
+          ]
+        },
+        {
+          "name": "rotate-clockwise",
+          "keywords": [
+            "rotate",
+            "clockwise",
+            "turn",
+            "orientation",
+            "transform"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M4.2 9.6A7.65 7.65 0 0 1 18.48 8.85 M18.65 4.7V9.7H13.65"
+              }
+            },
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "7.8",
+                "rx": "1.8",
+                "width": "9.1",
+                "x": "7.45",
+                "y": "12.45"
+              }
+            }
+          ]
+        },
+        {
+          "name": "image-plus",
+          "keywords": [
+            "image",
+            "artwork",
+            "add",
+            "attach",
+            "picture",
+            "media"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M19.85 11.3V17.65Q19.85 20.35 17.15 20.35H6.3Q3.6 20.35 3.6 17.65V7.7Q3.6 5 6.3 5H12.55 M4 16.75L8.33 12.66Q9.35 11.7 10.38 12.66L13.15 15.25L14.85 13.65Q15.66 12.9 16.46 13.65L19.55 16.54 M18.25 3.35V8.9 M15.48 6.12H21.03"
+              }
+            }
+          ]
+        },
+        {
+          "name": "text-wrap",
+          "keywords": [
+            "paragraph",
+            "wrap",
+            "linebreak",
+            "multiline",
+            "return",
+            "text"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M4 5.5H20 M4 10.35H16.9Q20.4 10.35 20.4 13.9Q20.4 17.45 16.9 17.45H13 M15.5 14.95L13 17.45L15.5 19.95 M4 15.45H8.05"
+              }
+            }
+          ]
+        },
+        {
+          "name": "undo",
+          "keywords": [
+            "undo",
+            "reverse",
+            "previous",
+            "change",
+            "editor"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M8 5.15L3.65 9.5L8 13.85 M4.1 9.5H14.6Q20 9.5 20 14.6Q20 19.7 14.6 19.7H11.25"
+              }
+            }
+          ]
+        },
+        {
+          "name": "redo",
+          "keywords": [
+            "redo",
+            "repeat",
+            "restore",
+            "change",
+            "editor"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M16 5.15L20.35 9.5L16 13.85 M19.9 9.5H9.4Q4 9.5 4 14.6Q4 19.7 9.4 19.7H12.75"
+              }
+            }
+          ]
+        },
+        {
+          "name": "clipboard-paste",
+          "keywords": [
+            "paste",
+            "clipboard",
+            "insert",
+            "contents",
+            "editor"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M8.3 5.4H7.2Q4.6 5.4 4.6 8V18.35Q4.6 21 7.25 21H16.75Q19.4 21 19.4 18.35V8Q19.4 5.4 16.8 5.4H15.7"
+              }
+            },
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "4.3",
+                "rx": "1.5",
+                "width": "7.4",
+                "x": "8.3",
+                "y": "3.05"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M12 10.8V16.9 M9.4 14.35L12 16.95L14.6 14.35"
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }

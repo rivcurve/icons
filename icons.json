@@ -16,7 +16,13 @@
     "invoice", "refund", "credit-card-off", "cash-register",
     "hand-coins", "truck", "package-open", "package-check",
     "package-return", "warehouse", "route", "weight",
-    "ruler", "boxes"
+    "ruler", "boxes", "text-bold", "text-italic",
+    "text-underline", "text-strikethrough", "text-align-left", "text-align-center",
+    "text-align-right", "text-align-justify", "heading", "text-size",
+    "list-bulleted", "list-numbered", "indent", "outdent",
+    "quote", "crop", "scissors", "layers",
+    "move", "rotate-clockwise", "image-plus", "text-wrap",
+    "undo", "redo", "clipboard-paste"
   ],
   "categories": [
     {"id": "navigation", "label": "Navigation", "icons": [
@@ -205,6 +211,33 @@
       {"name": "weight", "keywords": ["mass", "weight", "kilogram", "weighing", "scale", "shipping", "measure"]},
       {"name": "ruler", "keywords": ["ruler", "dimensions", "measure", "length", "packing", "size", "geometry"]},
       {"name": "boxes", "keywords": ["boxes", "stock", "warehouse", "inventory", "cartons", "stack", "logistics"]}
+    ]},
+    {"id": "editing", "label": "Content & editing", "icons": [
+      {"name": "text-bold", "keywords": ["typography", "weight", "strong", "bold", "emphasis", "font"]},
+      {"name": "text-italic", "keywords": ["typography", "italic", "slant", "emphasis", "font"]},
+      {"name": "text-underline", "keywords": ["typography", "underline", "emphasis", "font", "line"]},
+      {"name": "text-strikethrough", "keywords": ["typography", "strike", "crossout", "revision", "deleted", "font"]},
+      {"name": "text-align-left", "keywords": ["paragraph", "alignment", "left", "text", "editor"]},
+      {"name": "text-align-center", "keywords": ["paragraph", "alignment", "center", "text", "editor"]},
+      {"name": "text-align-right", "keywords": ["paragraph", "alignment", "right", "text", "editor"]},
+      {"name": "text-align-justify", "keywords": ["paragraph", "alignment", "justify", "text", "editor"]},
+      {"name": "heading", "keywords": ["headline", "heading", "title", "hierarchy", "typography"]},
+      {"name": "text-size", "keywords": ["font", "text", "scale", "size", "typography", "small", "large"]},
+      {"name": "list-bulleted", "keywords": ["bullets", "unordered", "paragraph", "list", "points"]},
+      {"name": "list-numbered", "keywords": ["numbered", "ordered", "numeric", "paragraph", "list"]},
+      {"name": "indent", "keywords": ["paragraph", "indentation", "editor", "nesting", "increase"]},
+      {"name": "outdent", "keywords": ["paragraph", "indentation", "editor", "nesting", "decrease"]},
+      {"name": "quote", "keywords": ["quote", "quotation", "cite", "blockquote", "speech", "excerpt"]},
+      {"name": "crop", "keywords": ["crop", "trim", "framing", "resize", "canvas", "image"]},
+      {"name": "scissors", "keywords": ["cut", "scissors", "snip", "split", "trim", "shears"]},
+      {"name": "layers", "keywords": ["layers", "stack", "overlapping", "order", "canvas", "design"]},
+      {"name": "move", "keywords": ["move", "drag", "reposition", "translate", "fourway", "object"]},
+      {"name": "rotate-clockwise", "keywords": ["rotate", "clockwise", "turn", "orientation", "transform"]},
+      {"name": "image-plus", "keywords": ["image", "artwork", "add", "attach", "picture", "media"]},
+      {"name": "text-wrap", "keywords": ["paragraph", "wrap", "linebreak", "multiline", "return", "text"]},
+      {"name": "undo", "keywords": ["undo", "reverse", "previous", "change", "editor"]},
+      {"name": "redo", "keywords": ["redo", "repeat", "restore", "change", "editor"]},
+      {"name": "clipboard-paste", "keywords": ["paste", "clipboard", "insert", "contents", "editor"]}
     ]}
   ]
 }

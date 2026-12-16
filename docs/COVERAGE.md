@@ -16,12 +16,13 @@ Rivcurve expands by interface task. Each series ships through the same canonical
 | Media | Playback, volume, camera, video and microphone. |
 | Status | Information, help, warning, success, failure, removal and loading. |
 | Commerce and delivery | Storefront, carts and cart states, coupons, invoices, refunds, checkout, parcels, tracking and inventory. All have Refined and Filled drawings. |
+| Content and editing | Text formatting, four text alignments, lists, indentation, quotation, crop, arranging layers and undo/redo. All have Refined and Filled drawings. |
 
 ## Next coverage groups
 
 1. **Forms and account flows.** First paired series is available on the website. Remaining gaps: richer validation, permissions and recovery actions. Newer Refined and Filled drawings remain website-only SVGs until a package release.
 2. **Commerce and delivery.** 25 paired concepts available on the website. Remaining gaps: partial deliveries, variants and complex refund states.
-3. **Content and editing.** Text formatting, clipboard, rich media, cropping, arranging and annotations.
+3. **Content and editing.** 25 paired concepts available on the website. Remaining gaps: annotations, selection tools and richer media operations.
 4. **Data and operations.** Sort, dashboards, chart types, imports, sync, alerts, queues and job status.
 5. **Devices and the physical world.** Screen sizes, connectivity, travel, maps, buildings and accessibility.
 
