@@ -1,7 +1,16 @@
 {
   "schemaVersion": 2,
   "styles": ["refined", "filled"],
-  "filled": ["settings", "user-check", "contact-card", "shield-check", "key", "credit-card", "wallet", "git-branch"],
+  "filled": [
+    "settings", "user-check", "contact-card", "shield-check", "key", "credit-card", "wallet", "git-branch",
+    "text-input", "select-field", "checkbox-unchecked", "checkbox-checked",
+    "checkbox-indeterminate", "radio-unselected", "radio-selected", "toggle-switch",
+    "checklist", "clipboard-check", "file-signature", "sliders-horizontal",
+    "asterisk", "keyboard", "user-lock", "user-search",
+    "user-switch", "passkey", "shield-alert", "shield-off",
+    "mail-check", "scan-face", "verification-code", "history",
+    "devices"
+  ],
   "categories": [
     {"id": "navigation", "label": "Navigation", "icons": [
       {"name": "home", "keywords": ["house", "start"]},
@@ -34,7 +43,12 @@
       {"name": "edit", "keywords": ["pencil", "modify"]},
       {"name": "copy", "keywords": ["duplicate", "clipboard"]},
       {"name": "trash", "keywords": ["delete", "remove", "bin"]},
-      {"name": "refresh", "keywords": ["reload", "retry"]}
+      {"name": "refresh", "keywords": ["reload", "retry"]},
+      {"name": "text-input", "keywords": ["field", "entry", "caret", "typing", "textbox"]},
+      {"name": "select-field", "keywords": ["dropdown", "combobox", "options", "picker", "select"]},
+      {"name": "toggle-switch", "keywords": ["switch", "setting", "toggle", "enable", "on", "control"]},
+      {"name": "checklist", "keywords": ["tasks", "steps", "list", "checked", "todo", "workflow"]},
+      {"name": "sliders-horizontal", "keywords": ["adjust", "preferences", "controls", "slider", "tune", "equalizer"]}
     ]},
     {"id": "people", "label": "People", "icons": [
       {"name": "user", "keywords": ["person", "account", "profile"]},
@@ -46,7 +60,10 @@
       {"name": "circle-user", "keywords": ["avatar", "profile", "account"]},
       {"name": "badge-check", "keywords": ["verified", "certified", "approved"]},
       {"name": "message-circle", "keywords": ["comment", "chat", "bubble"]},
-      {"name": "bell", "keywords": ["notification", "alert", "reminder"]}
+      {"name": "bell", "keywords": ["notification", "alert", "reminder"]},
+      {"name": "user-lock", "keywords": ["account", "restricted", "private", "access", "profile", "locked", "permission"]},
+      {"name": "user-search", "keywords": ["people", "accounts", "directory", "member", "find", "identity", "lookup"]},
+      {"name": "user-switch", "keywords": ["account", "profile", "change", "swap", "impersonate", "user"]}
     ]},
     {"id": "communication", "label": "Communication", "icons": [
       {"name": "mail", "keywords": ["email", "envelope"]},
@@ -57,7 +74,8 @@
       {"name": "bell-off", "keywords": ["mute", "notification"]},
       {"name": "link", "keywords": ["chain", "url", "hyperlink"]},
       {"name": "share", "keywords": ["send", "export"]},
-      {"name": "at-sign", "keywords": ["mention", "email"]}
+      {"name": "at-sign", "keywords": ["mention", "email"]},
+      {"name": "mail-check", "keywords": ["email", "verified", "delivered", "confirmed", "confirmation", "envelope"]}
     ]},
     {"id": "finance", "label": "Finance", "icons": [
       {"name": "wallet", "keywords": ["money", "payment"]},
@@ -81,7 +99,9 @@
       {"name": "database", "keywords": ["storage", "data", "sql"]},
       {"name": "table", "keywords": ["grid", "spreadsheet", "rows"]},
       {"name": "image", "keywords": ["photo", "picture"]},
-      {"name": "archive", "keywords": ["box", "storage"]}
+      {"name": "archive", "keywords": ["box", "storage"]},
+      {"name": "clipboard-check", "keywords": ["clipboard", "completion", "reviewed", "assessment", "submitted", "board"]},
+      {"name": "file-signature", "keywords": ["document", "signature", "consent", "signed", "agreement", "contract"]}
     ]},
     {"id": "development", "label": "Development", "icons": [
       {"name": "code", "keywords": ["source", "html", "markup"]},
@@ -96,7 +116,9 @@
       {"name": "package", "keywords": ["box", "module", "dependency"]},
       {"name": "monitor", "keywords": ["display", "screen", "desktop"]},
       {"name": "laptop", "keywords": ["computer", "notebook", "device", "portable", "session"]},
-      {"name": "smartphone", "keywords": ["phone", "mobile", "device", "handset", "session"]}
+      {"name": "smartphone", "keywords": ["phone", "mobile", "device", "handset", "session"]},
+      {"name": "keyboard", "keywords": ["keyboard", "typing", "shortcut", "keys", "input", "accessibility"]},
+      {"name": "devices", "keywords": ["device", "desktop", "mobile", "responsive", "sessions", "monitor", "screen"]}
     ]},
     {"id": "security", "label": "Security", "icons": [
       {"name": "lock", "keywords": ["privacy", "password"]},
@@ -108,7 +130,12 @@
       {"name": "eye-off", "keywords": ["hide", "password", "hidden"]},
       {"name": "log-in", "keywords": ["login", "sign", "in", "enter", "account", "session"]},
       {"name": "log-out", "keywords": ["logout", "sign", "out", "exit", "account", "session"]},
-      {"name": "qr-code", "keywords": ["qr", "scan", "pair", "authenticator", "2fa", "code"]}
+      {"name": "qr-code", "keywords": ["qr", "scan", "pair", "authenticator", "2fa", "code"]},
+      {"name": "passkey", "keywords": ["webauthn", "fido", "credential", "identity", "passwordless", "authentication"]},
+      {"name": "shield-alert", "keywords": ["security", "warning", "threat", "unsafe", "protection", "caution"]},
+      {"name": "shield-off", "keywords": ["unprotected", "disabled", "security", "protection", "off", "shield"]},
+      {"name": "scan-face", "keywords": ["face", "scan", "biometric", "unlock", "camera", "identity", "recognition"]},
+      {"name": "verification-code", "keywords": ["otp", "mfa", "code", "verification", "pin", "digits", "authentication"]}
     ]},
     {"id": "media", "label": "Media", "icons": [
       {"name": "play", "keywords": ["start", "media", "resume"]},
@@ -126,7 +153,9 @@
       {"name": "globe", "keywords": ["world", "language", "internet"]},
       {"name": "bookmark", "keywords": ["save", "favorite"]},
       {"name": "heart", "keywords": ["like", "favorite", "love"]},
-      {"name": "star", "keywords": ["favorite", "rating", "bookmark"]}
+      {"name": "star", "keywords": ["favorite", "rating", "bookmark"]},
+      {"name": "asterisk", "keywords": ["required", "field", "star", "mandatory", "mark", "wildcard"]},
+      {"name": "history", "keywords": ["recent", "activity", "previous", "clock", "restore", "audit", "timeline"]}
     ]},
     {"id": "status", "label": "Status", "icons": [
       {"name": "info", "keywords": ["information", "about"]},
@@ -136,7 +165,12 @@
       {"name": "circle-x", "keywords": ["error", "failed", "cancel"]},
       {"name": "circle-minus", "keywords": ["remove", "unavailable"]},
       {"name": "loader", "keywords": ["spinner", "progress", "loading"]},
-      {"name": "octagon-alert", "keywords": ["danger", "error", "warning"]}
+      {"name": "octagon-alert", "keywords": ["danger", "error", "warning"]},
+      {"name": "checkbox-unchecked", "keywords": ["checkbox", "empty", "unselected", "unchecked", "square", "field"]},
+      {"name": "checkbox-checked", "keywords": ["checkbox", "checked", "tick", "selected", "field"]},
+      {"name": "checkbox-indeterminate", "keywords": ["checkbox", "mixed", "partial", "minus", "selection", "field"]},
+      {"name": "radio-unselected", "keywords": ["radio", "choice", "blank", "unselected", "option", "field"]},
+      {"name": "radio-selected", "keywords": ["radio", "choice", "dot", "selected", "option", "field"]}
     ]}
   ]
 }
