@@ -22,7 +22,13 @@
     "list-bulleted", "list-numbered", "indent", "outdent",
     "quote", "crop", "scissors", "layers",
     "move", "rotate-clockwise", "image-plus", "text-wrap",
-    "undo", "redo", "clipboard-paste"
+    "undo", "redo", "clipboard-paste", "sort-ascending",
+    "sort-descending", "chart-area", "chart-scatter", "chart-candlestick",
+    "gauge", "dashboard", "columns", "rows",
+    "server-check", "server-off", "queue", "activity",
+    "logs", "network", "workflow", "webhook",
+    "cloud-upload", "cloud-download", "cloud-off", "file-import",
+    "file-export", "timeline", "database-lock", "database-backup"
   ],
   "categories": [
     {"id": "navigation", "label": "Navigation", "icons": [
@@ -238,6 +244,33 @@
       {"name": "undo", "keywords": ["undo", "reverse", "previous", "change", "editor"]},
       {"name": "redo", "keywords": ["redo", "repeat", "restore", "change", "editor"]},
       {"name": "clipboard-paste", "keywords": ["paste", "clipboard", "insert", "contents", "editor"]}
+    ]},
+    {"id": "operations", "label": "Data & operations", "icons": [
+      {"name": "sort-ascending", "keywords": ["sort", "ascending", "arrange", "alphabet", "rank", "order"]},
+      {"name": "sort-descending", "keywords": ["sort", "descending", "arrange", "reverse", "rank", "order"]},
+      {"name": "chart-area", "keywords": ["chart", "area", "trend", "stacked", "mountain", "analytics"]},
+      {"name": "chart-scatter", "keywords": ["chart", "scatter", "plot", "correlation", "distribution", "points", "analytics"]},
+      {"name": "chart-candlestick", "keywords": ["chart", "candlestick", "trading", "market", "financial", "candles", "ohlc"]},
+      {"name": "gauge", "keywords": ["gauge", "speedometer", "usage", "capacity", "performance", "meter", "threshold"]},
+      {"name": "dashboard", "keywords": ["dashboard", "overview", "widgets", "console", "monitoring", "layout", "analytics"]},
+      {"name": "columns", "keywords": ["columns", "table", "vertical", "split", "fields", "lanes"]},
+      {"name": "rows", "keywords": ["rows", "table", "records", "horizontal", "split", "list"]},
+      {"name": "server-check", "keywords": ["server", "healthy", "verified", "available", "uptime", "rack", "hosting"]},
+      {"name": "server-off", "keywords": ["server", "offline", "outage", "paused", "disabled", "unavailable", "rack"]},
+      {"name": "queue", "keywords": ["queue", "jobs", "waiting", "processing", "backlog", "schedule", "fifo"]},
+      {"name": "activity", "keywords": ["activity", "waveform", "pulse", "metrics", "telemetry", "monitoring", "signal"]},
+      {"name": "logs", "keywords": ["logs", "events", "diagnostics", "records", "terminal", "audit", "observability"]},
+      {"name": "network", "keywords": ["network", "topology", "endpoints", "hubs", "devices", "ethernet", "lan"]},
+      {"name": "workflow", "keywords": ["workflow", "pipeline", "automation", "flowchart", "jobs", "steps", "sequence"]},
+      {"name": "webhook", "keywords": ["webhook", "callback", "events", "hooks", "endpoint", "integration", "push"]},
+      {"name": "cloud-upload", "keywords": ["cloud", "upload", "sync", "push", "storage", "upstream"]},
+      {"name": "cloud-download", "keywords": ["cloud", "download", "sync", "pull", "storage", "downstream"]},
+      {"name": "cloud-off", "keywords": ["cloud", "offline", "disabled", "sync", "storage", "connection", "unavailable"]},
+      {"name": "file-import", "keywords": ["file", "import", "ingest", "receive", "document", "transfer"]},
+      {"name": "file-export", "keywords": ["file", "export", "emit", "send", "document", "transfer"]},
+      {"name": "timeline", "keywords": ["timeline", "chronological", "milestone", "event", "trace", "series", "history"]},
+      {"name": "database-lock", "keywords": ["database", "locked", "encrypted", "protected", "security", "storage", "privacy"]},
+      {"name": "database-backup", "keywords": ["database", "backup", "snapshot", "storage", "save", "recovery", "duplicate"]}
     ]}
   ]
 }

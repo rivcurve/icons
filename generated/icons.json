@@ -4671,6 +4671,811 @@
           ]
         }
       ]
+    },
+    {
+      "id": "operations",
+      "label": "Data & operations",
+      "icons": [
+        {
+          "name": "sort-ascending",
+          "keywords": [
+            "sort",
+            "ascending",
+            "arrange",
+            "alphabet",
+            "rank",
+            "order"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 4.1 8.7 L 7 5.3 L 9.9 8.7 M 7 5.6 V 19.6 M 13 6.5 H 16.5 M 13 12 H 19 M 13 17.5 H 21.5"
+              }
+            }
+          ]
+        },
+        {
+          "name": "sort-descending",
+          "keywords": [
+            "sort",
+            "descending",
+            "arrange",
+            "reverse",
+            "rank",
+            "order"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 4.1 15.3 L 7 18.7 L 9.9 15.3 M 7 18.4 V 4.4 M 13 6.5 H 21.5 M 13 12 H 19 M 13 17.5 H 16.5"
+              }
+            }
+          ]
+        },
+        {
+          "name": "chart-area",
+          "keywords": [
+            "chart",
+            "area",
+            "trend",
+            "stacked",
+            "mountain",
+            "analytics"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 3.5 4.5 V 17 Q 3.5 20 6.5 20 H 21"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 7.5 15.3 L 11.3 10.5 Q 12.15 9.45 13.15 10.4 L 15 12.15 L 19.6 6.35 Q 20.5 5.35 20.5 6.75 V 15.7 Q 20.5 16.25 19.8 16.25 H 8.1 Q 7 16.25 7.5 15.3 Z"
+              }
+            }
+          ]
+        },
+        {
+          "name": "chart-scatter",
+          "keywords": [
+            "chart",
+            "scatter",
+            "plot",
+            "correlation",
+            "distribution",
+            "points",
+            "analytics"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 3.5 4.5 V 17 Q 3.5 20 6.5 20 H 21"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "8.5",
+                "cy": "14",
+                "r": "0.54"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "12",
+                "cy": "7.1",
+                "r": "0.54"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "16.5",
+                "cy": "11.1",
+                "r": "0.54"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "19.6",
+                "cy": "5.2",
+                "r": "0.54"
+              }
+            }
+          ]
+        },
+        {
+          "name": "chart-candlestick",
+          "keywords": [
+            "chart",
+            "candlestick",
+            "trading",
+            "market",
+            "financial",
+            "candles",
+            "ohlc"
+          ],
+          "shapes": [
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "7",
+                "rx": "1.2",
+                "width": "3.4",
+                "x": "3.2",
+                "y": "8"
+              }
+            },
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "7.2",
+                "rx": "1.2",
+                "width": "3.4",
+                "x": "10.3",
+                "y": "5.5"
+              }
+            },
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "6.6",
+                "rx": "1.2",
+                "width": "3.4",
+                "x": "17.4",
+                "y": "11.1"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 4.9 4.4 V 8 M 4.9 15 V 19.45 M 12 2.95 V 5.5 M 12 12.7 V 17.1 M 19.1 7.45 V 11.1 M 19.1 17.7 V 21.1"
+              }
+            }
+          ]
+        },
+        {
+          "name": "gauge",
+          "keywords": [
+            "gauge",
+            "speedometer",
+            "usage",
+            "capacity",
+            "performance",
+            "meter",
+            "threshold"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 4.2 17.7 A 8.9 8.9 0 1 1 19.8 17.7 M 12 5.2 V 6.8 M 6.05 9.4 L 7.25 10.35 M 17.95 9.4 L 16.75 10.35 M 12 14.1 L 15.05 10.4"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "12",
+                "cy": "15.2",
+                "r": "1.15"
+              }
+            }
+          ]
+        },
+        {
+          "name": "dashboard",
+          "keywords": [
+            "dashboard",
+            "overview",
+            "widgets",
+            "console",
+            "monitoring",
+            "layout",
+            "analytics"
+          ],
+          "shapes": [
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "15.6",
+                "rx": "2.7",
+                "width": "18",
+                "x": "3",
+                "y": "4.2"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 3 8.45 H 21 M 12.4 8.45 V 19.8 M 12.4 14.05 H 21"
+              }
+            }
+          ]
+        },
+        {
+          "name": "columns",
+          "keywords": [
+            "columns",
+            "table",
+            "vertical",
+            "split",
+            "fields",
+            "lanes"
+          ],
+          "shapes": [
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "16",
+                "rx": "2.8",
+                "width": "16.6",
+                "x": "3.7",
+                "y": "4"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 9.1 4 V 20 M 14.9 4 V 20"
+              }
+            }
+          ]
+        },
+        {
+          "name": "rows",
+          "keywords": [
+            "rows",
+            "table",
+            "records",
+            "horizontal",
+            "split",
+            "list"
+          ],
+          "shapes": [
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "16",
+                "rx": "2.8",
+                "width": "16.6",
+                "x": "3.7",
+                "y": "4"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 3.7 9.3 H 20.3 M 3.7 14.7 H 20.3"
+              }
+            }
+          ]
+        },
+        {
+          "name": "server-check",
+          "keywords": [
+            "server",
+            "healthy",
+            "verified",
+            "available",
+            "uptime",
+            "rack",
+            "hosting"
+          ],
+          "shapes": [
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "6.1",
+                "rx": "2.1",
+                "width": "17.6",
+                "x": "3.2",
+                "y": "4.45"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 7 7.5 H 7.6 M 14.4 7.5 H 17 M 12 14 H 5.3 Q 3.2 14 3.2 16.1 V 17.8 Q 3.2 19.75 5.3 19.75 H 11.15 M 7 16.85 H 7.6 M 14.45 16.65 L 16.75 18.95 L 21 14.7"
+              }
+            }
+          ]
+        },
+        {
+          "name": "server-off",
+          "keywords": [
+            "server",
+            "offline",
+            "outage",
+            "paused",
+            "disabled",
+            "unavailable",
+            "rack"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 8.75 4.5 H 18.8 Q 21 4.5 21 6.7 V 8.4 Q 21 10.65 18.8 10.65 H 14.7 M 14.45 7.55 H 17.5 M 4.65 5.1 Q 3 5.55 3 7.3 V 8.5 Q 3 10.65 5.15 10.65 H 9.35 M 10.5 14 H 5.2 Q 3 14 3 16.2 V 17.5 Q 3 19.7 5.2 19.7 H 15.4 M 7 16.85 H 7.55 M 3.1 3.15 L 20.85 20.9"
+              }
+            }
+          ]
+        },
+        {
+          "name": "queue",
+          "keywords": [
+            "queue",
+            "jobs",
+            "waiting",
+            "processing",
+            "backlog",
+            "schedule",
+            "fifo"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 4 5.6 H 19.5 M 4 11.85 H 15.4 M 4 18.2 H 13.8 M 15.25 18.2 H 21.05 M 18.6 15.6 L 21.2 18.2 L 18.6 20.8"
+              }
+            }
+          ]
+        },
+        {
+          "name": "activity",
+          "keywords": [
+            "activity",
+            "waveform",
+            "pulse",
+            "metrics",
+            "telemetry",
+            "monitoring",
+            "signal"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 2.6 12.8 H 6.55 L 9.8 5.4 L 13.5 18.55 L 16.5 11.1 H 21.4"
+              }
+            }
+          ]
+        },
+        {
+          "name": "logs",
+          "keywords": [
+            "logs",
+            "events",
+            "diagnostics",
+            "records",
+            "terminal",
+            "audit",
+            "observability"
+          ],
+          "shapes": [
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "15.4",
+                "rx": "2.8",
+                "width": "17.6",
+                "x": "3.2",
+                "y": "4.3"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 7 8.25 H 7.55 M 11.15 8.25 H 17 M 7 12 H 7.55 M 11.15 12 H 15 M 7 15.75 H 7.55 M 11.15 15.75 H 17"
+              }
+            }
+          ]
+        },
+        {
+          "name": "network",
+          "keywords": [
+            "network",
+            "topology",
+            "endpoints",
+            "hubs",
+            "devices",
+            "ethernet",
+            "lan"
+          ],
+          "shapes": [
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "12",
+                "cy": "12",
+                "r": "2.6"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "5.2",
+                "cy": "5.3",
+                "r": "1.75"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "18.8",
+                "cy": "5.3",
+                "r": "1.75"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "5.2",
+                "cy": "18.7",
+                "r": "1.75"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "18.8",
+                "cy": "18.7",
+                "r": "1.75"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 6.5 6.6 L 10.15 10.17 M 17.5 6.6 L 13.85 10.17 M 6.5 17.4 L 10.15 13.83 M 17.5 17.4 L 13.85 13.83"
+              }
+            }
+          ]
+        },
+        {
+          "name": "workflow",
+          "keywords": [
+            "workflow",
+            "pipeline",
+            "automation",
+            "flowchart",
+            "jobs",
+            "steps",
+            "sequence"
+          ],
+          "shapes": [
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "4.9",
+                "rx": "1.45",
+                "width": "6.6",
+                "x": "8.7",
+                "y": "3.2"
+              }
+            },
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "4.9",
+                "rx": "1.45",
+                "width": "6.45",
+                "x": "3.1",
+                "y": "15.9"
+              }
+            },
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "4.9",
+                "rx": "1.45",
+                "width": "6.45",
+                "x": "14.45",
+                "y": "15.9"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 12 8.1 V 11.9 M 6.3 15.9 V 14.35 Q 6.3 12 8.65 12 H 15.35 Q 17.7 12 17.7 14.35 V 15.9"
+              }
+            }
+          ]
+        },
+        {
+          "name": "webhook",
+          "keywords": [
+            "webhook",
+            "callback",
+            "events",
+            "hooks",
+            "endpoint",
+            "integration",
+            "push"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 8.4 17.25 C 9.4 15.15 9.65 12 8.65 9.1 C 7.7 6.3 8.7 3.6 11.9 3.3 C 15.08 3 17.08 6 15.6 8.55 M 16.7 13.4 C 15 13.3 12.3 11.35 11.4 9.4 M 4.8 13.7 C 2.9 14.6 2.65 16.8 3.55 18.5 C 5.2 21.55 8.75 21.7 10.9 19.7 C 13.15 17.6 15.17 17.4 17.35 18.6 C 19.55 19.8 21.4 18.25 21.4 16.2 C 21.4 14.5 20.2 13.05 18.6 13.05"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "7.6",
+                "cy": "17.55",
+                "r": "1.3"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "11.2",
+                "cy": "8.65",
+                "r": "1.3"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "17.85",
+                "cy": "13.2",
+                "r": "1.3"
+              }
+            }
+          ]
+        },
+        {
+          "name": "cloud-upload",
+          "keywords": [
+            "cloud",
+            "upload",
+            "sync",
+            "push",
+            "storage",
+            "upstream"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 7.2 17.9 H 6.55 C 4.45 17.9 3 16.35 3 14.35 C 3 12.28 4.48 10.83 6.37 10.55 C 6.8 7.55 9.18 5.35 12.18 5.35 C 15.4 5.35 17.8 7.8 18.02 10.72 C 19.8 11.06 21 12.52 21 14.38 C 21 16.4 19.65 17.9 17.46 17.9 H 16.75"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 12 20.85 V 11.45 M 8.95 14.65 L 12 11.45 L 15.05 14.65"
+              }
+            }
+          ]
+        },
+        {
+          "name": "cloud-download",
+          "keywords": [
+            "cloud",
+            "download",
+            "sync",
+            "pull",
+            "storage",
+            "downstream"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 7.2 17.9 H 6.55 C 4.45 17.9 3 16.35 3 14.35 C 3 12.28 4.48 10.83 6.37 10.55 C 6.8 7.55 9.18 5.35 12.18 5.35 C 15.4 5.35 17.8 7.8 18.02 10.72 C 19.8 11.06 21 12.52 21 14.38 C 21 16.4 19.65 17.9 17.46 17.9 H 16.75"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 12 11.2 V 20.6 M 8.95 17.4 L 12 20.6 L 15.05 17.4"
+              }
+            }
+          ]
+        },
+        {
+          "name": "cloud-off",
+          "keywords": [
+            "cloud",
+            "offline",
+            "disabled",
+            "sync",
+            "storage",
+            "connection",
+            "unavailable"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 6.25 11 C 4.34 11.15 3 12.6 3 14.42 C 3 16.46 4.5 18 6.7 18 H 14.95 M 10.05 5.74 Q 11.05 5.35 12.2 5.35 C 15.4 5.35 17.8 7.8 18.02 10.72 C 19.8 11.06 21 12.52 21 14.38 Q 21 15.55 20.36 16.41 M 3.25 3.8 L 20.55 21.1"
+              }
+            }
+          ]
+        },
+        {
+          "name": "file-import",
+          "keywords": [
+            "file",
+            "import",
+            "ingest",
+            "receive",
+            "document",
+            "transfer"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 17 10.05 V 8.65 Q 17 7.62 16.28 6.9 L 13.2 3.8 Q 12.45 3.05 11.4 3.05 H 6.05 Q 3.4 3.05 3.4 5.7 V 18.25 Q 3.4 20.95 6.1 20.95 H 14.3 Q 17 20.95 17 18.25 V 18.05 M 11.7 3.25 V 6.45 Q 11.7 8.75 14 8.75 H 16.9"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 20.85 14.25 H 12.6 M 15.4 11.45 L 12.6 14.25 L 15.4 17.05"
+              }
+            }
+          ]
+        },
+        {
+          "name": "file-export",
+          "keywords": [
+            "file",
+            "export",
+            "emit",
+            "send",
+            "document",
+            "transfer"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 17 10.05 V 8.65 Q 17 7.62 16.28 6.9 L 13.2 3.8 Q 12.45 3.05 11.4 3.05 H 6.05 Q 3.4 3.05 3.4 5.7 V 18.25 Q 3.4 20.95 6.1 20.95 H 14.3 Q 17 20.95 17 18.25 V 18.05 M 11.7 3.25 V 6.45 Q 11.7 8.75 14 8.75 H 16.9"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 12.7 14.25 H 21 M 18.2 11.45 L 21 14.25 L 18.2 17.05"
+              }
+            }
+          ]
+        },
+        {
+          "name": "timeline",
+          "keywords": [
+            "timeline",
+            "chronological",
+            "milestone",
+            "event",
+            "trace",
+            "series",
+            "history"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 6.45 5.6 V 18.4 M 11.3 5.38 H 20.6 M 11.3 12 H 17.7 M 11.3 18.62 H 20.6"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "6.45",
+                "cy": "5.38",
+                "r": "1.7"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "6.45",
+                "cy": "12",
+                "r": "1.7"
+              }
+            },
+            {
+              "tag": "circle",
+              "attrs": {
+                "cx": "6.45",
+                "cy": "18.62",
+                "r": "1.7"
+              }
+            }
+          ]
+        },
+        {
+          "name": "database-lock",
+          "keywords": [
+            "database",
+            "locked",
+            "encrypted",
+            "protected",
+            "security",
+            "storage",
+            "privacy"
+          ],
+          "shapes": [
+            {
+              "tag": "ellipse",
+              "attrs": {
+                "cx": "9.75",
+                "cy": "6.15",
+                "rx": "6.75",
+                "ry": "3.05"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 3 6.15 V 16.75 C 3 18.55 6.27 19.83 9.75 19.83 Q 10.6 19.83 11.35 19.76 M 3 11.65 C 3 13.37 6.22 14.65 9.75 14.65 Q 10.74 14.65 11.6 14.56 M 16.5 6.15 V 9.55"
+              }
+            },
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "5.65",
+                "rx": "1.35",
+                "width": "7.1",
+                "x": "14.2",
+                "y": "15.3"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 15.7 15.3 V 13.85 A 2.05 2.05 0 0 1 19.8 13.85 V 15.3"
+              }
+            }
+          ]
+        },
+        {
+          "name": "database-backup",
+          "keywords": [
+            "database",
+            "backup",
+            "snapshot",
+            "storage",
+            "save",
+            "recovery",
+            "duplicate"
+          ],
+          "shapes": [
+            {
+              "tag": "ellipse",
+              "attrs": {
+                "cx": "9.75",
+                "cy": "6.15",
+                "rx": "6.75",
+                "ry": "3.05"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 3 6.15 V 16.75 C 3 18.55 6.27 19.83 9.75 19.83 Q 10.6 19.83 11.35 19.76 M 3 11.65 C 3 13.37 6.22 14.65 9.75 14.65 Q 10.74 14.65 11.6 14.56 M 16.5 6.15 V 9.55"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 13.8 17.55 V 19.25 Q 13.8 20.7 15.25 20.7 H 19.8 Q 21.25 20.7 21.25 19.25 V 17.55 M 17.52 12.1 V 17.1 M 15.2 14.95 L 17.52 17.27 L 19.84 14.95"
+              }
+            }
+          ]
+        }
+      ]
     }
   ]
 }
