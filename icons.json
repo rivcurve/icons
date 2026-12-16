@@ -1,7 +1,7 @@
 {
   "schemaVersion": 2,
   "styles": ["refined", "filled"],
-  "filled": ["settings", "user-check", "contact-card", "shield-check", "key"],
+  "filled": ["settings", "user-check", "contact-card", "shield-check", "key", "credit-card", "wallet", "git-branch"],
   "categories": [
     {"id": "navigation", "label": "Navigation", "icons": [
       {"name": "home", "keywords": ["house", "start"]},
@@ -94,7 +94,9 @@
       {"name": "command", "keywords": ["keyboard", "shortcut", "cmd"]},
       {"name": "server", "keywords": ["hosting", "backend", "rack"]},
       {"name": "package", "keywords": ["box", "module", "dependency"]},
-      {"name": "monitor", "keywords": ["display", "screen", "desktop"]}
+      {"name": "monitor", "keywords": ["display", "screen", "desktop"]},
+      {"name": "laptop", "keywords": ["computer", "notebook", "device", "portable", "session"]},
+      {"name": "smartphone", "keywords": ["phone", "mobile", "device", "handset", "session"]}
     ]},
     {"id": "security", "label": "Security", "icons": [
       {"name": "lock", "keywords": ["privacy", "password"]},
@@ -103,7 +105,10 @@
       {"name": "shield-check", "keywords": ["security", "safe", "verified"]},
       {"name": "key", "keywords": ["password", "access", "credential"]},
       {"name": "eye", "keywords": ["show", "visible"]},
-      {"name": "eye-off", "keywords": ["hide", "password", "hidden"]}
+      {"name": "eye-off", "keywords": ["hide", "password", "hidden"]},
+      {"name": "log-in", "keywords": ["login", "sign", "in", "enter", "account", "session"]},
+      {"name": "log-out", "keywords": ["logout", "sign", "out", "exit", "account", "session"]},
+      {"name": "qr-code", "keywords": ["qr", "scan", "pair", "authenticator", "2fa", "code"]}
     ]},
     {"id": "media", "label": "Media", "icons": [
       {"name": "play", "keywords": ["start", "media", "resume"]},

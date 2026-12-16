@@ -1,6 +1,6 @@
 import { pageMetadata } from "@/lib/site-metadata";
 import Link from "next/link";
-import { publishedIconCount, publishedIconVersion } from "@/lib/published-icons.mjs";
+import { isPublishedReactIcon, publishedIconCount, publishedIconVersion } from "@/lib/published-icons.mjs";
 import { Icon } from "@/components/icon";
 import { Badge } from "@/components/arc/badge/badge";
 import { hasFilledArtwork, icons } from "@/lib/catalog";
@@ -22,6 +22,7 @@ const svgCopy = "cp node_modules/@rivcurve/icons/svg/refined/folder-open.svg ./f
 const svgExample = "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<title>Rivcurve SVG example</title>\n<button type=\"button\">\n  <img\n    src=\"./folder-open.svg\"\n    width=\"20\"\n    height=\"20\"\n    alt=\"\"\n  />\n  Open folder\n</button>\n</html>";
 const accessibleExample = "import { FolderOpenIcon, ShieldCheckIcon }\n  from '@rivcurve/react';\n\nexport default function Example() {\n  return (\n    <>\n      <button type=\"button\" aria-label=\"Open folder\">\n        <FolderOpenIcon size={20} />\n      </button>\n      <ShieldCheckIcon size={20} aria-label=\"Verified\" />\n    </>\n  );\n}";
 const filled = icons.filter(hasFilledArtwork);
+const previewRefined = icons.filter(({ name }) => !isPublishedReactIcon(name, "refined"));
 
 function SectionTitle({ id, index, title, note }: { id: string; index: string; title: string; note?: string }) {
   return (
@@ -110,7 +111,7 @@ export default function DocsPage() {
         <section className={styles.section} aria-labelledby="svg">
           <SectionTitle id="svg" index="02" title="Use SVG" note="Any stack" />
           <p id="download-steps"><strong>One file:</strong> open <Link href="/icons/folder-open/">Folder open</Link>, pick a size and download <code>folder-open.svg</code>. Save it next to <code>index.html</code>. No build step required.</p>
-          <p><strong>The whole Refined set:</strong> install <code>@rivcurve/icons</code> in an existing npm project. Copy the SVG from the package to the directory that will serve your HTML.</p>
+          <p><strong>The published Refined set:</strong> install <code>@rivcurve/icons</code> in an existing npm project. Copy the SVG from the package to the directory that will serve your HTML.</p>
           <CodeExample label="Terminal" language="sh" copyLabel="Copy install" source={svgInstall} />
           <CodeExample label="Terminal" language="sh" copyLabel="Copy command" source={svgCopy} />
           <CodeExample label="index.html" copyLabel="Copy HTML" source={svgExample} />
@@ -143,6 +144,7 @@ export default function DocsPage() {
           <SectionTitle id="releases" index="05" title="What ships today" />
           <dl className={styles.definitions}>
             <div><dt>Published · {publishedIconVersion}</dt><dd>{publishedIconCount} Refined icons as <a href={"https://www.npmjs.com/package/@rivcurve/react/v/" + publishedIconVersion}>React components</a> and <a href={"https://www.npmjs.com/package/@rivcurve/icons/v/" + publishedIconVersion}>SVG files</a>. Icon names can change before 1.0.</dd></div>
+            {previewRefined.length > 0 && <div><dt>Catalog · Refined previews</dt><dd>{previewRefined.length} newer Refined icons are available as SVGs on the site, but not in the npm packages.</dd></div>}
             <div><dt>Catalog · Filled pilot</dt><dd>{filled.length} Filled SVGs are available to copy or download on the site. They are not in either npm package.</dd></div>
             <div><dt>Planned</dt><dd>Broader Filled coverage and more framework packages. Use SVG today for Vue and other stacks.</dd></div>
           </dl>

@@ -59,7 +59,7 @@ export function ExportActions({ icon, variant, size }: ExportProps) {
         {example === undefined ? (
           filled && isPublishedReactIcon(icon.name, "refined")
             ? "Choose Refined for a React component. Filled icons are available as SVGs only."
-            : <>This icon is not in @rivcurve/react {publishedIconVersion}. Copy or download the SVG.</>
+            : <>This drawing is on the site, but not in either npm package at {publishedIconVersion}. Copy or download the SVG.</>
         ) : react ? (
           <><Link href="/docs/#react">Install @rivcurve/react</Link> first. Add a <code>title</code> if the icon conveys meaning on its own.</>
         ) : (

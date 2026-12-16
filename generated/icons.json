@@ -1696,6 +1696,58 @@
               }
             }
           ]
+        },
+        {
+          "name": "laptop",
+          "keywords": [
+            "computer",
+            "notebook",
+            "device",
+            "portable",
+            "session"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 4 15 V 8 Q 4 5 7 5 H 17 Q 20 5 20 8 V 15"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 2 15 H 22 Q 22 19 18 19 H 6 Q 2 19 2 15 Z"
+              }
+            }
+          ]
+        },
+        {
+          "name": "smartphone",
+          "keywords": [
+            "phone",
+            "mobile",
+            "device",
+            "handset",
+            "session"
+          ],
+          "shapes": [
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "18",
+                "rx": "3",
+                "width": "12",
+                "x": "6",
+                "y": "3"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 10 17 H 14"
+              }
+            }
+          ]
         }
       ]
     },
@@ -1861,6 +1913,105 @@
               "tag": "path",
               "attrs": {
                 "d": "M 7.25 7.13 A 9.9 9.9 0 0 1 12 6 C 15.75 6 19.15 8.35 21 12 A 13.7 13.7 0 0 1 18.43 15.43 M 15.9 17.19 A 9.9 9.9 0 0 1 12 18 C 8.25 18 4.85 15.65 3 12 A 13.7 13.7 0 0 1 5.12 9.1 M 10.3 10.3 A 2.55 2.55 0 0 0 13.7 13.7 M 4.5 4.5 L 19.5 19.5"
+              }
+            }
+          ]
+        },
+        {
+          "name": "log-in",
+          "keywords": [
+            "login",
+            "sign",
+            "in",
+            "enter",
+            "account",
+            "session"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 9.5 5 Q 9.9 3 12.5 3 H 17 Q 21 3 21 7 V 17 Q 21 21 17 21 H 12.5 Q 9.9 21 9.5 19"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 3 12 H 16 M 12 8 L 16 12 L 12 16"
+              }
+            }
+          ]
+        },
+        {
+          "name": "log-out",
+          "keywords": [
+            "logout",
+            "sign",
+            "out",
+            "exit",
+            "account",
+            "session"
+          ],
+          "shapes": [
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 9.5 5 Q 9.9 3 12.5 3 H 17 Q 21 3 21 7 V 17 Q 21 21 17 21 H 12.5 Q 9.9 21 9.5 19"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 16 12 H 3 M 7 8 L 3 12 L 7 16"
+              }
+            }
+          ]
+        },
+        {
+          "name": "qr-code",
+          "keywords": [
+            "qr",
+            "scan",
+            "pair",
+            "authenticator",
+            "2fa",
+            "code"
+          ],
+          "shapes": [
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "6",
+                "rx": "1.5",
+                "width": "6",
+                "x": "3",
+                "y": "3"
+              }
+            },
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "6",
+                "rx": "1.5",
+                "width": "6",
+                "x": "15",
+                "y": "3"
+              }
+            },
+            {
+              "tag": "rect",
+              "attrs": {
+                "height": "6",
+                "rx": "1.5",
+                "width": "6",
+                "x": "3",
+                "y": "15"
+              }
+            },
+            {
+              "tag": "path",
+              "attrs": {
+                "d": "M 14 17 V 14 H 17 M 21 14 V 15 M 14 21 H 15 M 21 19 V 21 H 19"
               }
             }
           ]
