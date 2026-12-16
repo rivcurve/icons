@@ -2,6 +2,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { componentName } from "./react-export.mjs";
 import { matchIcons } from "../apps/site/lib/icon-search.mjs";
+import release from "../apps/site/lib/published-icons.json" with { type: "json" };
+import {
+  isPublishedReactIcon, publishedIconCount, publishedIconVersion, publishedReactExample,
+} from "../apps/site/lib/published-icons.mjs";
 
 const catalog = JSON.parse(readFileSync(new URL("../generated/icons.json", import.meta.url)));
 const icons = catalog.categories.flatMap(({ id, icons }) => icons.map((icon) => ({ ...icon, category: id })));
@@ -19,3 +23,38 @@ assert.equal(matchIcons(icons, "  GIT_pull-Request ")[0].name, "git-pull-request
 assert.equal(matchIcons(icons, "gear")[0].name, "settings");
 assert.equal(matchIcons(icons, "OPEN folder")[0].name, "folder-open");
 console.log(`${icons.length} searchable IDs · names, filenames, React components and categories OK`);
+
+assert.equal(publishedIconVersion, "0.1.0");
+assert.equal(publishedIconCount, 108);
+assert.equal(release.refined.length, publishedIconCount);
+assert.deepEqual(release.refined, [...release.refined].sort());
+assert.match(release.gitHead, /^[0-9a-f]{40}$/);
+for (const pkg of ["@rivcurve/icons", "@rivcurve/react"]) {
+  assert.match(release.integrity[pkg], /^sha512-[A-Za-z0-9+/]{86}==$/);
+}
+
+const names = new Set(icons.map(({ name }) => name));
+for (const name of release.refined) {
+  assert.ok(names.has(name), `published Refined icon missing from catalog: ${name}`);
+  assert.equal(isPublishedReactIcon(name, "refined"), true);
+  for (const size of [16, 20, 24]) {
+    const example = publishedReactExample(name, "refined", size);
+    const component = componentName(name);
+    assert.ok(example.includes(`import { ${component} } from '@rivcurve/react';`), name);
+    assert.ok(example.includes(`<${component} size={${size}} />`), name);
+  }
+}
+const newName = "unpublished-regression-probe";
+assert.ok(!names.has(newName), "the fixture must not collide with a real catalog ID");
+const futureCatalog = [...icons, { name: newName, category: "navigation", keywords: [] }];
+assert.equal(matchIcons(futureCatalog, newName)[0]?.name, newName, "new icons are searchable before release");
+const publishedNames = new Set(release.refined);
+for (const { name } of futureCatalog) {
+  assert.equal(isPublishedReactIcon(name, "filled"), false);
+  assert.equal(publishedReactExample(name, "filled", 24), undefined);
+  if (!publishedNames.has(name)) {
+    assert.equal(isPublishedReactIcon(name, "refined"), false);
+    assert.equal(publishedReactExample(name, "refined", 24), undefined);
+  }
+}
+console.log("108 published Refined IDs match the catalog · Filled and preview-only IDs cannot emit npm imports");

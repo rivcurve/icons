@@ -1,6 +1,6 @@
 "use client";
 
-import Link from "next/link";
+import { IconGrid } from "@/components/icon-grid";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Icon } from "@/components/icon";
@@ -11,29 +11,12 @@ import { Select } from "@/components/arc/select/select";
 import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
 import {
   categories, hasFilledArtwork, iconSizes, parseIconSize, parseIconVariant, searchIcons, variantOptions,
-  type IconRecord, type IconSize, type IconVariant,
+  type IconSize, type IconVariant,
 } from "@/lib/catalog";
 import { catalogHref, emptyFilters, iconHref, iconParams, queryLimit, readFilters } from "@/lib/catalog-links";
 
 const sizeOptions = iconSizes.map((size) => ({ value: String(size), label: `${size} px` }));
 const categoryOptions = [{ value: "all", label: "All categories" }, ...categories.map(({ id, label }) => ({ value: id, label }))];
-
-function IconGrid({ icons, size, variant, params }: {
-  icons: IconRecord[]; size: IconSize; variant: IconVariant; params: URLSearchParams;
-}) {
-  return (
-    <ul className="catalog-grid" aria-label={variant === "filled" ? "Filled icons" : "Refined icons"}>
-      {icons.map(({ name }) => (
-        <li key={name}>
-          <Link href={iconHref(name, params)} prefetch={false}>
-            <Icon name={name} size={size} variant={variant} />
-            <span>{name}</span>
-          </Link>
-        </li>
-      ))}
-    </ul>
-  );
-}
 
 export function Catalog() {
   const router = useRouter();

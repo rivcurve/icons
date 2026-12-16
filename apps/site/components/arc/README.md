@@ -19,3 +19,7 @@ On compact screens Arc Select moves to the selected heading, with the same fragm
 ## Actions and empty states
 
 Arc Button supplies catalog reset actions. The companion ButtonLink shares its classes and press motion, retaining real links and downloads instead of nesting controls. Arc Empty State uses Rivcurve glyphs, a section heading for no matches and a top-level heading on the exported 404 page.
+
+## Icon details
+
+Arc Radio Cards expose actual-size 16, 20 and 24 px glyphs, not decorative icons normalized to one size. Arc Segmented Control switches the preview grid independently of the exported SVG and React code. The shared icon grid uses genuine links; style and release labels use Arc Badge. Unpublished names only offer SVG until both published archives and the release manifest agree.

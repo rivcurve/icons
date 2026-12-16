@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { publishedIconCount, publishedIconVersion } from "@/lib/published-icons.mjs";
 import { catalogAnchor } from "@/lib/catalog-links";
 import { Icon } from "@/components/icon";
 import { Badge } from "@/components/arc/badge/badge";
@@ -14,10 +15,9 @@ export const metadata: Metadata = {
   description: "Install Rivcurve for React or use it as SVG. Copy a working example, then check size, color and accessibility.",
 };
 
-const publishedIconCount = 108;
-const reactInstall = "npm install @rivcurve/react@0.1.0";
+const reactInstall = "npm install @rivcurve/react@" + publishedIconVersion;
 const reactExample = "import { FolderOpenIcon } from '@rivcurve/react';\n\nexport default function Example() {\n  return (\n    <button type=\"button\">\n      <FolderOpenIcon size={20} />\n      Open folder\n    </button>\n  );\n}";
-const svgInstall = "npm install @rivcurve/icons@0.1.0";
+const svgInstall = "npm install @rivcurve/icons@" + publishedIconVersion;
 const svgCopy = "cp node_modules/@rivcurve/icons/svg/refined/folder-open.svg ./folder-open.svg";
 const svgExample = "<!doctype html>\n<html lang=\"en\">\n<meta charset=\"utf-8\">\n<title>Rivcurve SVG example</title>\n<button type=\"button\">\n  <img\n    src=\"./folder-open.svg\"\n    width=\"20\"\n    height=\"20\"\n    alt=\"\"\n  />\n  Open folder\n</button>\n</html>";
 const accessibleExample = "import { FolderOpenIcon, ShieldCheckIcon }\n  from '@rivcurve/react';\n\nexport default function Example() {\n  return (\n    <>\n      <button type=\"button\" aria-label=\"Open folder\">\n        <FolderOpenIcon size={20} />\n      </button>\n      <ShieldCheckIcon size={20} aria-label=\"Verified\" />\n    </>\n  );\n}";
@@ -48,7 +48,7 @@ export default function DocsPage() {
       <DocsNavigation />
       <article className={styles.content}>
         <header className={styles.intro}>
-          <div className={styles.introMeta}><p className={styles.eyebrow}>Documentation</p><Badge size="sm" outline pill>Alpha · 0.1.0</Badge></div>
+          <div className={styles.introMeta}><p className={styles.eyebrow}>Documentation</p><Badge size="sm" outline pill>Alpha · {publishedIconVersion}</Badge></div>
           <h1 id="overview" tabIndex={-1}>Get started</h1>
           <p className={styles.lede}>Put a Rivcurve icon in your interface. Use a React component or take the SVG anywhere.</p>
           <div className={styles.routes}>
@@ -119,7 +119,7 @@ export default function DocsPage() {
         <section className={styles.section} aria-labelledby="releases">
           <SectionTitle id="releases" index="05" title="What ships today" />
           <dl className={styles.definitions}>
-            <div><dt>Published · 0.1.0</dt><dd>{publishedIconCount} Refined icons as <a href="https://www.npmjs.com/package/@rivcurve/react/v/0.1.0">React components</a> and <a href="https://www.npmjs.com/package/@rivcurve/icons/v/0.1.0">SVG files</a>. Icon names can change before 1.0.</dd></div>
+            <div><dt>Published · {publishedIconVersion}</dt><dd>{publishedIconCount} Refined icons as <a href={"https://www.npmjs.com/package/@rivcurve/react/v/" + publishedIconVersion}>React components</a> and <a href={"https://www.npmjs.com/package/@rivcurve/icons/v/" + publishedIconVersion}>SVG files</a>. Icon names can change before 1.0.</dd></div>
             <div><dt>Catalog · Filled pilot</dt><dd>{filled.length} Filled SVGs are available to copy or download on the site. They are not in either npm package.</dd></div>
             <div><dt>Planned</dt><dd>Broader Filled coverage and more framework packages. Use SVG today for Vue and other stacks.</dd></div>
           </dl>

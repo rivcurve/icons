@@ -54,5 +54,9 @@
   "empty-state": {
     "url": "https://uiarc.dev/r/empty-state.json",
     "sha256": "0b841ed91e404f487048cba566b8e56fe100a54753dc6811dc355d048c04354b"
+  },
+  "radio-cards": {
+    "url": "https://uiarc.dev/r/radio-cards.json",
+    "sha256": "e017a1cfd9a5920a777d435dfafe893bad3bf6e4eaba6f6fe42aa826e106ce7c"
   }
 }
