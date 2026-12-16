@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { componentName } from "./react-export.mjs";
-import { matchIcons } from "../apps/site/lib/icon-search.mjs";
+import { matchIcons, suggestIcons } from "../apps/site/lib/icon-search.mjs";
 import release from "../apps/site/lib/published-icons.json" with { type: "json" };
 import {
   isPublishedReactIcon, publishedIconCount, publishedIconVersion, publishedReactExample,
@@ -23,6 +23,37 @@ assert.equal(matchIcons(icons, "  GIT_pull-Request ")[0].name, "git-pull-request
 assert.equal(matchIcons(icons, "gear")[0].name, "settings");
 assert.equal(matchIcons(icons, "OPEN folder")[0].name, "folder-open");
 console.log(`${icons.length} searchable IDs · names, filenames, React components and categories OK`);
+
+
+for (const query of [
+  "FOLDEROPENICON",
+  "folderopenicon",
+  "<FolderOpenIcon />",
+  "<FolderOpenIcon size={20} aria-label='Files' />",
+  "import { FolderOpenIcon } from '@rivcurve/react';",
+  'import { FolderOpenIcon as Open } from "@rivcurve/react"',
+  "svg/refined/folder-open.svg",
+  "C:\\assets\\folder-open.svg",
+]) assert.equal(matchIcons(icons, query)[0]?.name, "folder-open", query);
+
+for (const [query, name] of [
+  ["foder open", "folder-open"],
+  ["calender", "calendar"],
+  ["cheveron down", "chevron-down"],
+  ["shild check", "shield-check"],
+  ["currnecy exchange", "currency-exchange"],
+  ["filtre", "filter"],
+]) {
+  assert.deepEqual(matchIcons(icons, query), [], query);
+  assert.equal(suggestIcons(icons, query)[0]?.name, name, query);
+}
+assert.ok(suggestIcons(icons, "calender").length <= 3);
+assert.deepEqual(suggestIcons(icons, "foder open", "people"), []);
+assert.deepEqual(suggestIcons(icons, "fo", "files-data"), []);
+assert.deepEqual(suggestIcons(icons, "foder opne"), []);
+assert.deepEqual(suggestIcons(icons, "calendar"), []);
+assert.deepEqual(suggestIcons(icons, "absolutely unlikely"), []);
+console.log("Pasted imports, JSX, file paths and case-folded symbols · explicit single-edit alternatives");
 
 assert.equal(publishedIconVersion, "0.1.0");
 assert.equal(publishedIconCount, 108);

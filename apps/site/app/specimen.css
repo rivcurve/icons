@@ -288,3 +288,9 @@ body:has(.specimen-desk) .site-tools [role="radiogroup"] { --theme-cell: 34px; -
   .proof-scale { grid-template-columns: 93px minmax(0,1fr); }
   .proof-actual span { font-size: .61rem; }
 }
+
+.index-empty-actions { display: grid; justify-items: center; gap: .54rem; max-width: 100%; }
+.index-suggestions { display: flex; flex-wrap: wrap; justify-content: center; gap: .33rem; max-width: 100%; }
+.index-suggestions button { max-width: 100%; padding-inline: .54rem; font-size: .81rem; font-weight: 650; }
+.index-suggestions button svg { margin-inline-end: .24rem; }
+.index-suggestions button small { margin-inline-start: .37rem; color: var(--muted); font: 500 .68rem/1.3 var(--numerals); }

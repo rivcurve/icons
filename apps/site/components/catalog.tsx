@@ -14,7 +14,7 @@ import { SearchField } from "@/components/arc/search-field/search-field";
 import { Select } from "@/components/arc/select/select";
 import SegmentedControl from "@/components/arc/segmented-control/segmented-control";
 import {
-  categories, iconArtwork, hasFilledArtwork, iconSizes, type IconRecord, parseIconSize, parseIconVariant, searchIcons, variantOptions,
+  categories, iconArtwork, hasFilledArtwork, iconSizes, type IconRecord, parseIconSize, parseIconVariant, searchIcons, searchSuggestions, variantOptions,
   type IconSize, type IconVariant,
 } from "@/lib/catalog";
 import { catalogHref, emptyFilters, iconHref, iconParams, queryLimit, readFilters } from "@/lib/catalog-links";
@@ -123,6 +123,7 @@ export function Catalog() {
     const ordered = filled ? [...primary, ...fallback] : results;
     return { results, primary, fallback, ordered, byName: new Map(ordered.map((icon, i) => [icon.name, i])) };
   }, [query, category, filled]);
+  const suggestions = useMemo(() => results.length ? [] : searchSuggestions(query, category), [results.length, query, category]);
   const params = iconParams(size, variant, filters);
   const filtered = !!query || category !== "all";
   const selectedIndex = byName.get(selection) ?? 0;
@@ -284,8 +285,20 @@ export function Catalog() {
           icon={<Icon name="search" size={24} />}
           className="catalog-empty"
           title="No matching icons"
-          description="Try a shorter name or a keyword like “mail” or “folder”."
-          action={<Button type="button" variant="secondary" className="arc-action" onClick={clearFilters}>Clear filters</Button>}
+          description={suggestions.length ? "Try one of these names or keep typing." : "Try a shorter name or a keyword like “mail” or “folder”."}
+          action={<div className="index-empty-actions">
+            {suggestions.length > 0 && <div className="index-suggestions" role="group" aria-label="Suggested spellings">
+              {suggestions.map(icon => (
+                <Button key={icon.name} type="button" size="sm" variant="secondary"
+                  onClick={() => { change({ ...filters, query: icon.name }); searchInput.current?.focus(); }}>
+                  <Icon name={icon.name} size={17} variant={filled && hasFilledArtwork(icon) ? "filled" : "refined"} />
+                  <span>{icon.name}</span>
+                  {filled && !hasFilledArtwork(icon) && <small>Refined</small>}
+                </Button>
+              ))}
+            </div>}
+            <Button type="button" size="sm" variant={suggestions.length ? "ghost" : "secondary"} className="arc-action" onClick={clearFilters}>Clear filters</Button>
+          </div>}
         />
       )}
       </section>
