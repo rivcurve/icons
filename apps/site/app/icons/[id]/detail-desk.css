@@ -1,0 +1,147 @@
+.detail-desk {
+  --detail-mono: "SFMono-Regular", Consolas, "Liberation Mono", ui-monospace, monospace;
+  padding-block: clamp(1.35rem, 3vw, 2.8rem) 1.25rem;
+}
+.detail-desk .detail-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .45rem;
+  min-block-size: 2.5rem;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: .48rem;
+}
+.detail-desk .detail-nav a {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  min-height: 2.25rem;
+  color: var(--muted);
+  font-size: .84rem;
+  font-weight: 690;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .23rem;
+}
+.detail-desk .detail-nav a:hover { color: var(--accent); }
+
+.detail-desk .detail-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: .69rem 1.2rem;
+  margin-bottom: clamp(1.15rem, 2.45vw, 2.0rem);
+  margin-top: clamp(1.15rem, 2.7vw, 2.2rem);
+}
+.detail-heading > div:first-child { min-width: 0; }
+.detail-identity { display: flex; flex-wrap: wrap; align-items: center; gap: .36rem .62rem; }
+.detail-kicker, .detail-label {
+  color: var(--accent);
+  font: 650 .73rem/1.4 var(--detail-mono);
+  letter-spacing: .075em;
+  text-transform: uppercase;
+}
+.detail-kicker a { color: var(--muted); text-underline-offset: .21em; text-decoration-thickness: 1px; }
+.detail-kicker a:hover { color: var(--accent); }
+.detail-heading h1 {
+  margin: .42rem 0 0 -.05em;
+  font-size: clamp(2.26rem, 5.8vw, 5.15rem);
+  font-weight: 750;
+  line-height: 1.04;
+  letter-spacing: -.053em;
+  overflow-wrap: anywhere;
+}
+.detail-desk .detail-style {
+  font: 520 .75rem/1.4 var(--detail-mono);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.detail-desk .detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr);
+  align-items: start;
+  gap: clamp(1.4rem, 6vw, 5.45rem);
+}
+.detail-desk .detail-specimen { min-width: 0; }
+.detail-desk .detail-chapter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .48rem;
+  min-height: 2.86rem;
+  border-top: 1px solid var(--line);
+  padding-block: .52rem;
+}
+.detail-desk .detail-label { display: inline-flex; align-items: baseline; gap: .56rem; }
+.detail-desk .detail-label span { color: var(--ink); }
+.detail-desk .detail-dimensions { font: 500 .73rem/1.24 var(--detail-mono); color: var(--muted); white-space: nowrap; }
+.detail-desk .proof-plate { aspect-ratio: auto; height: clamp(240px, 31vw, 360px); border: 1px solid var(--line); }
+.detail-desk .proof-drawing { height: 75%; width: auto; }
+.detail-desk .detail-modes {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .4rem;
+  margin-block: .56rem;
+}
+.detail-desk .detail-modes > span { font: 500 .73rem/1.24 var(--detail-mono); color: var(--muted); }
+.detail-desk .detail-modes .arc-segments button, .detail-desk .detail-heading .arc-segments button { font-size: .82rem; }
+.detail-desk .proof-scale { margin-top: .45rem; }
+
+.detail-desk .export-actions { min-width: 0; }
+.detail-desk .export-toolbar { display: flex; justify-content: space-between; align-items: center; gap: .45rem; flex-wrap: wrap; margin-block: .28rem .74rem; }
+.detail-desk .export-commands { display: flex; align-items: center; gap: .44rem; }
+.detail-desk .export-toolbar [download] { min-height: 2.65rem; gap: .45rem; font-size: .85rem; padding-inline: .68rem; }
+.detail-desk .export-actions pre {
+  max-block-size: 17.4rem;
+  min-height: 7rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  scrollbar-width: thin;
+}
+.detail-desk .export-actions section { min-width: 0; }
+.detail-desk .export-actions [data-copy-state] {
+  background: var(--ink); color: var(--paper); border-color: var(--ink);
+  min-height: 2.65rem; font-weight: 690; --success: var(--paper);
+}
+.detail-desk .export-actions [data-copy-state]:hover { background: var(--primary-hover); }
+.detail-desk .export-note {
+  max-width: 52ch; margin-top: .68rem;
+  font-size: .87rem; line-height: 1.58; color: var(--muted);
+}
+.detail-desk .export-note a { color: var(--accent); text-underline-offset: .22em; font-weight: 720; }
+.detail-desk .detail-related { margin-top: clamp(2.5rem, 5.4vw, 4.3rem); border-top: 1px solid var(--line); padding-top: .92rem; }
+.detail-desk .detail-related h2 { margin-bottom: .8rem; letter-spacing: -.034em; font-size: clamp(1.24rem, 2.4vw, 1.85rem); font-weight: 760; }
+.detail-desk .detail-related .catalog-grid { grid-template-columns: repeat(6,minmax(0,1fr)); }
+.detail-desk .detail-related .catalog-grid a { min-height: 76px; }
+
+@media (max-width: 760px) {
+  .detail-desk .detail-grid { grid-template-columns: minmax(0,1fr); gap: 1.16rem; }
+  .detail-desk .detail-heading { margin-top: 1.05rem; margin-bottom: 1.05rem; }
+  .detail-desk .detail-heading h1 { font-size: clamp(2.25rem, 9vw, 4.5rem); }
+  .detail-desk .detail-specimen .proof-plate { height: clamp(158px,42vw,232px); }
+  .detail-desk .export-actions pre { min-height: 6.5rem; max-block-size: 13rem; }
+  .detail-desk .detail-related .catalog-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
+}
+@media (max-width: 565px) {
+  .detail-desk .export-toolbar [download] { inline-size: 2.55rem; min-inline-size: 2.55rem; padding-inline: 0; }
+  .detail-desk .export-toolbar [download] > span { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+}
+@media (max-width: 410px) {
+  .detail-desk { padding-top: .64rem; }
+  .detail-desk .detail-heading { gap: .56rem; margin-block: .85rem; }
+  .detail-desk .detail-chapter { min-height: 2.24rem; }
+  .detail-desk .detail-variant.arc-segments button { padding-inline: .4rem; }
+  .detail-desk .detail-style { font-size: .69rem; }
+  .detail-desk .detail-modes > span { font-size: .68rem; }
+  .detail-desk .detail-modes .arc-segments button { font-size: .75rem; padding-inline: .6rem; }
+  .detail-desk .export-toolbar [download], .detail-desk .export-actions [data-copy-state] { min-height: 2.48rem; font-size: .8rem; }
+}
+@media (max-width: 365px) {
+  .detail-desk .detail-specimen .proof-plate { height: 134px; }
+  .detail-desk .export-toolbar .arc-segments button { padding-inline: .55rem; font-size: .81rem; }
+}

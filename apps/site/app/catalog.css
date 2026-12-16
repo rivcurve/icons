@@ -79,54 +79,6 @@
   .catalog-summary { font-size: .78rem; gap: .2rem .45rem; }
   .catalog-summary button { font-size: .78rem; }
 }
-.detail-nav { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
-.detail-nav > .text-link { display: inline-flex; align-items: center; gap: .45rem; }
-.details > .detail-heading { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: .85rem; max-width: none; }
-.detail-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(1rem, 4vw, 3rem); }
-.detail-specimen { min-width: 0; display: grid; grid-template-rows: auto 1fr auto; border: 1px solid var(--line); border-radius: var(--radius-panel); background: var(--surface); }
-.detail-modes { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; justify-content: space-between; padding: .6rem .7rem 0; }
-.detail-modes > span { font-size: .78rem; font-weight: 650; color: var(--muted); font-variant-numeric: tabular-nums; }
-.detail-modes .arc-segments button { font-size: .8rem; }
-.detail-drawing { display: grid; place-items: center; min-height: 172px; padding: 1rem; }
-.detail-drawing svg { width: 120px; height: 120px; }
-.detail-drawing[data-grid] svg {
-  --ruling: color-mix(in srgb, var(--line) 64%, transparent);
-  background-image: linear-gradient(to right, var(--ruling) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--ruling) 1px, transparent 1px);
-  background-size: calc(100% / 24) calc(100% / 24);
-  outline: 1px solid var(--line);
-}
-.detail-sizes { padding: 0 .7rem .7rem; }
-.detail-sizes p { font-size: .78rem; font-weight: 650; color: var(--muted); margin-bottom: .45rem; }
-.detail-meta { display: flex; align-items: center; gap: .45rem .65rem; margin-top: .65rem; flex-wrap: wrap; font-size: .86rem; color: var(--muted); }
-.detail-meta a { text-underline-offset: .2em; }
-.detail-meta a:hover { color: var(--accent); }
-.detail-related { margin-top: clamp(2.3rem, 5vw, 4.75rem); }
-.detail-related h2 { margin-bottom: .85rem; font-size: clamp(1.2rem, 2vw, 1.55rem); letter-spacing: -.035em; font-weight: 800; }
-.detail-related .catalog-grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
-@media (max-width: 760px) {
-  .detail-related .catalog-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
-.export-actions { display: grid; gap: 1rem; align-content: start; min-width: 0; grid-template-columns: minmax(0, 1fr); }
-.export-toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
-.export-toolbar [download] { gap: .5rem; padding-inline: .8rem; font-size: .86rem; }
-.export-actions pre { min-height: 10rem; max-height: 13.5rem; white-space: pre-wrap; overflow-wrap: anywhere; }
-.export-actions [data-copy-state] { color: var(--on-primary); background: var(--primary); border-color: var(--primary); min-height: var(--control-height); }
-.export-actions button[data-copy-state]:is(:hover, :active) { color: var(--on-primary); background: var(--primary-hover); }
-.export-actions [data-copy-state] svg { color: var(--on-primary); }
-.export-note { color: var(--muted); font-size: .88rem; line-height: 1.6; }
-.export-note a { color: var(--accent); font-weight: 700; text-underline-offset: .22em; }
-@media (max-width: 760px) {
-  .detail-grid { grid-template-columns: minmax(0, 1fr); }
-  .detail-drawing { min-height: 116px; padding: .65rem; }
-  .detail-drawing svg { width: 96px; height: 96px; }
-  .export-actions { gap: .75rem; }
-  .export-actions pre { min-height: 8.5rem; max-height: 10rem; }
-}
 @media (max-width: 630px) {
   .subpage { padding-top: 1.45rem; }
-}
-@media (max-width: 365px) {
-  .export-toolbar [download] { padding-inline: .6rem; }
-  .export-toolbar [download] svg { display: none; }
 }

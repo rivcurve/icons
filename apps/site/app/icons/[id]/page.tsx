@@ -4,6 +4,8 @@ import { iconMetadata } from "@/lib/site-metadata";
 import { categories, findIcon, hasFilledArtwork, icons } from "@/lib/catalog";
 import { IconDetailsContent } from "./icon-details-content";
 import "../../catalog.css";
+import "../../specimen.css";
+import "./detail-desk.css";
 
 type Properties = { params: Promise<{ id: string }> };
 export const dynamicParams = false;
