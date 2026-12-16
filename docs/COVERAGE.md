@@ -9,15 +9,16 @@ Rivcurve expands by interface task. Each series ships through the same canonical
 | Navigation | Up/down arrows and the missing chevron directions. |
 | Actions | Add, remove, overflow, settings, filtering, editing, copy, delete and reload. |
 | Communication | Mail, chat, phone, sending, inbox, mute, link, share and mentions. |
-| Account and devices | Sign in/out, QR pairing, laptop and smartphone (website SVG previews). |
+| Account and devices | Sign in/out, QR pairing, laptop and smartphone. The paired account series covers switching accounts, searching for members, restricted accounts and a multi-device session. |
+| Forms and consent | Text and select fields, checkbox/radio states, a toggle, sliders, a keyboard, a required mark, checklist, clipboard check and document signature. All have Refined and Filled drawings. |
 | Utility | Calendar, clock, globe, bookmark, heart and star. |
-| Security | Locks, shields, key and visibility. |
+| Security | Locks, shields, key and visibility. Refined/Filled additions include passkey, verification code, face scan, verified email, shield alert/off and sign-in history. |
 | Media | Playback, volume, camera, video and microphone. |
 | Status | Information, help, warning, success, failure, removal and loading. |
 
 ## Next coverage groups
 
-1. **Forms and account flows.** Inputs, validation, login/logout, access levels, consent, recovery and preferences.
+1. **Forms and account flows.** First paired series is available on the website. Remaining gaps: richer validation, permissions and recovery actions. Newer Refined and Filled drawings remain website-only SVGs until a package release.
 2. **Commerce and delivery.** Products, cart, checkout, orders, refunds, discounts, shipments and tracking.
 3. **Content and editing.** Text formatting, clipboard, rich media, cropping, arranging and annotations.
 4. **Data and operations.** Sort, dashboards, chart types, imports, sync, alerts, queues and job status.

@@ -4,7 +4,7 @@ Open-source interface icons. Clear at small sizes.
 
 [Browse icons](https://rivcurve.pages.dev/#catalog) · [Read the docs](https://rivcurve.pages.dev/docs/) · [Try Filled](https://rivcurve.pages.dev/?style=filled#catalog)
 
-**Alpha 0.1.0.** The [SVG](https://www.npmjs.com/package/@rivcurve/icons/v/0.1.0) and [React](https://www.npmjs.com/package/@rivcurve/react/v/0.1.0) packages ship 108 Refined icons: a 24 × 24 grid, a 2-unit rounded stroke and `currentColor`. Names may change before 1.0. The website catalog contains 113 Refined and 8 Filled drawings. The five newer Refined drawings and all Filled drawings can be copied or downloaded as SVGs from the site, but are not in either published package. See the [roadmap](docs/ROADMAP.md) for the pilot.
+**Alpha 0.1.0.** The [SVG](https://www.npmjs.com/package/@rivcurve/icons/v/0.1.0) and [React](https://www.npmjs.com/package/@rivcurve/react/v/0.1.0) packages ship 108 Refined icons: a 24 × 24 grid, a 2-unit rounded stroke and `currentColor`. Names may change before 1.0. The website catalog contains 138 Refined and 33 Filled drawings, including 25 new pairs for forms and account flows. The 30 newer Refined drawings and all Filled drawings can be copied or downloaded as SVGs from the site, but are not in either published package. See the [roadmap](docs/ROADMAP.md) for the pilot.
 
 ## Quick start
 
