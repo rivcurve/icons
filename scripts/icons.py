@@ -153,8 +153,13 @@ def attributes(attrs):
     return " ".join(f'{key}="{html.escape(value, quote=True)}"' for key, value in attrs.items())
 
 
-def preview_samples(shapes, root_attrs):
+def geometry_definition(name, variant, shapes):
     geometry = "".join(f'<{shape["tag"]} {attributes(shape["attrs"])}/>' for shape in shapes)
+    return f'<g id="preview-{variant}-{name}">{geometry}</g>'
+
+
+def preview_samples(name, variant, root_attrs):
+    geometry = f'<use href="#preview-{variant}-{name}"/>'
     sample = "".join(
         f'<span><svg {attributes(root_attrs)} width="{size}" height="{size}" '
         f'aria-hidden="true" focusable="false">{geometry}</svg><small>{size}</small></span>'
@@ -164,16 +169,18 @@ def preview_samples(shapes, root_attrs):
 
 
 def preview(catalog, filled):
-    sections, pairs = [], []
+    sections, pairs, definitions = [], [], []
     for category in catalog["categories"]:
         cards = []
         for icon in category["icons"]:
             name = icon["name"]
-            refined = preview_samples(icon["shapes"], catalog["svgAttrs"])
+            definitions.append(geometry_definition(name, "refined", icon["shapes"]))
+            refined = preview_samples(name, "refined", catalog["svgAttrs"])
             cards.append(f'<li data-name="{name}"><code>{name}</code>'
                          f'{refined}</li>')
             if name in filled["icons"]:
-                solid = preview_samples(filled["icons"][name], filled["svgAttrs"])
+                definitions.append(geometry_definition(name, "filled", filled["icons"][name]))
+                solid = preview_samples(name, "filled", filled["svgAttrs"])
                 pairs.append(
                     f'<li data-name="{name}"><code>{name}</code><div class="pair">'
                     f'<div data-variant="refined"><span>Refined</span>{refined}</div>'
@@ -184,7 +191,7 @@ def preview(catalog, filled):
     if pairs:
         sections.insert(0, f'<section id="filled-pilot"><h2>Filled pilot</h2><ul>{"".join(pairs)}</ul></section>')
     template = (ROOT / "scripts" / "preview.template.html").read_text(encoding="utf-8")
-    return template.replace("<!-- CATALOG -->", "\n".join(sections))
+    return template.replace("<!-- GEOMETRY -->", "\n".join(definitions)).replace("<!-- CATALOG -->", "\n".join(sections))
 
 
 def main():
