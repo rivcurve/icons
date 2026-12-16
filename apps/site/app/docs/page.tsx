@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/site-metadata";
 import Link from "next/link";
 import { publishedIconCount, publishedIconVersion } from "@/lib/published-icons.mjs";
 import { catalogAnchor } from "@/lib/catalog-links";
@@ -10,10 +10,11 @@ import { CodeExample } from "./code-example";
 import { DocsJump, DocsNavigation } from "./navigation";
 import styles from "./docs.module.css";
 
-export const metadata: Metadata = {
-  title: "Documentation",
-  description: "Install Rivcurve for React or use it as SVG. Copy a working example, then check size, color and accessibility.",
-};
+export const metadata = pageMetadata(
+  "/docs/", "Documentation · Rivcurve",
+  "Install Rivcurve for React or use it as SVG. Copy a working example, then check size, color and accessibility.",
+  "docs", "Rivcurve documentation with the folder-open drawing",
+);
 
 const reactInstall = "npm install @rivcurve/react@" + publishedIconVersion;
 const reactExample = "import { FolderOpenIcon } from '@rivcurve/react';\n\nexport default function Example() {\n  return (\n    <button type=\"button\">\n      <FolderOpenIcon size={20} />\n      Open folder\n    </button>\n  );\n}";

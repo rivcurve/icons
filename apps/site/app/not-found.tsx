@@ -6,7 +6,7 @@ import { Icon } from "@/components/icon";
 import { catalogAnchor } from "@/lib/catalog-links";
 import styles from "./not-found.module.css";
 
-export const metadata: Metadata = { title: "Page not found", robots: { index: false } };
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   return (

@@ -79,7 +79,8 @@
   .catalog-summary { font-size: .78rem; gap: .2rem .45rem; }
   .catalog-summary button { font-size: .78rem; }
 }
-.details > .text-link { display: inline-flex; align-items: center; gap: .45rem; margin-bottom: 1rem; }
+.detail-nav { display: flex; justify-content: space-between; align-items: center; gap: .5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+.detail-nav > .text-link { display: inline-flex; align-items: center; gap: .45rem; }
 .details > .detail-heading { display: flex; justify-content: space-between; align-items: end; flex-wrap: wrap; gap: .85rem; max-width: none; }
 .detail-grid { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: clamp(1rem, 4vw, 3rem); }
 .detail-specimen { min-width: 0; display: grid; grid-template-rows: auto 1fr auto; border: 1px solid var(--line); border-radius: var(--radius-panel); background: var(--surface); }

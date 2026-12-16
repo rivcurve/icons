@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { categories, findIcon, icons } from "@/lib/catalog";
+import { iconMetadata } from "@/lib/site-metadata";
+import { categories, findIcon, hasFilledArtwork, icons } from "@/lib/catalog";
 import { IconDetailsContent } from "./icon-details-content";
 import "../../catalog.css";
 
@@ -12,7 +13,9 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Properties): Promise<Metadata> {
-  return { title: (await params).id };
+  const icon = findIcon((await params).id);
+  if (!icon) notFound();
+  return iconMetadata(icon.name, hasFilledArtwork(icon));
 }
 
 export default async function IconDetails({ params }: Properties) {

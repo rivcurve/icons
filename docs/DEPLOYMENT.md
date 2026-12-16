@@ -12,7 +12,9 @@ If the project ever needs to be recreated, keep **Root directory** at the reposi
 | Build command | `npm run build` |
 | Build output directory | `apps/site/out` |
 
-After a deploy, verify the home page, documentation and a direct URL such as `/icons/download/`. A custom domain can be added later under **Custom domains** in the project.
+After a deploy, verify the home page, documentation and a direct URL such as `/icons/download/`. The build also checks the exported sitemap, canonical URLs and social preview files. The PNG cards are generated from the original Refined drawings at build time and are not part of either npm package.
+
+If the public domain changes, update `siteOrigin` in [site-metadata.ts](../apps/site/lib/site-metadata.ts) as well as the README links. Branch previews intentionally point crawlers to the public site. Copy link uses the current site and preserves the actual drawing and size, not the search query.
 
 ## Releasing packages
 

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { CopyButton } from "@/components/arc/copy-button/copy-button";
 import { Badge } from "@/components/arc/badge/badge";
 import { RadioCards } from "@/components/arc/radio-cards/radio-cards";
 import { IconGrid } from "@/components/icon-grid";
@@ -11,7 +12,7 @@ import {
   hasFilledArtwork, iconArtwork, icons, iconSizes, parseIconSize, parseIconVariant, variantOptions,
   type IconRecord, type IconSize, type IconVariant,
 } from "@/lib/catalog";
-import { catalogHref, emptyFilters, iconParams, readFilters } from "@/lib/catalog-links";
+import { catalogHref, emptyFilters, iconHref, iconParams, readFilters } from "@/lib/catalog-links";
 import { ExportActions } from "./export-actions";
 
 const previewOptions = [
@@ -20,6 +21,7 @@ const previewOptions = [
 ];
 
 export function IconDetailsContent({ icon, categoryLabel }: { icon: IconRecord; categoryLabel: string }) {
+  const [origin, setOrigin] = useState("");
   const [variant, setVariant] = useState<IconVariant>("refined");
   const [mode, setMode] = useState("preview");
   const [filters, setFilters] = useState(emptyFilters);
@@ -28,6 +30,7 @@ export function IconDetailsContent({ icon, categoryLabel }: { icon: IconRecord; 
   useEffect(() => {
     function readLocation() {
       const params = new URLSearchParams(window.location.search);
+      setOrigin(window.location.origin);
       setFilters(readFilters(params));
       setVariant(parseIconVariant(params.get("style")));
       setSize(parseIconSize(params.get("size")));
@@ -49,6 +52,8 @@ export function IconDetailsContent({ icon, categoryLabel }: { icon: IconRecord; 
   const artwork = iconArtwork(icon, variant);
   const styleLabel = artwork.variant === "filled" ? "Filled" : "Refined";
   const params = iconParams(size, variant, filters);
+  // Share only the drawing and size, never someone's search terms or tracking parameters.
+  const shareHref = origin + iconHref(icon.name, iconParams(size, artwork.variant));
   const filtered = !!filters.query || filters.category !== "all";
 
   const group = artwork.variant === "filled" ? icons.filter(hasFilledArtwork) : icons.filter((item) => item.category === icon.category);
@@ -58,7 +63,12 @@ export function IconDetailsContent({ icon, categoryLabel }: { icon: IconRecord; 
 
   return (
     <article className="wrap subpage details">
-      <Link href={catalogHref(params)} className="text-link"><Icon name="arrow-left" size={15} /> {filtered ? "Back to results" : "All icons"}</Link>
+      <div className="detail-nav">
+        <Link href={catalogHref(params)} className="text-link">
+          <Icon name="arrow-left" size={15} /> {filtered ? "Back to results" : "All icons"}
+        </Link>
+        <CopyButton key={shareHref} label="Copy link" value={shareHref} variant="plain" disabled={!origin} />
+      </div>
       <header className="detail-heading">
         <div>
           <h1 tabIndex={-1}>{icon.name}</h1>
