@@ -1,7 +1,6 @@
 import { pageMetadata } from "@/lib/site-metadata";
 import Link from "next/link";
 import { publishedIconCount, publishedIconVersion } from "@/lib/published-icons.mjs";
-import { catalogAnchor } from "@/lib/catalog-links";
 import { Icon } from "@/components/icon";
 import { Badge } from "@/components/arc/badge/badge";
 import { hasFilledArtwork, icons } from "@/lib/catalog";
@@ -34,11 +33,29 @@ function SectionTitle({ id, index, title, note }: { id: string; index: string; t
   );
 }
 
+const gridLines = Array.from({ length: 25 }, (_, i) => `M${i} 0V24 M0 ${i}H24`).join(" ");
+
+function FolderPlate() {
+  return (
+    <figure className={styles.plate}>
+      <div className={styles.plateDrawing} aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path className={styles.plateLines} d={gridLines} strokeWidth=".06" />
+          <path className={styles.plateAxes} d="M-1 12H25 M12-1V25" strokeWidth=".08" strokeDasharray=".3 .3" />
+          <path className={styles.plateAxes} d="M-1 0H1M0-1V1 M23 0H25M24-1V1 M-1 24H1M0 23V25 M23 24H25M24 23V25" strokeWidth=".12" />
+        </svg>
+        <Icon name="folder-open" size={240} />
+      </div>
+      <figcaption><span>folder-open</span><span>Refined · 24 × 24</span></figcaption>
+    </figure>
+  );
+}
+
 function FolderPreview() {
   return (
     <figure className={styles.preview}>
+      <figcaption><span>Result</span><span>20 px · Refined</span></figcaption>
       <span className={styles.sampleButton}><Icon name="folder-open" size={20} /> Open folder</span>
-      <figcaption>Preview · 20 px · Refined</figcaption>
     </figure>
   );
 }
@@ -46,33 +63,38 @@ function FolderPreview() {
 export default function DocsPage() {
   return (
     <div className={`wrap ${styles.layout}`}>
-      <DocsNavigation />
-      <article className={styles.content}>
         <header className={styles.intro}>
-          <div className={styles.introMeta}><p className={styles.eyebrow}>Documentation</p><Badge size="sm" outline pill>Alpha · {publishedIconVersion}</Badge></div>
-          <h1 id="overview" tabIndex={-1}>Get started</h1>
-          <p className={styles.lede}>Put a Rivcurve icon in your interface. Use a React component or take the SVG anywhere.</p>
-          <div className={styles.routes}>
+          <div>
+            <div className={styles.introMeta}><p className={styles.eyebrow}>Rivcurve manual</p><span className={styles.edition}>v{publishedIconVersion} · Alpha</span></div>
+            <h1 id="overview" tabIndex={-1}>Get started</h1>
+            <p className={styles.lede}>Add a Rivcurve icon to your interface. Use a React component or take the SVG anywhere.</p>
+          </div>
+          <FolderPlate />
+        </header>
+        <DocsNavigation />
+        <article className={styles.content} aria-label="Using Rivcurve">
+          <div className={styles.routes} aria-label="Choose how to use Rivcurve">
             <DocsJump to="react" className={styles.route}>
-              <span className={styles.routeGlyph}><Icon name="code" size={20} /></span>
-              <span><strong>Use React</strong><small>Import one named component.</small></span>
-              <Icon name="arrow-right" size={16} />
+              <span className={styles.index} aria-hidden="true">01</span>
+              <span><strong>Use React</strong><small>Import a named component.</small></span>
+              <Icon name="arrow-right" size={17} />
             </DocsJump>
             <DocsJump to="svg" className={styles.route}>
-              <span className={styles.routeGlyph}><Icon name="file" size={20} /></span>
-              <span><strong>Use SVG</strong><small>Use a file or the full pack.</small></span>
-              <Icon name="arrow-right" size={16} />
+              <span className={styles.index} aria-hidden="true">02</span>
+              <span><strong>Use SVG</strong><small>Download a file or the pack.</small></span>
+              <Icon name="arrow-right" size={17} />
             </DocsJump>
           </div>
-          <p className={styles.catalogLine}>{icons.length} Refined icons <span aria-hidden="true">·</span> MIT <span aria-hidden="true">·</span> <Link href={catalogAnchor}>Browse icons</Link></p>
-        </header>
+
 
         <section className={styles.section} aria-labelledby="react">
           <SectionTitle id="react" index="01" title="Use React" note="Refined" />
-          <p>In an existing React project, install <code>@rivcurve/react</code>. Replace <code>src/App.tsx</code> in Vite or <code>app/page.tsx</code> in Next.js with the example below.</p>
+          <p>Install <code>@rivcurve/react</code> in an existing React project. Use the example in <code>src/App.tsx</code> (Vite) or <code>app/page.tsx</code> (Next.js).</p>
           <CodeExample label="Terminal" language="sh" copyLabel="Copy install" source={reactInstall} />
-          <CodeExample label="App.tsx" copyLabel="Copy React" source={reactExample} />
-          <FolderPreview />
+          <div className={styles.illustratedExample}>
+            <FolderPreview />
+            <CodeExample label="App.tsx" copyLabel="Copy React" source={reactExample} />
+          </div>
           <p>For another icon, choose a size in its catalog detail, switch to <b>React</b>, then select <b>Copy React</b>. If an icon only offers SVG, that artwork is not in this React release.</p>
 
           <h3>Component props</h3>

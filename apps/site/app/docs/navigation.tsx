@@ -116,6 +116,7 @@ export function DocsNavigation() {
       <div className={styles.mobileNav} onFocusCapture={() => {
         if (document.activeElement === trigger.current) jumpWhenMenuCloses();
       }}>
+        <span aria-hidden="true">Contents</span>
         <Select
           ref={trigger}
           label="Jump to section"
